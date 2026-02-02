@@ -46,12 +46,21 @@ class AuthViewModel @Inject constructor(
     
     private val _phoneNumber = MutableStateFlow("")
     val phoneNumber: StateFlow<String> = _phoneNumber.asStateFlow()
+
+    private val _username = MutableStateFlow("")
+    val username: StateFlow<String> = _username.asStateFlow()
+
+    private val _birthDate = MutableStateFlow("")
+    val birthDate: StateFlow<String> = _birthDate.asStateFlow()
     
     fun updateEmail(value: String) { _email.value = value }
     fun updatePassword(value: String) { _password.value = value }
     fun updateConfirmPassword(value: String) { _confirmPassword.value = value }
     fun updateFullName(value: String) { _fullName.value = value }
+
     fun updatePhoneNumber(value: String) { _phoneNumber.value = value }
+    fun updateUsername(value: String) { _username.value = value }
+    fun updateBirthDate(value: String) { _birthDate.value = value }
     
     init {
         // Check profile completion on init if logged in
@@ -139,7 +148,10 @@ class AuthViewModel @Inject constructor(
                     // Pre-fill form with existing data
                     if (needsCompletion) {
                         _fullName.value = user.fullName
+                        _fullName.value = user.fullName
                         _phoneNumber.value = user.phoneNumber
+                        _username.value = user.username
+                        _birthDate.value = user.birthDate
                     }
                     
                     AuthState.Success(user, needsCompletion)
@@ -163,8 +175,8 @@ class AuthViewModel @Inject constructor(
             val result = authRepository.updateUserProfile(
                 fullName = _fullName.value.trim(),
                 phoneNumber = _phoneNumber.value.trim(),
-                username = "",
-                birthDate = "",
+                username = _username.value.trim(),
+                birthDate = _birthDate.value.trim(),
                 photoUri = null
             )
             
@@ -251,6 +263,10 @@ class AuthViewModel @Inject constructor(
         _confirmPassword.value = ""
         _fullName.value = ""
         _phoneNumber.value = ""
+        _fullName.value = ""
+        _phoneNumber.value = ""
+        _username.value = ""
+        _birthDate.value = ""
     }
     
     private fun validateLoginInput(): Boolean {
@@ -323,10 +339,22 @@ class AuthViewModel @Inject constructor(
     private fun validateProfileInput(): Boolean {
         val fullNameValue = _fullName.value.trim()
         val phoneValue = _phoneNumber.value.trim()
+        val usernameValue = _username.value.trim()
+        val birthDateValue = _birthDate.value.trim()
         
+        if (usernameValue.isEmpty()) {
+            _authState.value = AuthState.Error("Username harus diisi")
+            return false
+        }
+
         if (fullNameValue.isEmpty()) {
             _authState.value = AuthState.Error("Nama lengkap harus diisi")
             return false
+        }
+        
+        if (birthDateValue.isEmpty()) {
+             _authState.value = AuthState.Error("Tanggal lahir harus diisi")
+             return false
         }
         
         if (phoneValue.isEmpty()) {

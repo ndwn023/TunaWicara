@@ -1,11 +1,14 @@
 package com.tunawicara.app.presentation.auth
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material3.*
@@ -27,6 +30,8 @@ import com.tunawicara.app.presentation.revoice.TurquoiseBlue
  * Screen for completing user profile after Google Sign-In
  */
 @Composable
+@OptIn(ExperimentalMaterial3Api::class)
+
 fun CompleteProfileScreen(
     viewModel: AuthViewModel = hiltViewModel(),
     onProfileComplete: () -> Unit
@@ -34,12 +39,53 @@ fun CompleteProfileScreen(
     val authState by viewModel.authState.collectAsState()
     val fullName by viewModel.fullName.collectAsState()
     val phoneNumber by viewModel.phoneNumber.collectAsState()
+    val username by viewModel.username.collectAsState()
+    val birthDate by viewModel.birthDate.collectAsState()
+    
+    // Date Picker State
+    var showDatePicker by remember { mutableStateOf(false) }
+    val datePickerState = rememberDatePickerState()
     
     // Handle profile completion success
     LaunchedEffect(authState) {
         if (authState is AuthState.Success && !(authState as AuthState.Success).needsProfileCompletion) {
             onProfileComplete()
             viewModel.resetAuthState()
+        }
+    }
+    
+    // Handle Date Selection
+    if (showDatePicker) {
+        DatePickerDialog(
+            onDismissRequest = { showDatePicker = false },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        datePickerState.selectedDateMillis?.let { millis ->
+                            val date = java.text.SimpleDateFormat("dd/MM/yyyy", java.util.Locale.getDefault())
+                                .format(java.util.Date(millis))
+                            viewModel.updateBirthDate(date)
+                        }
+                        showDatePicker = false
+                    }
+                ) {
+                    Text("OK", color = TurquoiseBlue)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDatePicker = false }) {
+                    Text("Batal", color = TurquoiseBlue)
+                }
+            }
+        ) {
+            DatePicker(
+                state = datePickerState,
+                colors = DatePickerDefaults.colors(
+                    selectedDayContainerColor = TurquoiseBlue,
+                    todayDateBorderColor = TurquoiseBlue,
+                    todayContentColor = TurquoiseBlue
+                )
+            )
         }
     }
     
@@ -70,6 +116,26 @@ fun CompleteProfileScreen(
         
         Spacer(modifier = Modifier.height(48.dp))
         
+        // Username Field
+        OutlinedTextField(
+            value = username,
+            onValueChange = { viewModel.updateUsername(it) },
+            label = { Text("Username") },
+            placeholder = { Text("Masukkan username") },
+            leadingIcon = {
+                Icon(Icons.Default.AccountCircle, contentDescription = null, tint = TurquoiseBlue)
+            },
+            singleLine = true,
+            shape = RoundedCornerShape(12.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = TurquoiseBlue,
+                cursorColor = TurquoiseBlue
+            ),
+            modifier = Modifier.fillMaxWidth()
+        )
+        
+        Spacer(modifier = Modifier.height(16.dp))
+        
         // Full Name Field
         OutlinedTextField(
             value = fullName,
@@ -86,6 +152,33 @@ fun CompleteProfileScreen(
                 cursorColor = TurquoiseBlue
             ),
             modifier = Modifier.fillMaxWidth()
+        )
+        
+        Spacer(modifier = Modifier.height(16.dp))
+        
+        // Birth Date Field (Clickable)
+        OutlinedTextField(
+            value = birthDate,
+            onValueChange = { },
+            label = { Text("Tanggal Lahir") },
+            placeholder = { Text("DD/MM/YYYY") },
+            leadingIcon = {
+                Icon(Icons.Default.CalendarToday, contentDescription = null, tint = TurquoiseBlue)
+            },
+            readOnly = true,
+            enabled = false, // Disable typing, use click
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable { showDatePicker = true },
+            shape = RoundedCornerShape(12.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = TurquoiseBlue,
+                cursorColor = TurquoiseBlue,
+                disabledTextColor = DarkText, 
+                disabledBorderColor = MaterialTheme.colorScheme.outline,
+                disabledLeadingIconColor = TurquoiseBlue,
+                disabledLabelColor = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         )
         
         Spacer(modifier = Modifier.height(16.dp))
