@@ -12,20 +12,28 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.tunawicara.app.data.audio.AudioPlayerManager;
 import com.tunawicara.app.data.audio.AudioRecorderManager;
+import com.tunawicara.app.data.local.PuzzleRewardDataStore;
 import com.tunawicara.app.data.repository.ExerciseRepositoryImpl;
 import com.tunawicara.app.data.repository.FirebaseAuthRepository;
 import com.tunawicara.app.data.repository.MateriWicaraRepositoryImpl;
 import com.tunawicara.app.di.FirebaseModule;
 import com.tunawicara.app.di.FirebaseModule_ProvideFirebaseAuthFactory;
 import com.tunawicara.app.di.FirebaseModule_ProvideFirebaseFirestoreFactory;
+import com.tunawicara.app.di.PuzzleRewardModule;
+import com.tunawicara.app.di.PuzzleRewardModule_ProvidePuzzleRewardDataStoreFactory;
+import com.tunawicara.app.di.PuzzleRewardModule_ProvidePuzzleRewardRepositoryFactory;
+import com.tunawicara.app.domain.repository.PuzzleRewardRepository;
 import com.tunawicara.app.domain.usecase.GetExercisesUseCase;
 import com.tunawicara.app.domain.usecase.GetMateriWithProgressUseCase;
+import com.tunawicara.app.domain.usecase.UnlockPuzzlePieceUseCase;
 import com.tunawicara.app.presentation.auth.AuthViewModel;
 import com.tunawicara.app.presentation.auth.AuthViewModel_HiltModules_KeyModule_ProvideFactory;
 import com.tunawicara.app.presentation.home.HomeViewModel;
 import com.tunawicara.app.presentation.home.HomeViewModel_HiltModules_KeyModule_ProvideFactory;
 import com.tunawicara.app.presentation.latihan.LatihanViewModel;
 import com.tunawicara.app.presentation.latihan.LatihanViewModel_HiltModules_KeyModule_ProvideFactory;
+import com.tunawicara.app.presentation.trofi.PuzzleRewardViewModelWrapper;
+import com.tunawicara.app.presentation.trofi.PuzzleRewardViewModelWrapper_HiltModules_KeyModule_ProvideFactory;
 import dagger.hilt.android.ActivityRetainedLifecycle;
 import dagger.hilt.android.ViewModelLifecycle;
 import dagger.hilt.android.flags.HiltWrapper_FragmentGetContextFix_FragmentGetContextFixModule;
@@ -95,6 +103,15 @@ public final class DaggerSpeechTherapyApplication_HiltComponents_SingletonC {
     public Builder hiltWrapper_FragmentGetContextFix_FragmentGetContextFixModule(
         HiltWrapper_FragmentGetContextFix_FragmentGetContextFixModule hiltWrapper_FragmentGetContextFix_FragmentGetContextFixModule) {
       Preconditions.checkNotNull(hiltWrapper_FragmentGetContextFix_FragmentGetContextFixModule);
+      return this;
+    }
+
+    /**
+     * @deprecated This module is declared, but an instance is not used in the component. This method is a no-op. For more, see https://dagger.dev/unused-modules.
+     */
+    @Deprecated
+    public Builder puzzleRewardModule(PuzzleRewardModule puzzleRewardModule) {
+      Preconditions.checkNotNull(puzzleRewardModule);
       return this;
     }
 
@@ -389,7 +406,7 @@ public final class DaggerSpeechTherapyApplication_HiltComponents_SingletonC {
 
     @Override
     public Set<String> getViewModelKeys() {
-      return ImmutableSet.<String>of(AuthViewModel_HiltModules_KeyModule_ProvideFactory.provide(), HomeViewModel_HiltModules_KeyModule_ProvideFactory.provide(), LatihanViewModel_HiltModules_KeyModule_ProvideFactory.provide());
+      return ImmutableSet.<String>of(AuthViewModel_HiltModules_KeyModule_ProvideFactory.provide(), HomeViewModel_HiltModules_KeyModule_ProvideFactory.provide(), LatihanViewModel_HiltModules_KeyModule_ProvideFactory.provide(), PuzzleRewardViewModelWrapper_HiltModules_KeyModule_ProvideFactory.provide());
     }
 
     @Override
@@ -421,6 +438,8 @@ public final class DaggerSpeechTherapyApplication_HiltComponents_SingletonC {
 
     private Provider<LatihanViewModel> latihanViewModelProvider;
 
+    private Provider<PuzzleRewardViewModelWrapper> puzzleRewardViewModelWrapperProvider;
+
     private ViewModelCImpl(SingletonCImpl singletonCImpl,
         ActivityRetainedCImpl activityRetainedCImpl, SavedStateHandle savedStateHandleParam,
         ViewModelLifecycle viewModelLifecycleParam) {
@@ -439,17 +458,22 @@ public final class DaggerSpeechTherapyApplication_HiltComponents_SingletonC {
       return new GetMateriWithProgressUseCase(singletonCImpl.materiWicaraRepositoryImplProvider.get());
     }
 
+    private UnlockPuzzlePieceUseCase unlockPuzzlePieceUseCase() {
+      return new UnlockPuzzlePieceUseCase(singletonCImpl.providePuzzleRewardRepositoryProvider.get());
+    }
+
     @SuppressWarnings("unchecked")
     private void initialize(final SavedStateHandle savedStateHandleParam,
         final ViewModelLifecycle viewModelLifecycleParam) {
       this.authViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 0);
       this.homeViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 1);
       this.latihanViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 2);
+      this.puzzleRewardViewModelWrapperProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 3);
     }
 
     @Override
     public Map<String, Provider<ViewModel>> getHiltViewModelMap() {
-      return ImmutableMap.<String, Provider<ViewModel>>of("com.tunawicara.app.presentation.auth.AuthViewModel", ((Provider) authViewModelProvider), "com.tunawicara.app.presentation.home.HomeViewModel", ((Provider) homeViewModelProvider), "com.tunawicara.app.presentation.latihan.LatihanViewModel", ((Provider) latihanViewModelProvider));
+      return ImmutableMap.<String, Provider<ViewModel>>of("com.tunawicara.app.presentation.auth.AuthViewModel", ((Provider) authViewModelProvider), "com.tunawicara.app.presentation.home.HomeViewModel", ((Provider) homeViewModelProvider), "com.tunawicara.app.presentation.latihan.LatihanViewModel", ((Provider) latihanViewModelProvider), "com.tunawicara.app.presentation.trofi.PuzzleRewardViewModelWrapper", ((Provider) puzzleRewardViewModelWrapperProvider));
     }
 
     private static final class SwitchingProvider<T> implements Provider<T> {
@@ -480,7 +504,10 @@ public final class DaggerSpeechTherapyApplication_HiltComponents_SingletonC {
           return (T) new HomeViewModel(viewModelCImpl.getExercisesUseCase(), viewModelCImpl.getMateriWithProgressUseCase(), singletonCImpl.materiWicaraRepositoryImplProvider.get(), singletonCImpl.audioRecorderManagerProvider.get(), singletonCImpl.audioPlayerManagerProvider.get(), singletonCImpl.provideFirebaseAuthProvider.get());
 
           case 2: // com.tunawicara.app.presentation.latihan.LatihanViewModel 
-          return (T) new LatihanViewModel(viewModelCImpl.getMateriWithProgressUseCase(), singletonCImpl.materiWicaraRepositoryImplProvider.get(), singletonCImpl.audioRecorderManagerProvider.get(), singletonCImpl.audioPlayerManagerProvider.get(), singletonCImpl.provideFirebaseAuthProvider.get());
+          return (T) new LatihanViewModel(viewModelCImpl.getMateriWithProgressUseCase(), singletonCImpl.materiWicaraRepositoryImplProvider.get(), singletonCImpl.audioRecorderManagerProvider.get(), singletonCImpl.audioPlayerManagerProvider.get(), singletonCImpl.provideFirebaseAuthProvider.get(), singletonCImpl.providePuzzleRewardRepositoryProvider.get());
+
+          case 3: // com.tunawicara.app.presentation.trofi.PuzzleRewardViewModelWrapper 
+          return (T) new PuzzleRewardViewModelWrapper(singletonCImpl.providePuzzleRewardRepositoryProvider.get(), viewModelCImpl.unlockPuzzlePieceUseCase());
 
           default: throw new AssertionError(id);
         }
@@ -575,6 +602,10 @@ public final class DaggerSpeechTherapyApplication_HiltComponents_SingletonC {
 
     private Provider<AudioPlayerManager> audioPlayerManagerProvider;
 
+    private Provider<PuzzleRewardDataStore> providePuzzleRewardDataStoreProvider;
+
+    private Provider<PuzzleRewardRepository> providePuzzleRewardRepositoryProvider;
+
     private SingletonCImpl(ApplicationContextModule applicationContextModuleParam) {
       this.applicationContextModule = applicationContextModuleParam;
       initialize(applicationContextModuleParam);
@@ -590,6 +621,8 @@ public final class DaggerSpeechTherapyApplication_HiltComponents_SingletonC {
       this.materiWicaraRepositoryImplProvider = DoubleCheck.provider(new SwitchingProvider<MateriWicaraRepositoryImpl>(singletonCImpl, 4));
       this.audioRecorderManagerProvider = DoubleCheck.provider(new SwitchingProvider<AudioRecorderManager>(singletonCImpl, 5));
       this.audioPlayerManagerProvider = DoubleCheck.provider(new SwitchingProvider<AudioPlayerManager>(singletonCImpl, 6));
+      this.providePuzzleRewardDataStoreProvider = DoubleCheck.provider(new SwitchingProvider<PuzzleRewardDataStore>(singletonCImpl, 8));
+      this.providePuzzleRewardRepositoryProvider = DoubleCheck.provider(new SwitchingProvider<PuzzleRewardRepository>(singletonCImpl, 7));
     }
 
     @Override
@@ -645,6 +678,12 @@ public final class DaggerSpeechTherapyApplication_HiltComponents_SingletonC {
 
           case 6: // com.tunawicara.app.data.audio.AudioPlayerManager 
           return (T) new AudioPlayerManager(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule));
+
+          case 7: // com.tunawicara.app.domain.repository.PuzzleRewardRepository 
+          return (T) PuzzleRewardModule_ProvidePuzzleRewardRepositoryFactory.providePuzzleRewardRepository(singletonCImpl.providePuzzleRewardDataStoreProvider.get());
+
+          case 8: // com.tunawicara.app.data.local.PuzzleRewardDataStore 
+          return (T) PuzzleRewardModule_ProvidePuzzleRewardDataStoreFactory.providePuzzleRewardDataStore(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule));
 
           default: throw new AssertionError(id);
         }

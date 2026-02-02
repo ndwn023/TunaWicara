@@ -143,6 +143,13 @@ drawable notification_template_icon_bg
 drawable notification_template_icon_low_bg
 drawable notification_tile_bg
 drawable notify_panel_notification_icon_bg
+drawable puzzleimage_2
+drawable puzzleimage_3
+drawable puzzleimage_4
+drawable puzzleimage_5
+drawable puzzleimage_6
+drawable puzzleimage_7
+drawable puzzleimage_8
 id accessibility_action_clickable_span
 id accessibility_custom_action_0
 id accessibility_custom_action_1

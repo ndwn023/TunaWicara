@@ -142,6 +142,13 @@ int drawable notification_template_icon_bg 0x7f060028
 int drawable notification_template_icon_low_bg 0x7f060029
 int drawable notification_tile_bg 0x7f06002a
 int drawable notify_panel_notification_icon_bg 0x7f06002b
+int drawable puzzleimage_2 0x7f06002c
+int drawable puzzleimage_3 0x7f06002d
+int drawable puzzleimage_4 0x7f06002e
+int drawable puzzleimage_5 0x7f06002f
+int drawable puzzleimage_6 0x7f060030
+int drawable puzzleimage_7 0x7f060031
+int drawable puzzleimage_8 0x7f060032
 int id accessibility_action_clickable_span 0x7f070000
 int id accessibility_custom_action_0 0x7f070001
 int id accessibility_custom_action_1 0x7f070002

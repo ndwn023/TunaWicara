@@ -29,4 +29,19 @@ interface PuzzleRewardRepository {
      * Get the total number of pieces in the puzzle
      */
     fun getTotalPieces(): Int
+    
+    /**
+     * Get flow of available practice session count (tokens)
+     */
+    fun getPracticeSessionCount(): Flow<Int>
+    
+    /**
+     * Increment available practice session count
+     */
+    suspend fun incrementPracticeSessionCount()
+    
+    /**
+     * Decrement available practice session count
+     */
+    suspend fun decrementPracticeSessionCount()
 }

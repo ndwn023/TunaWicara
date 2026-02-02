@@ -4,6 +4,13 @@ color black
 color white
 drawable ic_launcher_background
 drawable ic_launcher_foreground
+drawable puzzleimage_2
+drawable puzzleimage_3
+drawable puzzleimage_4
+drawable puzzleimage_5
+drawable puzzleimage_6
+drawable puzzleimage_7
+drawable puzzleimage_8
 mipmap ic_launcher
 mipmap ic_launcher_round
 string app_name

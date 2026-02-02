@@ -44,17 +44,25 @@ class PuzzleRewardViewModelWrapper @Inject constructor(
      * Load unlocked pieces for the current puzzle
      * Cancels any existing collection job first
      */
+    /**
+     * Load unlocked pieces for the current puzzle
+     * Cancels any existing collection job first
+     */
     private fun loadUnlockedPieces() {
         // Cancel previous job to avoid multiple collectors
         collectionJob?.cancel()
-        
-        // Reset state for new puzzle (optional, but good for clean UI)
-        // _state.update { PuzzleRewardState() } 
         
         collectionJob = viewModelScope.launch {
             try {
                 // Ensure we have a valid ID
                 if (currentPuzzleId < 0) return@launch
+                
+                // Combine flows or collect separately. For simplicity, we launch a separate coroutine for practice session
+                launch {
+                    repository.getPracticeSessionCount().collect { count ->
+                        _state.update { it.copy(practiceSessionCount = count) }
+                    }
+                }
                 
                 repository.getUnlockedPieces(currentPuzzleId).collect { unlockedPieces ->
                     _state.update { currentState ->
@@ -77,6 +85,12 @@ class PuzzleRewardViewModelWrapper @Inject constructor(
     fun unlockNextPiece() {
         if (currentPuzzleId < 0) return
         
+        // Validation: Check if user has practiced
+        if (_state.value.practiceSessionCount <= 0) {
+            _state.update { it.copy(error = "Selesaikan latihan berbicara dulu untuk membuka puzzle!") }
+            return
+        }
+        
         viewModelScope.launch {
             _state.update { it.copy(isLoading = true, error = null) }
             
@@ -85,6 +99,9 @@ class PuzzleRewardViewModelWrapper @Inject constructor(
                 
                 result.fold(
                     onSuccess = { unlockedIndex ->
+                        // Consume one practice session token
+                        repository.decrementPracticeSessionCount()
+                        
                          // Success! State will update via flow collection
                         _state.update { currentState ->
                             currentState.copy(

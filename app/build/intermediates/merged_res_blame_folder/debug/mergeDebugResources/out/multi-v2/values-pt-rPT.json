@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.tunawicara.app-mergeDebugResources-63:/values-pt-rPT/values-pt-rPT.xml",
+            "outputFile": "com.tunawicara.app-mergeDebugResources-65:/values-pt-rPT/values-pt-rPT.xml",
             "map": [
                 {
                     "source": "/home/nicholas/.gradle/caches/transforms-3/62228db7a357329ae5729814bebc32e9/transformed/play-services-basement-18.2.0/res/values-pt-rPT/values.xml",

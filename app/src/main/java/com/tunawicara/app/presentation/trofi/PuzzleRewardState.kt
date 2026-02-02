@@ -8,7 +8,8 @@ data class PuzzleRewardState(
     val lastUnlockedPiece: Int? = null,
     val isLoading: Boolean = false,
     val error: String? = null,
-    val totalPieces: Int = 20
+    val totalPieces: Int = 20,
+    val practiceSessionCount: Int = 0
 ) {
     /**
      * Calculate progress percentage

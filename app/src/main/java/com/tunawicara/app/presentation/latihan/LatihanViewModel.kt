@@ -7,6 +7,7 @@ import com.tunawicara.app.data.audio.AudioPlayerManager
 import com.tunawicara.app.data.audio.AudioRecorderManager
 import com.tunawicara.app.data.model.MateriWicara
 import com.tunawicara.app.domain.repository.MateriWicaraRepository
+import com.tunawicara.app.domain.repository.PuzzleRewardRepository
 import com.tunawicara.app.domain.usecase.GetMateriWithProgressUseCase
 import com.tunawicara.app.domain.usecase.MateriWithProgress
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -24,7 +25,8 @@ class LatihanViewModel @Inject constructor(
     private val materiWicaraRepository: MateriWicaraRepository,
     private val audioRecorderManager: AudioRecorderManager,
     private val audioPlayerManager: AudioPlayerManager,
-    private val firebaseAuth: FirebaseAuth
+    private val firebaseAuth: FirebaseAuth,
+    private val puzzleRewardRepository: PuzzleRewardRepository
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<LatihanState>(LatihanState.Loading)
@@ -189,6 +191,9 @@ class LatihanViewModel @Inject constructor(
                     println("Recording saved to: $it")
                     // Mark current materi as recorded
                     markMateriAsRecorded(it)
+                    
+                    // Add a practice session token for puzzle unlock
+                    puzzleRewardRepository.incrementPracticeSessionCount()
                     
                     // Simulate score calculation
                     simulateSimilarityCalculation()

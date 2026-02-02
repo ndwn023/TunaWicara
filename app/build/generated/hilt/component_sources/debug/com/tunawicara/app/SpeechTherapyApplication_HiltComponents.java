@@ -2,9 +2,11 @@ package com.tunawicara.app;
 
 import com.tunawicara.app.di.AppModule;
 import com.tunawicara.app.di.FirebaseModule;
+import com.tunawicara.app.di.PuzzleRewardModule;
 import com.tunawicara.app.presentation.auth.AuthViewModel_HiltModules;
 import com.tunawicara.app.presentation.home.HomeViewModel_HiltModules;
 import com.tunawicara.app.presentation.latihan.LatihanViewModel_HiltModules;
+import com.tunawicara.app.presentation.trofi.PuzzleRewardViewModelWrapper_HiltModules;
 import dagger.Binds;
 import dagger.Component;
 import dagger.Module;
@@ -132,6 +134,7 @@ public final class SpeechTherapyApplication_HiltComponents {
           ApplicationContextModule.class,
           FirebaseModule.class,
           HiltWrapper_FragmentGetContextFix_FragmentGetContextFixModule.class,
+          PuzzleRewardModule.class,
           ActivityRetainedCBuilderModule.class,
           ServiceCBuilderModule.class
       }
@@ -160,6 +163,7 @@ public final class SpeechTherapyApplication_HiltComponents {
           HiltWrapper_ActivityRetainedComponentManager_LifecycleModule.class,
           HomeViewModel_HiltModules.KeyModule.class,
           LatihanViewModel_HiltModules.KeyModule.class,
+          PuzzleRewardViewModelWrapper_HiltModules.KeyModule.class,
           ActivityCBuilderModule.class,
           ViewModelCBuilderModule.class
       }
@@ -200,7 +204,8 @@ public final class SpeechTherapyApplication_HiltComponents {
           AuthViewModel_HiltModules.BindsModule.class,
           HiltWrapper_HiltViewModelFactory_ViewModelModule.class,
           HomeViewModel_HiltModules.BindsModule.class,
-          LatihanViewModel_HiltModules.BindsModule.class
+          LatihanViewModel_HiltModules.BindsModule.class,
+          PuzzleRewardViewModelWrapper_HiltModules.BindsModule.class
       }
   )
   @ViewModelScoped

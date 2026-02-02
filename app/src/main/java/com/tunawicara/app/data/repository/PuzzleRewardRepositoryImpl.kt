@@ -50,7 +50,17 @@ class PuzzleRewardRepositoryImpl @Inject constructor(
         dataStore.resetPuzzle(puzzleId)
     }
     
-    override fun getTotalPieces(): Int {
-        return PuzzleRewardDataStore.TOTAL_PIECES
+    override fun getTotalPieces(): Int = PuzzleRewardDataStore.TOTAL_PIECES
+
+    override fun getPracticeSessionCount(): Flow<Int> {
+        return dataStore.getPracticeSessionCount()
+    }
+
+    override suspend fun incrementPracticeSessionCount() {
+        dataStore.incrementPracticeSessionCount()
+    }
+
+    override suspend fun decrementPracticeSessionCount() {
+        dataStore.decrementPracticeSessionCount()
     }
 }

@@ -227,14 +227,20 @@ fun PuzzleRewardCard(
                 // Use LocalContext for toast
                 val context = androidx.compose.ui.platform.LocalContext.current
                 
+                // Show toast when error occurs
+                LaunchedEffect(state.error) {
+                    state.error?.let {
+                        android.widget.Toast.makeText(context, it, android.widget.Toast.LENGTH_LONG).show()
+                    }
+                }
+                
                 Button(
                     onClick = { 
                         viewModel.unlockNextPiece()
-                        
                     },
                     modifier = Modifier.weight(1f),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = TurquoiseBlue
+                        containerColor = if (state.practiceSessionCount > 0) TurquoiseBlue else Color.Gray
                     ),
                     enabled = !state.isComplete && !state.isLoading,
                     shape = RoundedCornerShape(12.dp)
@@ -253,7 +259,7 @@ fun PuzzleRewardCard(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = if (state.isComplete) "Selesai!" else "Buka Bagian",
+                            text = if (state.isComplete) "Selesai!" else "Buka Bagian (${state.practiceSessionCount})",
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Medium
                         )
