@@ -162,7 +162,10 @@ class AuthViewModel @Inject constructor(
             
             val result = authRepository.updateUserProfile(
                 fullName = _fullName.value.trim(),
-                phoneNumber = _phoneNumber.value.trim()
+                phoneNumber = _phoneNumber.value.trim(),
+                username = "",
+                birthDate = "",
+                photoUri = null
             )
             
             _authState.value = result.fold(

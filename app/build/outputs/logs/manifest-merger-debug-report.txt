@@ -13,9 +13,12 @@ MERGED from [com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/ca
 MERGED from [com.google.android.gms:play-services-auth-api-phone:18.0.1] /home/nicholas/.gradle/caches/transforms-3/5086ecfb94651fb2db99e143eac625c9/transformed/play-services-auth-api-phone-18.0.1/AndroidManifest.xml:2:1-7:12
 MERGED from [com.google.android.gms:play-services-auth-base:18.0.4] /home/nicholas/.gradle/caches/transforms-3/5385558c16bdac90fa54180b16efcc58/transformed/play-services-auth-base-18.0.4/AndroidManifest.xml:2:1-7:12
 MERGED from [com.google.android.gms:play-services-fido:20.0.1] /home/nicholas/.gradle/caches/transforms-3/afa00dc33e66b9b02982a87cc79ec60c/transformed/play-services-fido-20.0.1/AndroidManifest.xml:2:1-10:12
+MERGED from [com.google.firebase:firebase-storage-ktx:20.3.0] /home/nicholas/.gradle/caches/transforms-3/1007a11e6a2794ab178628d14e8ffff1/transformed/firebase-storage-ktx-20.3.0/AndroidManifest.xml:2:1-18:12
+MERGED from [com.google.firebase:firebase-storage:20.3.0] /home/nicholas/.gradle/caches/transforms-3/b15347faf889831c6429c6dba9432dd8/transformed/firebase-storage-20.3.0/AndroidManifest.xml:15:1-39:12
 MERGED from [com.google.firebase:firebase-firestore-ktx:24.10.0] /home/nicholas/.gradle/caches/transforms-3/1c015897152648ec681946f37a3b0c1d/transformed/firebase-firestore-ktx-24.10.0/AndroidManifest.xml:2:1-18:12
 MERGED from [com.google.firebase:firebase-firestore:24.10.0] /home/nicholas/.gradle/caches/transforms-3/9edbbd07362ca0b716bccdcea23bea2e/transformed/firebase-firestore-24.10.0/AndroidManifest.xml:2:1-26:12
-MERGED from [com.google.firebase:firebase-appcheck-interop:17.0.0] /home/nicholas/.gradle/caches/transforms-3/f0dcb8a233061a63cfdf53fd4a73990e/transformed/firebase-appcheck-interop-17.0.0/AndroidManifest.xml:15:1-25:12
+MERGED from [com.google.firebase:firebase-appcheck:17.1.1] /home/nicholas/.gradle/caches/transforms-3/0da7da728e47024c5c1ca08fdcf2fc6e/transformed/firebase-appcheck-17.1.1/AndroidManifest.xml:15:1-34:12
+MERGED from [com.google.firebase:firebase-appcheck-interop:17.1.0] /home/nicholas/.gradle/caches/transforms-3/7ecf713c44f34359511fe34d0a1ddd40/transformed/firebase-appcheck-interop-17.1.0/AndroidManifest.xml:15:1-23:12
 MERGED from [com.google.firebase:firebase-database-collection:18.0.1] /home/nicholas/.gradle/caches/transforms-3/6fb836f667b23dc633979784cd098708/transformed/firebase-database-collection-18.0.1/AndroidManifest.xml:2:1-9:12
 MERGED from [com.google.android.gms:play-services-base:18.0.1] /home/nicholas/.gradle/caches/transforms-3/c56f56cf5c7627f2b91becaf9042d9bd/transformed/play-services-base-18.0.1/AndroidManifest.xml:16:1-24:12
 MERGED from [com.google.firebase:firebase-common-ktx:20.4.2] /home/nicholas/.gradle/caches/transforms-3/e677862846b8014eeb12e2c0b0b2ef67/transformed/firebase-common-ktx-20.4.2/AndroidManifest.xml:2:1-18:12
@@ -118,6 +121,8 @@ uses-permission#android.permission.INTERNET
 ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:6:5-67
 MERGED from [com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:25:5-67
 MERGED from [com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:25:5-67
+MERGED from [com.google.firebase:firebase-storage:20.3.0] /home/nicholas/.gradle/caches/transforms-3/b15347faf889831c6429c6dba9432dd8/transformed/firebase-storage-20.3.0/AndroidManifest.xml:24:5-67
+MERGED from [com.google.firebase:firebase-storage:20.3.0] /home/nicholas/.gradle/caches/transforms-3/b15347faf889831c6429c6dba9432dd8/transformed/firebase-storage-20.3.0/AndroidManifest.xml:24:5-67
 MERGED from [com.google.firebase:firebase-firestore:24.10.0] /home/nicholas/.gradle/caches/transforms-3/9edbbd07362ca0b716bccdcea23bea2e/transformed/firebase-firestore-24.10.0/AndroidManifest.xml:11:5-67
 MERGED from [com.google.firebase:firebase-firestore:24.10.0] /home/nicholas/.gradle/caches/transforms-3/9edbbd07362ca0b716bccdcea23bea2e/transformed/firebase-firestore-24.10.0/AndroidManifest.xml:11:5-67
 MERGED from [com.google.android.recaptcha:recaptcha:18.1.2] /home/nicholas/.gradle/caches/transforms-3/61cb2e6df4b9bac07bd97c6d2f97b5ff/transformed/recaptcha-18.1.2/AndroidManifest.xml:7:5-67
@@ -128,6 +133,8 @@ uses-permission#android.permission.ACCESS_NETWORK_STATE
 ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:7:5-79
 MERGED from [com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:26:5-79
 MERGED from [com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:26:5-79
+MERGED from [com.google.firebase:firebase-storage:20.3.0] /home/nicholas/.gradle/caches/transforms-3/b15347faf889831c6429c6dba9432dd8/transformed/firebase-storage-20.3.0/AndroidManifest.xml:23:5-79
+MERGED from [com.google.firebase:firebase-storage:20.3.0] /home/nicholas/.gradle/caches/transforms-3/b15347faf889831c6429c6dba9432dd8/transformed/firebase-storage-20.3.0/AndroidManifest.xml:23:5-79
 MERGED from [com.google.firebase:firebase-firestore:24.10.0] /home/nicholas/.gradle/caches/transforms-3/9edbbd07362ca0b716bccdcea23bea2e/transformed/firebase-firestore-24.10.0/AndroidManifest.xml:10:5-79
 MERGED from [com.google.firebase:firebase-firestore:24.10.0] /home/nicholas/.gradle/caches/transforms-3/9edbbd07362ca0b716bccdcea23bea2e/transformed/firebase-firestore-24.10.0/AndroidManifest.xml:10:5-79
 MERGED from [com.google.android.recaptcha:recaptcha:18.1.2] /home/nicholas/.gradle/caches/transforms-3/61cb2e6df4b9bac07bd97c6d2f97b5ff/transformed/recaptcha-18.1.2/AndroidManifest.xml:8:5-79
@@ -147,12 +154,18 @@ MERGED from [com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/ca
 MERGED from [com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:28:5-73:19
 MERGED from [com.google.android.gms:play-services-fido:20.0.1] /home/nicholas/.gradle/caches/transforms-3/afa00dc33e66b9b02982a87cc79ec60c/transformed/play-services-fido-20.0.1/AndroidManifest.xml:7:5-8:19
 MERGED from [com.google.android.gms:play-services-fido:20.0.1] /home/nicholas/.gradle/caches/transforms-3/afa00dc33e66b9b02982a87cc79ec60c/transformed/play-services-fido-20.0.1/AndroidManifest.xml:7:5-8:19
+MERGED from [com.google.firebase:firebase-storage-ktx:20.3.0] /home/nicholas/.gradle/caches/transforms-3/1007a11e6a2794ab178628d14e8ffff1/transformed/firebase-storage-ktx-20.3.0/AndroidManifest.xml:8:5-16:19
+MERGED from [com.google.firebase:firebase-storage-ktx:20.3.0] /home/nicholas/.gradle/caches/transforms-3/1007a11e6a2794ab178628d14e8ffff1/transformed/firebase-storage-ktx-20.3.0/AndroidManifest.xml:8:5-16:19
+MERGED from [com.google.firebase:firebase-storage:20.3.0] /home/nicholas/.gradle/caches/transforms-3/b15347faf889831c6429c6dba9432dd8/transformed/firebase-storage-20.3.0/AndroidManifest.xml:26:5-37:19
+MERGED from [com.google.firebase:firebase-storage:20.3.0] /home/nicholas/.gradle/caches/transforms-3/b15347faf889831c6429c6dba9432dd8/transformed/firebase-storage-20.3.0/AndroidManifest.xml:26:5-37:19
 MERGED from [com.google.firebase:firebase-firestore-ktx:24.10.0] /home/nicholas/.gradle/caches/transforms-3/1c015897152648ec681946f37a3b0c1d/transformed/firebase-firestore-ktx-24.10.0/AndroidManifest.xml:8:5-16:19
 MERGED from [com.google.firebase:firebase-firestore-ktx:24.10.0] /home/nicholas/.gradle/caches/transforms-3/1c015897152648ec681946f37a3b0c1d/transformed/firebase-firestore-ktx-24.10.0/AndroidManifest.xml:8:5-16:19
 MERGED from [com.google.firebase:firebase-firestore:24.10.0] /home/nicholas/.gradle/caches/transforms-3/9edbbd07362ca0b716bccdcea23bea2e/transformed/firebase-firestore-24.10.0/AndroidManifest.xml:13:5-24:19
 MERGED from [com.google.firebase:firebase-firestore:24.10.0] /home/nicholas/.gradle/caches/transforms-3/9edbbd07362ca0b716bccdcea23bea2e/transformed/firebase-firestore-24.10.0/AndroidManifest.xml:13:5-24:19
-MERGED from [com.google.firebase:firebase-appcheck-interop:17.0.0] /home/nicholas/.gradle/caches/transforms-3/f0dcb8a233061a63cfdf53fd4a73990e/transformed/firebase-appcheck-interop-17.0.0/AndroidManifest.xml:23:5-20
-MERGED from [com.google.firebase:firebase-appcheck-interop:17.0.0] /home/nicholas/.gradle/caches/transforms-3/f0dcb8a233061a63cfdf53fd4a73990e/transformed/firebase-appcheck-interop-17.0.0/AndroidManifest.xml:23:5-20
+MERGED from [com.google.firebase:firebase-appcheck:17.1.1] /home/nicholas/.gradle/caches/transforms-3/0da7da728e47024c5c1ca08fdcf2fc6e/transformed/firebase-appcheck-17.1.1/AndroidManifest.xml:21:5-32:19
+MERGED from [com.google.firebase:firebase-appcheck:17.1.1] /home/nicholas/.gradle/caches/transforms-3/0da7da728e47024c5c1ca08fdcf2fc6e/transformed/firebase-appcheck-17.1.1/AndroidManifest.xml:21:5-32:19
+MERGED from [com.google.firebase:firebase-appcheck-interop:17.1.0] /home/nicholas/.gradle/caches/transforms-3/7ecf713c44f34359511fe34d0a1ddd40/transformed/firebase-appcheck-interop-17.1.0/AndroidManifest.xml:21:5-20
+MERGED from [com.google.firebase:firebase-appcheck-interop:17.1.0] /home/nicholas/.gradle/caches/transforms-3/7ecf713c44f34359511fe34d0a1ddd40/transformed/firebase-appcheck-interop-17.1.0/AndroidManifest.xml:21:5-20
 MERGED from [com.google.android.gms:play-services-base:18.0.1] /home/nicholas/.gradle/caches/transforms-3/c56f56cf5c7627f2b91becaf9042d9bd/transformed/play-services-base-18.0.1/AndroidManifest.xml:19:5-23:19
 MERGED from [com.google.android.gms:play-services-base:18.0.1] /home/nicholas/.gradle/caches/transforms-3/c56f56cf5c7627f2b91becaf9042d9bd/transformed/play-services-base-18.0.1/AndroidManifest.xml:19:5-23:19
 MERGED from [com.google.firebase:firebase-common-ktx:20.4.2] /home/nicholas/.gradle/caches/transforms-3/e677862846b8014eeb12e2c0b0b2ef67/transformed/firebase-common-ktx-20.4.2/AndroidManifest.xml:8:5-16:19
@@ -243,12 +256,18 @@ MERGED from [com.google.android.gms:play-services-auth-base:18.0.4] /home/nichol
 MERGED from [com.google.android.gms:play-services-auth-base:18.0.4] /home/nicholas/.gradle/caches/transforms-3/5385558c16bdac90fa54180b16efcc58/transformed/play-services-auth-base-18.0.4/AndroidManifest.xml:5:5-44
 MERGED from [com.google.android.gms:play-services-fido:20.0.1] /home/nicholas/.gradle/caches/transforms-3/afa00dc33e66b9b02982a87cc79ec60c/transformed/play-services-fido-20.0.1/AndroidManifest.xml:5:5-44
 MERGED from [com.google.android.gms:play-services-fido:20.0.1] /home/nicholas/.gradle/caches/transforms-3/afa00dc33e66b9b02982a87cc79ec60c/transformed/play-services-fido-20.0.1/AndroidManifest.xml:5:5-44
+MERGED from [com.google.firebase:firebase-storage-ktx:20.3.0] /home/nicholas/.gradle/caches/transforms-3/1007a11e6a2794ab178628d14e8ffff1/transformed/firebase-storage-ktx-20.3.0/AndroidManifest.xml:5:5-44
+MERGED from [com.google.firebase:firebase-storage-ktx:20.3.0] /home/nicholas/.gradle/caches/transforms-3/1007a11e6a2794ab178628d14e8ffff1/transformed/firebase-storage-ktx-20.3.0/AndroidManifest.xml:5:5-44
+MERGED from [com.google.firebase:firebase-storage:20.3.0] /home/nicholas/.gradle/caches/transforms-3/b15347faf889831c6429c6dba9432dd8/transformed/firebase-storage-20.3.0/AndroidManifest.xml:19:5-44
+MERGED from [com.google.firebase:firebase-storage:20.3.0] /home/nicholas/.gradle/caches/transforms-3/b15347faf889831c6429c6dba9432dd8/transformed/firebase-storage-20.3.0/AndroidManifest.xml:19:5-44
 MERGED from [com.google.firebase:firebase-firestore-ktx:24.10.0] /home/nicholas/.gradle/caches/transforms-3/1c015897152648ec681946f37a3b0c1d/transformed/firebase-firestore-ktx-24.10.0/AndroidManifest.xml:5:5-44
 MERGED from [com.google.firebase:firebase-firestore-ktx:24.10.0] /home/nicholas/.gradle/caches/transforms-3/1c015897152648ec681946f37a3b0c1d/transformed/firebase-firestore-ktx-24.10.0/AndroidManifest.xml:5:5-44
 MERGED from [com.google.firebase:firebase-firestore:24.10.0] /home/nicholas/.gradle/caches/transforms-3/9edbbd07362ca0b716bccdcea23bea2e/transformed/firebase-firestore-24.10.0/AndroidManifest.xml:6:5-44
 MERGED from [com.google.firebase:firebase-firestore:24.10.0] /home/nicholas/.gradle/caches/transforms-3/9edbbd07362ca0b716bccdcea23bea2e/transformed/firebase-firestore-24.10.0/AndroidManifest.xml:6:5-44
-MERGED from [com.google.firebase:firebase-appcheck-interop:17.0.0] /home/nicholas/.gradle/caches/transforms-3/f0dcb8a233061a63cfdf53fd4a73990e/transformed/firebase-appcheck-interop-17.0.0/AndroidManifest.xml:18:5-20:41
-MERGED from [com.google.firebase:firebase-appcheck-interop:17.0.0] /home/nicholas/.gradle/caches/transforms-3/f0dcb8a233061a63cfdf53fd4a73990e/transformed/firebase-appcheck-interop-17.0.0/AndroidManifest.xml:18:5-20:41
+MERGED from [com.google.firebase:firebase-appcheck:17.1.1] /home/nicholas/.gradle/caches/transforms-3/0da7da728e47024c5c1ca08fdcf2fc6e/transformed/firebase-appcheck-17.1.1/AndroidManifest.xml:18:5-44
+MERGED from [com.google.firebase:firebase-appcheck:17.1.1] /home/nicholas/.gradle/caches/transforms-3/0da7da728e47024c5c1ca08fdcf2fc6e/transformed/firebase-appcheck-17.1.1/AndroidManifest.xml:18:5-44
+MERGED from [com.google.firebase:firebase-appcheck-interop:17.1.0] /home/nicholas/.gradle/caches/transforms-3/7ecf713c44f34359511fe34d0a1ddd40/transformed/firebase-appcheck-interop-17.1.0/AndroidManifest.xml:18:5-44
+MERGED from [com.google.firebase:firebase-appcheck-interop:17.1.0] /home/nicholas/.gradle/caches/transforms-3/7ecf713c44f34359511fe34d0a1ddd40/transformed/firebase-appcheck-interop-17.1.0/AndroidManifest.xml:18:5-44
 MERGED from [com.google.firebase:firebase-database-collection:18.0.1] /home/nicholas/.gradle/caches/transforms-3/6fb836f667b23dc633979784cd098708/transformed/firebase-database-collection-18.0.1/AndroidManifest.xml:5:5-7:41
 MERGED from [com.google.firebase:firebase-database-collection:18.0.1] /home/nicholas/.gradle/caches/transforms-3/6fb836f667b23dc633979784cd098708/transformed/firebase-database-collection-18.0.1/AndroidManifest.xml:5:5-7:41
 MERGED from [com.google.android.gms:play-services-base:18.0.1] /home/nicholas/.gradle/caches/transforms-3/c56f56cf5c7627f2b91becaf9042d9bd/transformed/play-services-base-18.0.1/AndroidManifest.xml:18:5-43
@@ -447,10 +466,16 @@ service#com.google.firebase.components.ComponentDiscoveryService
 ADDED from [com.google.firebase:firebase-auth-ktx:22.3.0] /home/nicholas/.gradle/caches/transforms-3/717894318d3c0da7e5140d30c71c98ba/transformed/firebase-auth-ktx-22.3.0/AndroidManifest.xml:8:9-14:19
 MERGED from [com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:66:9-72:19
 MERGED from [com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:66:9-72:19
+MERGED from [com.google.firebase:firebase-storage-ktx:20.3.0] /home/nicholas/.gradle/caches/transforms-3/1007a11e6a2794ab178628d14e8ffff1/transformed/firebase-storage-ktx-20.3.0/AndroidManifest.xml:9:9-15:19
+MERGED from [com.google.firebase:firebase-storage-ktx:20.3.0] /home/nicholas/.gradle/caches/transforms-3/1007a11e6a2794ab178628d14e8ffff1/transformed/firebase-storage-ktx-20.3.0/AndroidManifest.xml:9:9-15:19
+MERGED from [com.google.firebase:firebase-storage:20.3.0] /home/nicholas/.gradle/caches/transforms-3/b15347faf889831c6429c6dba9432dd8/transformed/firebase-storage-20.3.0/AndroidManifest.xml:27:9-36:19
+MERGED from [com.google.firebase:firebase-storage:20.3.0] /home/nicholas/.gradle/caches/transforms-3/b15347faf889831c6429c6dba9432dd8/transformed/firebase-storage-20.3.0/AndroidManifest.xml:27:9-36:19
 MERGED from [com.google.firebase:firebase-firestore-ktx:24.10.0] /home/nicholas/.gradle/caches/transforms-3/1c015897152648ec681946f37a3b0c1d/transformed/firebase-firestore-ktx-24.10.0/AndroidManifest.xml:9:9-15:19
 MERGED from [com.google.firebase:firebase-firestore-ktx:24.10.0] /home/nicholas/.gradle/caches/transforms-3/1c015897152648ec681946f37a3b0c1d/transformed/firebase-firestore-ktx-24.10.0/AndroidManifest.xml:9:9-15:19
 MERGED from [com.google.firebase:firebase-firestore:24.10.0] /home/nicholas/.gradle/caches/transforms-3/9edbbd07362ca0b716bccdcea23bea2e/transformed/firebase-firestore-24.10.0/AndroidManifest.xml:14:9-23:19
 MERGED from [com.google.firebase:firebase-firestore:24.10.0] /home/nicholas/.gradle/caches/transforms-3/9edbbd07362ca0b716bccdcea23bea2e/transformed/firebase-firestore-24.10.0/AndroidManifest.xml:14:9-23:19
+MERGED from [com.google.firebase:firebase-appcheck:17.1.1] /home/nicholas/.gradle/caches/transforms-3/0da7da728e47024c5c1ca08fdcf2fc6e/transformed/firebase-appcheck-17.1.1/AndroidManifest.xml:22:9-31:19
+MERGED from [com.google.firebase:firebase-appcheck:17.1.1] /home/nicholas/.gradle/caches/transforms-3/0da7da728e47024c5c1ca08fdcf2fc6e/transformed/firebase-appcheck-17.1.1/AndroidManifest.xml:22:9-31:19
 MERGED from [com.google.firebase:firebase-common-ktx:20.4.2] /home/nicholas/.gradle/caches/transforms-3/e677862846b8014eeb12e2c0b0b2ef67/transformed/firebase-common-ktx-20.4.2/AndroidManifest.xml:9:9-15:19
 MERGED from [com.google.firebase:firebase-common-ktx:20.4.2] /home/nicholas/.gradle/caches/transforms-3/e677862846b8014eeb12e2c0b0b2ef67/transformed/firebase-common-ktx-20.4.2/AndroidManifest.xml:9:9-15:19
 MERGED from [com.google.firebase:firebase-common:20.4.2] /home/nicholas/.gradle/caches/transforms-3/ed126a9f2ae79ad2f2e1b1744926f0b5/transformed/firebase-common-20.4.2/AndroidManifest.xml:30:9-38:19
@@ -523,6 +548,24 @@ ADDED from [com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/cac
 		ADDED from [com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:71:17-82
 	android:name
 		ADDED from [com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:70:17-109
+meta-data#com.google.firebase.components:com.google.firebase.storage.ktx.FirebaseStorageLegacyRegistrar
+ADDED from [com.google.firebase:firebase-storage-ktx:20.3.0] /home/nicholas/.gradle/caches/transforms-3/1007a11e6a2794ab178628d14e8ffff1/transformed/firebase-storage-ktx-20.3.0/AndroidManifest.xml:12:13-14:85
+	android:value
+		ADDED from [com.google.firebase:firebase-storage-ktx:20.3.0] /home/nicholas/.gradle/caches/transforms-3/1007a11e6a2794ab178628d14e8ffff1/transformed/firebase-storage-ktx-20.3.0/AndroidManifest.xml:14:17-82
+	android:name
+		ADDED from [com.google.firebase:firebase-storage-ktx:20.3.0] /home/nicholas/.gradle/caches/transforms-3/1007a11e6a2794ab178628d14e8ffff1/transformed/firebase-storage-ktx-20.3.0/AndroidManifest.xml:13:17-125
+meta-data#com.google.firebase.components:com.google.firebase.storage.FirebaseStorageKtxRegistrar
+ADDED from [com.google.firebase:firebase-storage:20.3.0] /home/nicholas/.gradle/caches/transforms-3/b15347faf889831c6429c6dba9432dd8/transformed/firebase-storage-20.3.0/AndroidManifest.xml:30:13-32:85
+	android:value
+		ADDED from [com.google.firebase:firebase-storage:20.3.0] /home/nicholas/.gradle/caches/transforms-3/b15347faf889831c6429c6dba9432dd8/transformed/firebase-storage-20.3.0/AndroidManifest.xml:32:17-82
+	android:name
+		ADDED from [com.google.firebase:firebase-storage:20.3.0] /home/nicholas/.gradle/caches/transforms-3/b15347faf889831c6429c6dba9432dd8/transformed/firebase-storage-20.3.0/AndroidManifest.xml:31:17-118
+meta-data#com.google.firebase.components:com.google.firebase.storage.StorageRegistrar
+ADDED from [com.google.firebase:firebase-storage:20.3.0] /home/nicholas/.gradle/caches/transforms-3/b15347faf889831c6429c6dba9432dd8/transformed/firebase-storage-20.3.0/AndroidManifest.xml:33:13-35:85
+	android:value
+		ADDED from [com.google.firebase:firebase-storage:20.3.0] /home/nicholas/.gradle/caches/transforms-3/b15347faf889831c6429c6dba9432dd8/transformed/firebase-storage-20.3.0/AndroidManifest.xml:35:17-82
+	android:name
+		ADDED from [com.google.firebase:firebase-storage:20.3.0] /home/nicholas/.gradle/caches/transforms-3/b15347faf889831c6429c6dba9432dd8/transformed/firebase-storage-20.3.0/AndroidManifest.xml:34:17-107
 meta-data#com.google.firebase.components:com.google.firebase.firestore.ktx.FirebaseFirestoreLegacyRegistrar
 ADDED from [com.google.firebase:firebase-firestore-ktx:24.10.0] /home/nicholas/.gradle/caches/transforms-3/1c015897152648ec681946f37a3b0c1d/transformed/firebase-firestore-ktx-24.10.0/AndroidManifest.xml:12:13-14:85
 	android:value
@@ -541,6 +584,18 @@ ADDED from [com.google.firebase:firebase-firestore:24.10.0] /home/nicholas/.grad
 		ADDED from [com.google.firebase:firebase-firestore:24.10.0] /home/nicholas/.gradle/caches/transforms-3/9edbbd07362ca0b716bccdcea23bea2e/transformed/firebase-firestore-24.10.0/AndroidManifest.xml:22:17-82
 	android:name
 		ADDED from [com.google.firebase:firebase-firestore:24.10.0] /home/nicholas/.gradle/caches/transforms-3/9edbbd07362ca0b716bccdcea23bea2e/transformed/firebase-firestore-24.10.0/AndroidManifest.xml:21:17-111
+meta-data#com.google.firebase.components:com.google.firebase.appcheck.FirebaseAppCheckKtxRegistrar
+ADDED from [com.google.firebase:firebase-appcheck:17.1.1] /home/nicholas/.gradle/caches/transforms-3/0da7da728e47024c5c1ca08fdcf2fc6e/transformed/firebase-appcheck-17.1.1/AndroidManifest.xml:25:13-27:85
+	android:value
+		ADDED from [com.google.firebase:firebase-appcheck:17.1.1] /home/nicholas/.gradle/caches/transforms-3/0da7da728e47024c5c1ca08fdcf2fc6e/transformed/firebase-appcheck-17.1.1/AndroidManifest.xml:27:17-82
+	android:name
+		ADDED from [com.google.firebase:firebase-appcheck:17.1.1] /home/nicholas/.gradle/caches/transforms-3/0da7da728e47024c5c1ca08fdcf2fc6e/transformed/firebase-appcheck-17.1.1/AndroidManifest.xml:26:17-120
+meta-data#com.google.firebase.components:com.google.firebase.appcheck.FirebaseAppCheckRegistrar
+ADDED from [com.google.firebase:firebase-appcheck:17.1.1] /home/nicholas/.gradle/caches/transforms-3/0da7da728e47024c5c1ca08fdcf2fc6e/transformed/firebase-appcheck-17.1.1/AndroidManifest.xml:28:13-30:85
+	android:value
+		ADDED from [com.google.firebase:firebase-appcheck:17.1.1] /home/nicholas/.gradle/caches/transforms-3/0da7da728e47024c5c1ca08fdcf2fc6e/transformed/firebase-appcheck-17.1.1/AndroidManifest.xml:30:17-82
+	android:name
+		ADDED from [com.google.firebase:firebase-appcheck:17.1.1] /home/nicholas/.gradle/caches/transforms-3/0da7da728e47024c5c1ca08fdcf2fc6e/transformed/firebase-appcheck-17.1.1/AndroidManifest.xml:29:17-117
 activity#com.google.android.gms.common.api.GoogleApiActivity
 ADDED from [com.google.android.gms:play-services-base:18.0.1] /home/nicholas/.gradle/caches/transforms-3/c56f56cf5c7627f2b91becaf9042d9bd/transformed/play-services-base-18.0.1/AndroidManifest.xml:20:9-22:45
 	android:exported

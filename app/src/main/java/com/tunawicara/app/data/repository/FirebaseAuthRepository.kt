@@ -1,9 +1,11 @@
 package com.tunawicara.app.data.repository
 
+import android.net.Uri
 import com.google.firebase.Timestamp
 import com.google.firebase.auth.AuthCredential
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.storage.FirebaseStorage
 import com.tunawicara.app.data.model.User
 import com.tunawicara.app.domain.repository.AuthRepository
 import kotlinx.coroutines.tasks.await
@@ -16,7 +18,8 @@ import javax.inject.Singleton
 @Singleton
 class FirebaseAuthRepository @Inject constructor(
     private val firebaseAuth: FirebaseAuth,
-    private val firestore: FirebaseFirestore
+    private val firestore: FirebaseFirestore,
+    private val storage: FirebaseStorage
 ) : AuthRepository {
     
     companion object {
@@ -134,17 +137,37 @@ class FirebaseAuthRepository @Inject constructor(
     
     override suspend fun updateUserProfile(
         fullName: String,
-        phoneNumber: String
+        username: String,
+        birthDate: String,
+        phoneNumber: String,
+        photoUri: Uri?
     ): Result<User> {
         return try {
             val firebaseUser = firebaseAuth.currentUser 
                 ?: return Result.failure(Exception("User tidak login"))
             
-            val updates = mapOf(
+            val updates = mutableMapOf<String, Any>(
                 "fullName" to fullName,
+                "username" to username,
+                "birthDate" to birthDate,
                 "phoneNumber" to phoneNumber
             )
             
+            // Upload photo if provided
+            if (photoUri != null) {
+                val storageRef = storage.reference.child("profile_images/${firebaseUser.uid}.jpg")
+                storageRef.putFile(photoUri).await()
+                val downloadUrl = storageRef.downloadUrl.await()
+                updates["photoUrl"] = downloadUrl.toString()
+                
+                // Also update profile in FirebaseAuth
+                val profileUpdates = com.google.firebase.auth.UserProfileChangeRequest.Builder()
+                    .setPhotoUri(downloadUrl)
+                    .build()
+                firebaseUser.updateProfile(profileUpdates).await()
+            }
+            
+            // Update Firestore
             firestore.collection(USERS_COLLECTION)
                 .document(firebaseUser.uid)
                 .update(updates)

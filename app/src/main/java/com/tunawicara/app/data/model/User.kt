@@ -10,6 +10,9 @@ data class User(
     val email: String = "",
     val fullName: String = "",
     val phoneNumber: String = "",
+    val username: String = "",
+    val birthDate: String = "",
+    val photoUrl: String = "",
     val role: String = "user",
     val createdAt: Timestamp? = null
 )

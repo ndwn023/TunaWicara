@@ -1,5 +1,6 @@
 package com.tunawicara.app.domain.repository
 
+import android.net.Uri
 import com.google.firebase.auth.AuthCredential
 import com.tunawicara.app.data.model.User
 
@@ -32,9 +33,15 @@ interface AuthRepository {
     /**
      * Update user profile (for completing profile after Google sign-in)
      */
+    /**
+     * Update user profile (for completing profile after Google sign-in)
+     */
     suspend fun updateUserProfile(
         fullName: String,
-        phoneNumber: String
+        username: String,
+        birthDate: String,
+        phoneNumber: String,
+        photoUri: Uri?
     ): Result<User>
     
     /**
