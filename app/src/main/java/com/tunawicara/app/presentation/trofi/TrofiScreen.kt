@@ -1,321 +1,295 @@
 package com.tunawicara.app.presentation.trofi
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
+import com.tunawicara.app.R
 import com.tunawicara.app.presentation.revoice.DarkText
-import com.tunawicara.app.presentation.revoice.MintGreen
 import com.tunawicara.app.presentation.revoice.TurquoiseBlue
 
 /**
- * Data class representing an achievement
+ * Puzzle images for daily rewards (7 images)
  */
-data class Achievement(
-    val days: Int,
-    val title: String,
-    val description: String,
-    val isUnlocked: Boolean = false
+private val puzzleImages = listOf(
+    R.drawable.puzzleimage_2,
+    R.drawable.puzzleimage_3,
+    R.drawable.puzzleimage_4,
+    R.drawable.puzzleimage_5,
+    R.drawable.puzzleimage_6,
+    R.drawable.puzzleimage_7,
+    R.drawable.puzzleimage_8
 )
 
 /**
- * Trofi Screen - Shows achievement milestones
+ * Trofi Screen - Full screen puzzle carousel
  */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun TrofiScreen() {
-    // Sample achievements - in real app, this would come from ViewModel
-    val achievements = listOf(
-        Achievement(1, "Langkah Pertama", "Mulai perjalanan berbicara Anda!", true),
-        Achievement(3, "Spora Awal", "Konsisten 3 hari berturut-turut!", true),
-        Achievement(7, "Semangat Hebat", "Satu minggu penuh latihan!", false),
-        Achievement(15, "Bintang Bicara", "15 hari berlatih dengan giat!", false),
-        Achievement(30, "Pejuang Bicara", "Satu bulan penuh dedikasi!", false),
-        Achievement(50, "Pencapaian Emas", "50 hari konsistensi luar biasa!", false),
-        Achievement(75, "Bicara Konsisten", "75 hari tidak pernah menyerah!", false),
-        Achievement(100, "Sang Harapan", "100 hari - Anda luar biasa!", false),
-        Achievement(150, "Master Bicara", "150 hari menuju kesempurnaan!", false),
-        Achievement(200, "Legenda Bicara", "200 hari - Anda adalah inspirasi!", false)
-    )
-    
-    // Count unlocked achievements
-    val unlockedCount = achievements.count { it.isUnlocked }
-    val totalCount = achievements.size
+    val pagerState = rememberPagerState(pageCount = { puzzleImages.size })
     
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(Color(0xFFF5F5F5))
     ) {
-        // Progress Header
-        Card(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            shape = RoundedCornerShape(16.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = Color.White
-            ),
-            elevation = CardDefaults.cardElevation(4.dp)
+        // Header with title and page indicator
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            color = TurquoiseBlue,
+            shadowElevation = 4.dp
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(20.dp),
+                    .padding(vertical = 12.dp, horizontal = 16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    text = "Penghargaan Saya",
-                    fontSize = 20.sp,
+                    text = "🎨 Puzzle Harian",
+                    fontSize = 24.sp,
                     fontWeight = FontWeight.Bold,
-                    color = DarkText,
-                    modifier = Modifier.padding(bottom = 8.dp)
+                    color = Color.White
                 )
                 
                 Text(
-                    text = "Kumpulkan penghargaan dengan berlatih setiap hari!",
+                    text = "Selesaikan latihan untuk membuka gambar!",
                     fontSize = 13.sp,
-                    color = Color.Gray,
+                    color = Color.White.copy(alpha = 0.9f),
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(bottom = 16.dp)
+                    modifier = Modifier.padding(top = 4.dp)
                 )
                 
-                // Progress indicator
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = "Kemajuan Anda",
-                            fontSize = 12.sp,
-                            color = Color.Gray,
-                            modifier = Modifier.padding(bottom = 4.dp)
-                        )
-                        
-                        LinearProgressIndicator(
-                            progress = unlockedCount.toFloat() / totalCount,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(8.dp)
-                                .clip(RoundedCornerShape(4.dp)),
-                            color = TurquoiseBlue,
-                            trackColor = Color.LightGray.copy(alpha = 0.3f)
-                        )
-                    }
-                    
-                    Spacer(modifier = Modifier.width(16.dp))
-                    
-                    Text(
-                        text = "$unlockedCount/$totalCount",
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = TurquoiseBlue
-                    )
-                }
+                Spacer(modifier = Modifier.height(16.dp))
+                
+                // Page counter
+                Text(
+                    text = "Puzzle ${pagerState.currentPage + 1} dari ${puzzleImages.size}",
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = Color.White.copy(alpha = 0.95f)
+                )
             }
         }
         
-        // Achievements Grid
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(2),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            items(achievements) { achievement ->
-                AchievementCard(achievement = achievement)
-            }
+        // Horizontal Pager with all puzzles
+        HorizontalPager(
+            state = pagerState,
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f),
+            pageSpacing = 16.dp,
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp)
+        ) { page ->
+            PuzzleRewardCard(
+                imageUrl = puzzleImages[page],
+                puzzleId = page, // Each page has its own puzzle ID (0-6)
+                puzzleNumber = page + 1,
+                totalPuzzles = puzzleImages.size,
+                modifier = Modifier.fillMaxSize()
+            )
         }
     }
 }
 
 /**
- * Individual achievement card with calendar design
+ * Individual puzzle reward card with its own state
  */
 @Composable
-fun AchievementCard(achievement: Achievement) {
+fun PuzzleRewardCard(
+    imageUrl: Int,
+    puzzleId: Int,
+    puzzleNumber: Int,
+    totalPuzzles: Int,
+    modifier: Modifier = Modifier
+) {
+    // Use remember to create a unique ViewModel key per puzzle
+    val viewModel = hiltViewModel<PuzzleRewardViewModelWrapper>(key = "puzzle_vm_$puzzleId")
+    
+    // Set the puzzle ID when the composable is first created
+    LaunchedEffect(puzzleId) {
+        viewModel.setPuzzleId(puzzleId)
+    }
+    
+    val state by viewModel.state.collectAsState()
+    
     Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .aspectRatio(0.75f),
-        shape = RoundedCornerShape(16.dp),
+        modifier = modifier,
+        elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
+        shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(
-            containerColor = if (achievement.isUnlocked) Color.White else Color.White.copy(alpha = 0.7f)
-        ),
-        elevation = CardDefaults.cardElevation(
-            defaultElevation = if (achievement.isUnlocked) 6.dp else 2.dp
+            containerColor = Color.White
         )
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(12.dp),
+                .padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Calendar-like header with hooks
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(8.dp)
-                    .background(
-                        color = Color(0xFF9E9E9E),
-                        shape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp)
-                    )
+            // Header
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceEvenly
-                ) {
-                    // Hook circles
-                    Box(
-                        modifier = Modifier
-                            .size(12.dp)
-                            .offset(y = (-2).dp)
-                            .background(Color(0xFF757575), CircleShape)
-                    )
-                    Box(
-                        modifier = Modifier
-                            .size(12.dp)
-                            .offset(y = (-2).dp)
-                            .background(Color(0xFF757575), CircleShape)
-                    )
-                }
-            }
-            
-            Spacer(modifier = Modifier.height(8.dp))
-            
-            // Calendar body with day number
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f)
-                    .background(
-                        color = Color.White,
-                        shape = RoundedCornerShape(8.dp)
-                    )
-                    .border(
-                        width = 2.dp,
-                        color = Color(0xFFE0E0E0),
-                        shape = RoundedCornerShape(8.dp)
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
-                ) {
+                Column {
                     Text(
-                        text = achievement.days.toString(),
-                        fontSize = 36.sp,
+                        text = "Puzzle #$puzzleNumber",
+                        fontSize = 20.sp,
                         fontWeight = FontWeight.Bold,
-                        color = if (achievement.isUnlocked) TurquoiseBlue else Color.Gray
+                        color = DarkText
                     )
-                    
                     Text(
-                        text = "Hari",
-                        fontSize = 12.sp,
+                        text = "Buka semua 9 bagian!",
+                        fontSize = 13.sp,
                         color = Color.Gray
                     )
                 }
                 
-                // Star icon in corner
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(8.dp),
-                    contentAlignment = Alignment.BottomEnd
+                // Progress badge
+                Surface(
+                    color = if (state.isComplete) Color(0xFF4CAF50) else TurquoiseBlue,
+                    shape = RoundedCornerShape(20.dp)
                 ) {
-                    Icon(
-                        imageVector = if (achievement.isUnlocked) Icons.Default.Star else Icons.Default.StarOutline,
-                        contentDescription = if (achievement.isUnlocked) "Unlocked" else "Locked",
-                        tint = if (achievement.isUnlocked) MintGreen else Color.LightGray,
-                        modifier = Modifier.size(28.dp)
-                    )
+                    Row(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = if (state.isComplete) Icons.Default.CheckCircle else Icons.Default.Lock,
+                            contentDescription = null,
+                            tint = Color.White,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(
+                            text = "${state.unlockedPieces.size}/${state.totalPieces}",
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White
+                        )
+                    }
                 }
             }
             
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(12.dp))
             
-            // Achievement title
+            // Puzzle Image Container
             Box(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .background(
-                        color = if (achievement.isUnlocked) TurquoiseBlue else Color(0xFF9E9E9E),
-                        shape = RoundedCornerShape(8.dp)
-                    )
-                    .padding(vertical = 8.dp, horizontal = 4.dp),
-                contentAlignment = Alignment.Center
+                    .weight(1f, fill = false)
+                    .fillMaxWidth(0.75f)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(Color.White) // Container background
+                    .border(1.dp, Color.LightGray.copy(alpha = 0.5f), RoundedCornerShape(16.dp)) // Optional border
             ) {
-                Text(
-                    text = achievement.title,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = Color.White,
-                    textAlign = TextAlign.Center,
-                    maxLines = 1
+                PuzzleRewardScreen(
+                    imageUrl = imageUrl,
+                    viewModel = viewModel,
+                    modifier = Modifier.fillMaxWidth()
                 )
             }
             
-            // Lock/Unlock indicator
-            if (!achievement.isUnlocked) {
-                Spacer(modifier = Modifier.height(4.dp))
-                Row(
-                    horizontalArrangement = Arrangement.Center,
-                    verticalAlignment = Alignment.CenterVertically
+            Spacer(modifier = Modifier.height(16.dp))
+            
+            Spacer(modifier = Modifier.height(16.dp))
+            
+            // Action Buttons
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                // Unlock button (Debug - remove in production)
+                // Use LocalContext for toast
+                val context = androidx.compose.ui.platform.LocalContext.current
+                
+                Button(
+                    onClick = { 
+                        viewModel.unlockNextPiece()
+                        
+                    },
+                    modifier = Modifier.weight(1f),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = TurquoiseBlue
+                    ),
+                    enabled = !state.isComplete && !state.isLoading,
+                    shape = RoundedCornerShape(12.dp)
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.Lock,
-                        contentDescription = "Locked",
-                        tint = Color.Gray,
-                        modifier = Modifier.size(14.dp)
-                    )
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text(
-                        text = "Terkunci",
-                        fontSize = 10.sp,
-                        color = Color.Gray
-                    )
+                    if (state.isLoading) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(20.dp),
+                            color = Color.White,
+                            strokeWidth = 2.dp
+                        )
+                    } else {
+                        Icon(
+                            imageVector = Icons.Default.Star,
+                            contentDescription = null,
+                            modifier = Modifier.size(20.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = if (state.isComplete) "Selesai!" else "Buka Bagian",
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
                 }
-            } else {
-                Spacer(modifier = Modifier.height(4.dp))
-                Row(
-                    horizontalArrangement = Arrangement.Center,
-                    verticalAlignment = Alignment.CenterVertically
+                
+                // Reset button
+                OutlinedButton(
+                    onClick = { viewModel.resetPuzzle() },
+                    modifier = Modifier.weight(0.5f),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        contentColor = Color.Gray
+                    )
                 ) {
                     Icon(
-                        imageVector = Icons.Default.CheckCircle,
-                        contentDescription = "Unlocked",
-                        tint = MintGreen,
-                        modifier = Modifier.size(14.dp)
-                    )
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text(
-                        text = "Terbuka",
-                        fontSize = 10.sp,
-                        color = MintGreen,
-                        fontWeight = FontWeight.Medium
+                        imageVector = Icons.Default.Refresh,
+                        contentDescription = null,
+                        modifier = Modifier.size(20.dp)
                     )
                 }
             }
+            
+            // Error message
+            if (state.error != null) {
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = state.error!!,
+                    fontSize = 12.sp,
+                    color = Color.Red,
+                    textAlign = TextAlign.Center
+                )
+            }
+            
+            // Extra spacing at the bottom for scrolling
+            Spacer(modifier = Modifier.height(16.dp))
         }
     }
 }
