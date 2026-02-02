@@ -4,6 +4,7 @@ import android.Manifest
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -43,10 +44,12 @@ val NavButtonOrange = Color(0xFFFFCCAA)
 val TextDark = Color(0xFF333333)
 
 @OptIn(ExperimentalMaterial3Api::class)
+
 @Composable
 fun LatihanScreen(
     viewModel: LatihanViewModel = hiltViewModel(),
-    onNavigateToExercise: (String) -> Unit
+    onNavigateToExercise: (String) -> Unit,
+    onNavigateBack: () -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val isRecording by viewModel.isRecording.collectAsState()
@@ -117,6 +120,7 @@ fun LatihanScreen(
                         isRecording = isRecording,
                         recordingDuration = recordingDuration,
                         similarityScore = similarityScore,
+                        onNavigateBack = onNavigateBack,
                         onStartRecording = {
                             viewModel.toggleRecordingWithPermission(
                                 onPermissionNeeded = {
@@ -150,6 +154,7 @@ fun MateriContent(
     isRecording: Boolean,
     recordingDuration: Long,
     similarityScore: Int?,
+    onNavigateBack: () -> Unit,
     onStartRecording: () -> Unit,
     onStopRecording: () -> Unit,
     onPlayRecording: () -> Unit,
@@ -177,6 +182,7 @@ fun MateriContent(
                 modifier = Modifier
                     .size(32.dp)
                     .clip(CircleShape)
+                    .clickable { onNavigateBack() }
                     .padding(4.dp),
                 tint = TextDark
             )

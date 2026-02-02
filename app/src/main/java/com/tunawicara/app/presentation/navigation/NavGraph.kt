@@ -97,6 +97,9 @@ fun NavGraph(
             LatihanScreen(
                 onNavigateToExercise = {
                     // TODO: Navigate to exercise detail
+                },
+                onNavigateBack = {
+                    navController.popBackStack()
                 }
             )
         }
