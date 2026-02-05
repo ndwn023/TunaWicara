@@ -55,6 +55,19 @@ fun LatihanScreen(
     val isRecording by viewModel.isRecording.collectAsState()
     val recordingDuration by viewModel.recordingDuration.collectAsState()
     val similarityScore by viewModel.similarityScore.collectAsState()
+    val sessionReport by viewModel.sessionReport.collectAsState()
+    
+    // If session is complete, show report screen
+    if (sessionReport != null) {
+        ReportScreen(
+            report = sessionReport!!,
+            onFinish = {
+                viewModel.resetSession()
+                onNavigateBack()
+            }
+        )
+        return
+    }
     
     // Permission launcher for microphone
     val permissionLauncher = rememberLauncherForActivityResult(
@@ -91,6 +104,8 @@ fun LatihanScreen(
                 )
             }
         },
+        // REMOVED: Bottom navigation - Using auto-next after recording
+        /*
         bottomBar = {
             if (uiState is LatihanState.Success) {
                 BottomNavigationBar(
@@ -101,6 +116,7 @@ fun LatihanScreen(
                 )
             }
         }
+        */
     ) { paddingValues ->
         Box(
             modifier = Modifier

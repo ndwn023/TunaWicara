@@ -47,6 +47,7 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+        isCoreLibraryDesugaringEnabled = true  // Enable Java 8+ APIs on older Android
     }
     
     kotlinOptions {
@@ -122,4 +123,7 @@ dependencies {
     // Debug
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
+    
+    // Desugaring for Java 8+ APIs (LocalDate, etc) on Android 24+
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4")
 }

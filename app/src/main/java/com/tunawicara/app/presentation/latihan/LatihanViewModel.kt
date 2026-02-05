@@ -22,7 +22,9 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
+import java.time.LocalDate
 import javax.inject.Inject
+import kotlin.random.Random
 
 @HiltViewModel
 class LatihanViewModel @Inject constructor(
@@ -60,6 +62,11 @@ class LatihanViewModel @Inject constructor(
     // Recognized Text State
     private val _recognizedText = MutableStateFlow<String?>(null)
     val recognizedText: StateFlow<String?> = _recognizedText.asStateFlow()
+    
+    // Session tracking for one-attempt feature
+    private val _sessionResults = mutableListOf<com.tunawicara.app.data.model.WordResult>()
+    private val _sessionReport = MutableStateFlow<com.tunawicara.app.data.model.SessionReport?>(null)
+    val sessionReport: StateFlow<com.tunawicara.app.data.model.SessionReport?> = _sessionReport.asStateFlow()
     
     val isPlaying = audioPlayerManager.isPlaying
     val playbackPosition = audioPlayerManager.currentPosition
@@ -130,15 +137,20 @@ class LatihanViewModel @Inject constructor(
                         // Optionally could fallback to mock here too if empty is considered an error
                     }
                     
+                    // Filter to daily 5 words
+                    val dailyWords = selectDailyWords(materiList, 5)
+                    
+                    println("Total words: ${materiList.size}, Daily words: ${dailyWords.size}")
+                    
                     val currentState = _uiState.value
                     val currentIndex = if (currentState is LatihanState.Success) {
-                        currentState.currentIndex
+                        currentState.currentIndex.coerceIn(0, (dailyWords.size - 1).coerceAtLeast(0))
                     } else {
                         0
                     }
                     _uiState.value = LatihanState.Success(
-                        materiList = materiList,
-                        currentIndex = currentIndex.coerceIn(0, (materiList.size - 1).coerceAtLeast(0))
+                        materiList = dailyWords,  // Only show daily selected words
+                        currentIndex = currentIndex
                     )
                 }
         }
@@ -167,6 +179,35 @@ class LatihanViewModel @Inject constructor(
             _similarityScore.value = null
         }
     }
+    
+    /**
+     * Select daily words based on current date
+     * Uses date as seed to ensure consistent selection throughout the day
+     * @param allWords All available words
+     * @param dailyCount Number of words to select (default 5)
+     * @return List of selected words for today
+     */
+    private fun selectDailyWords(
+        allWords: List<MateriWithProgress>,
+        dailyCount: Int = 5
+    ): List<MateriWithProgress> {
+        if (allWords.isEmpty()) return emptyList()
+        
+        // Get current date as string (e.g., "2026-02-05")
+        val today = LocalDate.now().toString()
+        
+        // Use date hashCode as seed for consistent randomization
+        val seed = today.hashCode().toLong()
+        val random = Random(seed)
+        
+        // Shuffle with seed and take first N words
+        val selectedWords = allWords.shuffled(random).take(dailyCount.coerceAtMost(allWords.size))
+        
+        println("Daily Words (${today}): ${selectedWords.map { it.materi.teks }}")
+        
+        return selectedWords
+    }
+
     
     /**
      * Mark current materi as recorded and save the recording path
@@ -313,6 +354,9 @@ class LatihanViewModel @Inject constructor(
             recognizedText.contains("cancelled")) {
             println("Error in recognized text. Score will be 0%")
             _similarityScore.value = 0
+            
+            // Still store result even if error
+            storeWordResult(recognizedText, 0)
             return
         }
 
@@ -325,6 +369,57 @@ class LatihanViewModel @Inject constructor(
         
         // Calculate score
         calculateSimilarity()
+        
+        // Store result and handle auto-next or report
+        val finalScore = _similarityScore.value ?: 0
+        storeWordResult(recognizedText, finalScore)
+    }
+    
+    /**
+     * Store word result and handle auto-next or show report
+     */
+    private suspend fun storeWordResult(recognizedWord: String, score: Int) {
+        val currentState = _uiState.value
+        if (currentState !is LatihanState.Success) return
+        
+        val currentMateri = currentState.currentMateri ?: return
+        
+        // Create and store result
+        val result = com.tunawicara.app.data.model.WordResult(
+            targetWord = currentMateri.materi.teks,
+            recognizedWord = recognizedWord,
+            score = score
+        )
+        _sessionResults.add(result)
+        
+        println("Stored result ${_sessionResults.size}/5: ${result.targetWord} = ${result.score}%")
+        
+        // Check if session complete (all 5 words done)
+        if (_sessionResults.size >= 5) {
+            // Generate final report
+            _sessionReport.value = com.tunawicara.app.data.model.SessionReport(
+                results = _sessionResults.toList(),
+                date = LocalDate.now().toString()
+            )
+            println("Session complete! Average: ${_sessionReport.value?.averageScore}%")
+        } else {
+            // Auto-next to next word after brief delay
+            delay(2000) // 2 seconds to show result
+            nextMateri()
+            // Reset for next word
+            _similarityScore.value = null
+            _recognizedText.value = null
+        }
+    }
+    
+    /**
+     * Reset session for new day
+     */
+    fun resetSession() {
+        _sessionResults.clear()
+        _sessionReport.value = null
+        _similarityScore.value = null
+        _recognizedText.value = null
     }
 
     private fun calculateSimilarity() {

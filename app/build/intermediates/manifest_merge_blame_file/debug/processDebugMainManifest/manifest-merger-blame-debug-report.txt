@@ -19,15 +19,15 @@
 13-->/home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:7:22-76
 14
 15    <permission
-15-->[androidx.core:core:1.12.0] /home/nicholas/.gradle/caches/transforms-3/cbf696cafec664038ad21bc580c1f928/transformed/core-1.12.0/AndroidManifest.xml:22:5-24:47
+15-->[androidx.core:core:1.12.0] /home/nicholas/.gradle/caches/8.13/transforms/77023c863f4b8d52aa3c762cd22db157/transformed/core-1.12.0/AndroidManifest.xml:22:5-24:47
 16        android:name="com.tunawicara.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-16-->[androidx.core:core:1.12.0] /home/nicholas/.gradle/caches/transforms-3/cbf696cafec664038ad21bc580c1f928/transformed/core-1.12.0/AndroidManifest.xml:23:9-81
+16-->[androidx.core:core:1.12.0] /home/nicholas/.gradle/caches/8.13/transforms/77023c863f4b8d52aa3c762cd22db157/transformed/core-1.12.0/AndroidManifest.xml:23:9-81
 17        android:protectionLevel="signature" />
-17-->[androidx.core:core:1.12.0] /home/nicholas/.gradle/caches/transforms-3/cbf696cafec664038ad21bc580c1f928/transformed/core-1.12.0/AndroidManifest.xml:24:9-44
+17-->[androidx.core:core:1.12.0] /home/nicholas/.gradle/caches/8.13/transforms/77023c863f4b8d52aa3c762cd22db157/transformed/core-1.12.0/AndroidManifest.xml:24:9-44
 18
 19    <uses-permission android:name="com.tunawicara.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
-19-->[androidx.core:core:1.12.0] /home/nicholas/.gradle/caches/transforms-3/cbf696cafec664038ad21bc580c1f928/transformed/core-1.12.0/AndroidManifest.xml:26:5-97
-19-->[androidx.core:core:1.12.0] /home/nicholas/.gradle/caches/transforms-3/cbf696cafec664038ad21bc580c1f928/transformed/core-1.12.0/AndroidManifest.xml:26:22-94
+19-->[androidx.core:core:1.12.0] /home/nicholas/.gradle/caches/8.13/transforms/77023c863f4b8d52aa3c762cd22db157/transformed/core-1.12.0/AndroidManifest.xml:26:5-97
+19-->[androidx.core:core:1.12.0] /home/nicholas/.gradle/caches/8.13/transforms/77023c863f4b8d52aa3c762cd22db157/transformed/core-1.12.0/AndroidManifest.xml:26:22-94
 20
 21    <application
 21-->/home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:9:5-27:19
@@ -36,7 +36,7 @@
 23        android:allowBackup="true"
 23-->/home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:11:9-35
 24        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-24-->[androidx.core:core:1.12.0] /home/nicholas/.gradle/caches/transforms-3/cbf696cafec664038ad21bc580c1f928/transformed/core-1.12.0/AndroidManifest.xml:28:18-86
+24-->[androidx.core:core:1.12.0] /home/nicholas/.gradle/caches/8.13/transforms/77023c863f4b8d52aa3c762cd22db157/transformed/core-1.12.0/AndroidManifest.xml:28:18-86
 25        android:dataExtractionRules="@xml/data_extraction_rules"
 25-->/home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:12:9-65
 26        android:debuggable="true"
@@ -70,286 +70,286 @@
 41            </intent-filter>
 42        </activity>
 43        <activity
-43-->[com.google.android.gms:play-services-auth:20.7.0] /home/nicholas/.gradle/caches/transforms-3/ca5c6479ffb772e6e139b976767c2996/transformed/play-services-auth-20.7.0/AndroidManifest.xml:23:9-27:75
+43-->[com.google.android.gms:play-services-auth:20.7.0] /home/nicholas/.gradle/caches/8.13/transforms/efba5a2cdae8eb3db6900df2377390ba/transformed/play-services-auth-20.7.0/AndroidManifest.xml:23:9-27:75
 44            android:name="com.google.android.gms.auth.api.signin.internal.SignInHubActivity"
-44-->[com.google.android.gms:play-services-auth:20.7.0] /home/nicholas/.gradle/caches/transforms-3/ca5c6479ffb772e6e139b976767c2996/transformed/play-services-auth-20.7.0/AndroidManifest.xml:24:13-93
+44-->[com.google.android.gms:play-services-auth:20.7.0] /home/nicholas/.gradle/caches/8.13/transforms/efba5a2cdae8eb3db6900df2377390ba/transformed/play-services-auth-20.7.0/AndroidManifest.xml:24:13-93
 45            android:excludeFromRecents="true"
-45-->[com.google.android.gms:play-services-auth:20.7.0] /home/nicholas/.gradle/caches/transforms-3/ca5c6479ffb772e6e139b976767c2996/transformed/play-services-auth-20.7.0/AndroidManifest.xml:25:13-46
+45-->[com.google.android.gms:play-services-auth:20.7.0] /home/nicholas/.gradle/caches/8.13/transforms/efba5a2cdae8eb3db6900df2377390ba/transformed/play-services-auth-20.7.0/AndroidManifest.xml:25:13-46
 46            android:exported="false"
-46-->[com.google.android.gms:play-services-auth:20.7.0] /home/nicholas/.gradle/caches/transforms-3/ca5c6479ffb772e6e139b976767c2996/transformed/play-services-auth-20.7.0/AndroidManifest.xml:26:13-37
+46-->[com.google.android.gms:play-services-auth:20.7.0] /home/nicholas/.gradle/caches/8.13/transforms/efba5a2cdae8eb3db6900df2377390ba/transformed/play-services-auth-20.7.0/AndroidManifest.xml:26:13-37
 47            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-47-->[com.google.android.gms:play-services-auth:20.7.0] /home/nicholas/.gradle/caches/transforms-3/ca5c6479ffb772e6e139b976767c2996/transformed/play-services-auth-20.7.0/AndroidManifest.xml:27:13-72
+47-->[com.google.android.gms:play-services-auth:20.7.0] /home/nicholas/.gradle/caches/8.13/transforms/efba5a2cdae8eb3db6900df2377390ba/transformed/play-services-auth-20.7.0/AndroidManifest.xml:27:13-72
 48        <!--
 49            Service handling Google Sign-In user revocation. For apps that do not integrate with
 50            Google Sign-In, this service will never be started.
 51        -->
 52        <service
-52-->[com.google.android.gms:play-services-auth:20.7.0] /home/nicholas/.gradle/caches/transforms-3/ca5c6479ffb772e6e139b976767c2996/transformed/play-services-auth-20.7.0/AndroidManifest.xml:33:9-37:51
+52-->[com.google.android.gms:play-services-auth:20.7.0] /home/nicholas/.gradle/caches/8.13/transforms/efba5a2cdae8eb3db6900df2377390ba/transformed/play-services-auth-20.7.0/AndroidManifest.xml:33:9-37:51
 53            android:name="com.google.android.gms.auth.api.signin.RevocationBoundService"
-53-->[com.google.android.gms:play-services-auth:20.7.0] /home/nicholas/.gradle/caches/transforms-3/ca5c6479ffb772e6e139b976767c2996/transformed/play-services-auth-20.7.0/AndroidManifest.xml:34:13-89
+53-->[com.google.android.gms:play-services-auth:20.7.0] /home/nicholas/.gradle/caches/8.13/transforms/efba5a2cdae8eb3db6900df2377390ba/transformed/play-services-auth-20.7.0/AndroidManifest.xml:34:13-89
 54            android:exported="true"
-54-->[com.google.android.gms:play-services-auth:20.7.0] /home/nicholas/.gradle/caches/transforms-3/ca5c6479ffb772e6e139b976767c2996/transformed/play-services-auth-20.7.0/AndroidManifest.xml:35:13-36
+54-->[com.google.android.gms:play-services-auth:20.7.0] /home/nicholas/.gradle/caches/8.13/transforms/efba5a2cdae8eb3db6900df2377390ba/transformed/play-services-auth-20.7.0/AndroidManifest.xml:35:13-36
 55            android:permission="com.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION"
-55-->[com.google.android.gms:play-services-auth:20.7.0] /home/nicholas/.gradle/caches/transforms-3/ca5c6479ffb772e6e139b976767c2996/transformed/play-services-auth-20.7.0/AndroidManifest.xml:36:13-107
+55-->[com.google.android.gms:play-services-auth:20.7.0] /home/nicholas/.gradle/caches/8.13/transforms/efba5a2cdae8eb3db6900df2377390ba/transformed/play-services-auth-20.7.0/AndroidManifest.xml:36:13-107
 56            android:visibleToInstantApps="true" />
-56-->[com.google.android.gms:play-services-auth:20.7.0] /home/nicholas/.gradle/caches/transforms-3/ca5c6479ffb772e6e139b976767c2996/transformed/play-services-auth-20.7.0/AndroidManifest.xml:37:13-48
+56-->[com.google.android.gms:play-services-auth:20.7.0] /home/nicholas/.gradle/caches/8.13/transforms/efba5a2cdae8eb3db6900df2377390ba/transformed/play-services-auth-20.7.0/AndroidManifest.xml:37:13-48
 57        <service
-57-->[com.google.firebase:firebase-auth-ktx:22.3.0] /home/nicholas/.gradle/caches/transforms-3/717894318d3c0da7e5140d30c71c98ba/transformed/firebase-auth-ktx-22.3.0/AndroidManifest.xml:8:9-14:19
+57-->[com.google.firebase:firebase-auth-ktx:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/4477eb6cd79b747fe70ee71ec3a03408/transformed/firebase-auth-ktx-22.3.0/AndroidManifest.xml:8:9-14:19
 58            android:name="com.google.firebase.components.ComponentDiscoveryService"
-58-->[com.google.firebase:firebase-auth-ktx:22.3.0] /home/nicholas/.gradle/caches/transforms-3/717894318d3c0da7e5140d30c71c98ba/transformed/firebase-auth-ktx-22.3.0/AndroidManifest.xml:9:13-84
+58-->[com.google.firebase:firebase-auth-ktx:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/4477eb6cd79b747fe70ee71ec3a03408/transformed/firebase-auth-ktx-22.3.0/AndroidManifest.xml:9:13-84
 59            android:directBootAware="true"
-59-->[com.google.firebase:firebase-common:20.4.2] /home/nicholas/.gradle/caches/transforms-3/ed126a9f2ae79ad2f2e1b1744926f0b5/transformed/firebase-common-20.4.2/AndroidManifest.xml:32:13-43
+59-->[com.google.firebase:firebase-common:20.4.2] /home/nicholas/.gradle/caches/8.13/transforms/bc98a9cc9bac28718c2946d87615db6f/transformed/firebase-common-20.4.2/AndroidManifest.xml:32:13-43
 60            android:exported="false" >
-60-->[com.google.firebase:firebase-auth-ktx:22.3.0] /home/nicholas/.gradle/caches/transforms-3/717894318d3c0da7e5140d30c71c98ba/transformed/firebase-auth-ktx-22.3.0/AndroidManifest.xml:10:13-37
+60-->[com.google.firebase:firebase-auth-ktx:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/4477eb6cd79b747fe70ee71ec3a03408/transformed/firebase-auth-ktx-22.3.0/AndroidManifest.xml:10:13-37
 61            <meta-data
-61-->[com.google.firebase:firebase-auth-ktx:22.3.0] /home/nicholas/.gradle/caches/transforms-3/717894318d3c0da7e5140d30c71c98ba/transformed/firebase-auth-ktx-22.3.0/AndroidManifest.xml:11:13-13:85
+61-->[com.google.firebase:firebase-auth-ktx:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/4477eb6cd79b747fe70ee71ec3a03408/transformed/firebase-auth-ktx-22.3.0/AndroidManifest.xml:11:13-13:85
 62                android:name="com.google.firebase.components:com.google.firebase.auth.ktx.FirebaseAuthLegacyRegistrar"
-62-->[com.google.firebase:firebase-auth-ktx:22.3.0] /home/nicholas/.gradle/caches/transforms-3/717894318d3c0da7e5140d30c71c98ba/transformed/firebase-auth-ktx-22.3.0/AndroidManifest.xml:12:17-119
+62-->[com.google.firebase:firebase-auth-ktx:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/4477eb6cd79b747fe70ee71ec3a03408/transformed/firebase-auth-ktx-22.3.0/AndroidManifest.xml:12:17-119
 63                android:value="com.google.firebase.components.ComponentRegistrar" />
-63-->[com.google.firebase:firebase-auth-ktx:22.3.0] /home/nicholas/.gradle/caches/transforms-3/717894318d3c0da7e5140d30c71c98ba/transformed/firebase-auth-ktx-22.3.0/AndroidManifest.xml:13:17-82
+63-->[com.google.firebase:firebase-auth-ktx:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/4477eb6cd79b747fe70ee71ec3a03408/transformed/firebase-auth-ktx-22.3.0/AndroidManifest.xml:13:17-82
 64            <meta-data
-64-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:69:13-71:85
+64-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:69:13-71:85
 65                android:name="com.google.firebase.components:com.google.firebase.auth.FirebaseAuthRegistrar"
-65-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:70:17-109
+65-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:70:17-109
 66                android:value="com.google.firebase.components.ComponentRegistrar" />
-66-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:71:17-82
+66-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:71:17-82
 67            <meta-data
-67-->[com.google.firebase:firebase-storage-ktx:20.3.0] /home/nicholas/.gradle/caches/transforms-3/1007a11e6a2794ab178628d14e8ffff1/transformed/firebase-storage-ktx-20.3.0/AndroidManifest.xml:12:13-14:85
+67-->[com.google.firebase:firebase-storage-ktx:20.3.0] /home/nicholas/.gradle/caches/8.13/transforms/a2a4793a7eab54970a5736069ad56b01/transformed/firebase-storage-ktx-20.3.0/AndroidManifest.xml:12:13-14:85
 68                android:name="com.google.firebase.components:com.google.firebase.storage.ktx.FirebaseStorageLegacyRegistrar"
-68-->[com.google.firebase:firebase-storage-ktx:20.3.0] /home/nicholas/.gradle/caches/transforms-3/1007a11e6a2794ab178628d14e8ffff1/transformed/firebase-storage-ktx-20.3.0/AndroidManifest.xml:13:17-125
+68-->[com.google.firebase:firebase-storage-ktx:20.3.0] /home/nicholas/.gradle/caches/8.13/transforms/a2a4793a7eab54970a5736069ad56b01/transformed/firebase-storage-ktx-20.3.0/AndroidManifest.xml:13:17-125
 69                android:value="com.google.firebase.components.ComponentRegistrar" />
-69-->[com.google.firebase:firebase-storage-ktx:20.3.0] /home/nicholas/.gradle/caches/transforms-3/1007a11e6a2794ab178628d14e8ffff1/transformed/firebase-storage-ktx-20.3.0/AndroidManifest.xml:14:17-82
+69-->[com.google.firebase:firebase-storage-ktx:20.3.0] /home/nicholas/.gradle/caches/8.13/transforms/a2a4793a7eab54970a5736069ad56b01/transformed/firebase-storage-ktx-20.3.0/AndroidManifest.xml:14:17-82
 70            <meta-data
-70-->[com.google.firebase:firebase-storage:20.3.0] /home/nicholas/.gradle/caches/transforms-3/b15347faf889831c6429c6dba9432dd8/transformed/firebase-storage-20.3.0/AndroidManifest.xml:30:13-32:85
+70-->[com.google.firebase:firebase-storage:20.3.0] /home/nicholas/.gradle/caches/8.13/transforms/410bf325ca60964eb0b64d132a426f29/transformed/firebase-storage-20.3.0/AndroidManifest.xml:30:13-32:85
 71                android:name="com.google.firebase.components:com.google.firebase.storage.FirebaseStorageKtxRegistrar"
-71-->[com.google.firebase:firebase-storage:20.3.0] /home/nicholas/.gradle/caches/transforms-3/b15347faf889831c6429c6dba9432dd8/transformed/firebase-storage-20.3.0/AndroidManifest.xml:31:17-118
+71-->[com.google.firebase:firebase-storage:20.3.0] /home/nicholas/.gradle/caches/8.13/transforms/410bf325ca60964eb0b64d132a426f29/transformed/firebase-storage-20.3.0/AndroidManifest.xml:31:17-118
 72                android:value="com.google.firebase.components.ComponentRegistrar" />
-72-->[com.google.firebase:firebase-storage:20.3.0] /home/nicholas/.gradle/caches/transforms-3/b15347faf889831c6429c6dba9432dd8/transformed/firebase-storage-20.3.0/AndroidManifest.xml:32:17-82
+72-->[com.google.firebase:firebase-storage:20.3.0] /home/nicholas/.gradle/caches/8.13/transforms/410bf325ca60964eb0b64d132a426f29/transformed/firebase-storage-20.3.0/AndroidManifest.xml:32:17-82
 73            <meta-data
-73-->[com.google.firebase:firebase-storage:20.3.0] /home/nicholas/.gradle/caches/transforms-3/b15347faf889831c6429c6dba9432dd8/transformed/firebase-storage-20.3.0/AndroidManifest.xml:33:13-35:85
+73-->[com.google.firebase:firebase-storage:20.3.0] /home/nicholas/.gradle/caches/8.13/transforms/410bf325ca60964eb0b64d132a426f29/transformed/firebase-storage-20.3.0/AndroidManifest.xml:33:13-35:85
 74                android:name="com.google.firebase.components:com.google.firebase.storage.StorageRegistrar"
-74-->[com.google.firebase:firebase-storage:20.3.0] /home/nicholas/.gradle/caches/transforms-3/b15347faf889831c6429c6dba9432dd8/transformed/firebase-storage-20.3.0/AndroidManifest.xml:34:17-107
+74-->[com.google.firebase:firebase-storage:20.3.0] /home/nicholas/.gradle/caches/8.13/transforms/410bf325ca60964eb0b64d132a426f29/transformed/firebase-storage-20.3.0/AndroidManifest.xml:34:17-107
 75                android:value="com.google.firebase.components.ComponentRegistrar" />
-75-->[com.google.firebase:firebase-storage:20.3.0] /home/nicholas/.gradle/caches/transforms-3/b15347faf889831c6429c6dba9432dd8/transformed/firebase-storage-20.3.0/AndroidManifest.xml:35:17-82
+75-->[com.google.firebase:firebase-storage:20.3.0] /home/nicholas/.gradle/caches/8.13/transforms/410bf325ca60964eb0b64d132a426f29/transformed/firebase-storage-20.3.0/AndroidManifest.xml:35:17-82
 76            <meta-data
-76-->[com.google.firebase:firebase-firestore-ktx:24.10.0] /home/nicholas/.gradle/caches/transforms-3/1c015897152648ec681946f37a3b0c1d/transformed/firebase-firestore-ktx-24.10.0/AndroidManifest.xml:12:13-14:85
+76-->[com.google.firebase:firebase-firestore-ktx:24.10.0] /home/nicholas/.gradle/caches/8.13/transforms/b3c306fe5e65eef3f9030f558bfa1b31/transformed/firebase-firestore-ktx-24.10.0/AndroidManifest.xml:12:13-14:85
 77                android:name="com.google.firebase.components:com.google.firebase.firestore.ktx.FirebaseFirestoreLegacyRegistrar"
-77-->[com.google.firebase:firebase-firestore-ktx:24.10.0] /home/nicholas/.gradle/caches/transforms-3/1c015897152648ec681946f37a3b0c1d/transformed/firebase-firestore-ktx-24.10.0/AndroidManifest.xml:13:17-129
+77-->[com.google.firebase:firebase-firestore-ktx:24.10.0] /home/nicholas/.gradle/caches/8.13/transforms/b3c306fe5e65eef3f9030f558bfa1b31/transformed/firebase-firestore-ktx-24.10.0/AndroidManifest.xml:13:17-129
 78                android:value="com.google.firebase.components.ComponentRegistrar" />
-78-->[com.google.firebase:firebase-firestore-ktx:24.10.0] /home/nicholas/.gradle/caches/transforms-3/1c015897152648ec681946f37a3b0c1d/transformed/firebase-firestore-ktx-24.10.0/AndroidManifest.xml:14:17-82
+78-->[com.google.firebase:firebase-firestore-ktx:24.10.0] /home/nicholas/.gradle/caches/8.13/transforms/b3c306fe5e65eef3f9030f558bfa1b31/transformed/firebase-firestore-ktx-24.10.0/AndroidManifest.xml:14:17-82
 79            <meta-data
-79-->[com.google.firebase:firebase-firestore:24.10.0] /home/nicholas/.gradle/caches/transforms-3/9edbbd07362ca0b716bccdcea23bea2e/transformed/firebase-firestore-24.10.0/AndroidManifest.xml:17:13-19:85
+79-->[com.google.firebase:firebase-firestore:24.10.0] /home/nicholas/.gradle/caches/8.13/transforms/df07fe4c8a9bf78a5e483529ae66df50/transformed/firebase-firestore-24.10.0/AndroidManifest.xml:17:13-19:85
 80                android:name="com.google.firebase.components:com.google.firebase.firestore.FirebaseFirestoreKtxRegistrar"
-80-->[com.google.firebase:firebase-firestore:24.10.0] /home/nicholas/.gradle/caches/transforms-3/9edbbd07362ca0b716bccdcea23bea2e/transformed/firebase-firestore-24.10.0/AndroidManifest.xml:18:17-122
+80-->[com.google.firebase:firebase-firestore:24.10.0] /home/nicholas/.gradle/caches/8.13/transforms/df07fe4c8a9bf78a5e483529ae66df50/transformed/firebase-firestore-24.10.0/AndroidManifest.xml:18:17-122
 81                android:value="com.google.firebase.components.ComponentRegistrar" />
-81-->[com.google.firebase:firebase-firestore:24.10.0] /home/nicholas/.gradle/caches/transforms-3/9edbbd07362ca0b716bccdcea23bea2e/transformed/firebase-firestore-24.10.0/AndroidManifest.xml:19:17-82
+81-->[com.google.firebase:firebase-firestore:24.10.0] /home/nicholas/.gradle/caches/8.13/transforms/df07fe4c8a9bf78a5e483529ae66df50/transformed/firebase-firestore-24.10.0/AndroidManifest.xml:19:17-82
 82            <meta-data
-82-->[com.google.firebase:firebase-firestore:24.10.0] /home/nicholas/.gradle/caches/transforms-3/9edbbd07362ca0b716bccdcea23bea2e/transformed/firebase-firestore-24.10.0/AndroidManifest.xml:20:13-22:85
+82-->[com.google.firebase:firebase-firestore:24.10.0] /home/nicholas/.gradle/caches/8.13/transforms/df07fe4c8a9bf78a5e483529ae66df50/transformed/firebase-firestore-24.10.0/AndroidManifest.xml:20:13-22:85
 83                android:name="com.google.firebase.components:com.google.firebase.firestore.FirestoreRegistrar"
-83-->[com.google.firebase:firebase-firestore:24.10.0] /home/nicholas/.gradle/caches/transforms-3/9edbbd07362ca0b716bccdcea23bea2e/transformed/firebase-firestore-24.10.0/AndroidManifest.xml:21:17-111
+83-->[com.google.firebase:firebase-firestore:24.10.0] /home/nicholas/.gradle/caches/8.13/transforms/df07fe4c8a9bf78a5e483529ae66df50/transformed/firebase-firestore-24.10.0/AndroidManifest.xml:21:17-111
 84                android:value="com.google.firebase.components.ComponentRegistrar" />
-84-->[com.google.firebase:firebase-firestore:24.10.0] /home/nicholas/.gradle/caches/transforms-3/9edbbd07362ca0b716bccdcea23bea2e/transformed/firebase-firestore-24.10.0/AndroidManifest.xml:22:17-82
+84-->[com.google.firebase:firebase-firestore:24.10.0] /home/nicholas/.gradle/caches/8.13/transforms/df07fe4c8a9bf78a5e483529ae66df50/transformed/firebase-firestore-24.10.0/AndroidManifest.xml:22:17-82
 85            <meta-data
-85-->[com.google.firebase:firebase-appcheck:17.1.1] /home/nicholas/.gradle/caches/transforms-3/0da7da728e47024c5c1ca08fdcf2fc6e/transformed/firebase-appcheck-17.1.1/AndroidManifest.xml:25:13-27:85
+85-->[com.google.firebase:firebase-appcheck:17.1.1] /home/nicholas/.gradle/caches/8.13/transforms/47b8f2f55bee6e224b939a2fe3b264c7/transformed/firebase-appcheck-17.1.1/AndroidManifest.xml:25:13-27:85
 86                android:name="com.google.firebase.components:com.google.firebase.appcheck.FirebaseAppCheckKtxRegistrar"
-86-->[com.google.firebase:firebase-appcheck:17.1.1] /home/nicholas/.gradle/caches/transforms-3/0da7da728e47024c5c1ca08fdcf2fc6e/transformed/firebase-appcheck-17.1.1/AndroidManifest.xml:26:17-120
+86-->[com.google.firebase:firebase-appcheck:17.1.1] /home/nicholas/.gradle/caches/8.13/transforms/47b8f2f55bee6e224b939a2fe3b264c7/transformed/firebase-appcheck-17.1.1/AndroidManifest.xml:26:17-120
 87                android:value="com.google.firebase.components.ComponentRegistrar" />
-87-->[com.google.firebase:firebase-appcheck:17.1.1] /home/nicholas/.gradle/caches/transforms-3/0da7da728e47024c5c1ca08fdcf2fc6e/transformed/firebase-appcheck-17.1.1/AndroidManifest.xml:27:17-82
+87-->[com.google.firebase:firebase-appcheck:17.1.1] /home/nicholas/.gradle/caches/8.13/transforms/47b8f2f55bee6e224b939a2fe3b264c7/transformed/firebase-appcheck-17.1.1/AndroidManifest.xml:27:17-82
 88            <meta-data
-88-->[com.google.firebase:firebase-appcheck:17.1.1] /home/nicholas/.gradle/caches/transforms-3/0da7da728e47024c5c1ca08fdcf2fc6e/transformed/firebase-appcheck-17.1.1/AndroidManifest.xml:28:13-30:85
+88-->[com.google.firebase:firebase-appcheck:17.1.1] /home/nicholas/.gradle/caches/8.13/transforms/47b8f2f55bee6e224b939a2fe3b264c7/transformed/firebase-appcheck-17.1.1/AndroidManifest.xml:28:13-30:85
 89                android:name="com.google.firebase.components:com.google.firebase.appcheck.FirebaseAppCheckRegistrar"
-89-->[com.google.firebase:firebase-appcheck:17.1.1] /home/nicholas/.gradle/caches/transforms-3/0da7da728e47024c5c1ca08fdcf2fc6e/transformed/firebase-appcheck-17.1.1/AndroidManifest.xml:29:17-117
+89-->[com.google.firebase:firebase-appcheck:17.1.1] /home/nicholas/.gradle/caches/8.13/transforms/47b8f2f55bee6e224b939a2fe3b264c7/transformed/firebase-appcheck-17.1.1/AndroidManifest.xml:29:17-117
 90                android:value="com.google.firebase.components.ComponentRegistrar" />
-90-->[com.google.firebase:firebase-appcheck:17.1.1] /home/nicholas/.gradle/caches/transforms-3/0da7da728e47024c5c1ca08fdcf2fc6e/transformed/firebase-appcheck-17.1.1/AndroidManifest.xml:30:17-82
+90-->[com.google.firebase:firebase-appcheck:17.1.1] /home/nicholas/.gradle/caches/8.13/transforms/47b8f2f55bee6e224b939a2fe3b264c7/transformed/firebase-appcheck-17.1.1/AndroidManifest.xml:30:17-82
 91            <meta-data
-91-->[com.google.firebase:firebase-common-ktx:20.4.2] /home/nicholas/.gradle/caches/transforms-3/e677862846b8014eeb12e2c0b0b2ef67/transformed/firebase-common-ktx-20.4.2/AndroidManifest.xml:12:13-14:85
+91-->[com.google.firebase:firebase-common-ktx:20.4.2] /home/nicholas/.gradle/caches/8.13/transforms/8d2acaffc75a7b67c4fec887ef6a7af0/transformed/firebase-common-ktx-20.4.2/AndroidManifest.xml:12:13-14:85
 92                android:name="com.google.firebase.components:com.google.firebase.ktx.FirebaseCommonLegacyRegistrar"
-92-->[com.google.firebase:firebase-common-ktx:20.4.2] /home/nicholas/.gradle/caches/transforms-3/e677862846b8014eeb12e2c0b0b2ef67/transformed/firebase-common-ktx-20.4.2/AndroidManifest.xml:13:17-116
+92-->[com.google.firebase:firebase-common-ktx:20.4.2] /home/nicholas/.gradle/caches/8.13/transforms/8d2acaffc75a7b67c4fec887ef6a7af0/transformed/firebase-common-ktx-20.4.2/AndroidManifest.xml:13:17-116
 93                android:value="com.google.firebase.components.ComponentRegistrar" />
-93-->[com.google.firebase:firebase-common-ktx:20.4.2] /home/nicholas/.gradle/caches/transforms-3/e677862846b8014eeb12e2c0b0b2ef67/transformed/firebase-common-ktx-20.4.2/AndroidManifest.xml:14:17-82
+93-->[com.google.firebase:firebase-common-ktx:20.4.2] /home/nicholas/.gradle/caches/8.13/transforms/8d2acaffc75a7b67c4fec887ef6a7af0/transformed/firebase-common-ktx-20.4.2/AndroidManifest.xml:14:17-82
 94            <meta-data
-94-->[com.google.firebase:firebase-common:20.4.2] /home/nicholas/.gradle/caches/transforms-3/ed126a9f2ae79ad2f2e1b1744926f0b5/transformed/firebase-common-20.4.2/AndroidManifest.xml:35:13-37:85
+94-->[com.google.firebase:firebase-common:20.4.2] /home/nicholas/.gradle/caches/8.13/transforms/bc98a9cc9bac28718c2946d87615db6f/transformed/firebase-common-20.4.2/AndroidManifest.xml:35:13-37:85
 95                android:name="com.google.firebase.components:com.google.firebase.FirebaseCommonKtxRegistrar"
-95-->[com.google.firebase:firebase-common:20.4.2] /home/nicholas/.gradle/caches/transforms-3/ed126a9f2ae79ad2f2e1b1744926f0b5/transformed/firebase-common-20.4.2/AndroidManifest.xml:36:17-109
+95-->[com.google.firebase:firebase-common:20.4.2] /home/nicholas/.gradle/caches/8.13/transforms/bc98a9cc9bac28718c2946d87615db6f/transformed/firebase-common-20.4.2/AndroidManifest.xml:36:17-109
 96                android:value="com.google.firebase.components.ComponentRegistrar" />
-96-->[com.google.firebase:firebase-common:20.4.2] /home/nicholas/.gradle/caches/transforms-3/ed126a9f2ae79ad2f2e1b1744926f0b5/transformed/firebase-common-20.4.2/AndroidManifest.xml:37:17-82
+96-->[com.google.firebase:firebase-common:20.4.2] /home/nicholas/.gradle/caches/8.13/transforms/bc98a9cc9bac28718c2946d87615db6f/transformed/firebase-common-20.4.2/AndroidManifest.xml:37:17-82
 97        </service>
 98
 99        <activity
-99-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:29:9-46:20
+99-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:29:9-46:20
 100            android:name="com.google.firebase.auth.internal.GenericIdpActivity"
-100-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:30:13-80
+100-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:30:13-80
 101            android:excludeFromRecents="true"
-101-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:31:13-46
+101-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:31:13-46
 102            android:exported="true"
-102-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:32:13-36
+102-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:32:13-36
 103            android:launchMode="singleTask"
-103-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:33:13-44
+103-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:33:13-44
 104            android:theme="@android:style/Theme.Translucent.NoTitleBar" >
-104-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:34:13-72
+104-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:34:13-72
 105            <intent-filter>
-105-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:35:13-45:29
+105-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:35:13-45:29
 106                <action android:name="android.intent.action.VIEW" />
-106-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:36:17-69
-106-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:36:25-66
+106-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:36:17-69
+106-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:36:25-66
 107
 108                <category android:name="android.intent.category.DEFAULT" />
-108-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:38:17-76
-108-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:38:27-73
+108-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:38:17-76
+108-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:38:27-73
 109                <category android:name="android.intent.category.BROWSABLE" />
-109-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:39:17-78
-109-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:39:27-75
+109-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:39:17-78
+109-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:39:27-75
 110
 111                <data
-111-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:41:17-44:51
+111-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:41:17-44:51
 112                    android:host="firebase.auth"
-112-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:42:21-49
+112-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:42:21-49
 113                    android:path="/"
-113-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:43:21-37
+113-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:43:21-37
 114                    android:scheme="genericidp" />
-114-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:44:21-48
+114-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:44:21-48
 115            </intent-filter>
 116        </activity>
 117        <activity
-117-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:47:9-64:20
+117-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:47:9-64:20
 118            android:name="com.google.firebase.auth.internal.RecaptchaActivity"
-118-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:48:13-79
+118-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:48:13-79
 119            android:excludeFromRecents="true"
-119-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:49:13-46
+119-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:49:13-46
 120            android:exported="true"
-120-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:50:13-36
+120-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:50:13-36
 121            android:launchMode="singleTask"
-121-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:51:13-44
+121-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:51:13-44
 122            android:theme="@android:style/Theme.Translucent.NoTitleBar" >
-122-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:52:13-72
+122-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:52:13-72
 123            <intent-filter>
-123-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:53:13-63:29
+123-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:53:13-63:29
 124                <action android:name="android.intent.action.VIEW" />
-124-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:36:17-69
-124-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:36:25-66
+124-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:36:17-69
+124-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:36:25-66
 125
 126                <category android:name="android.intent.category.DEFAULT" />
-126-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:38:17-76
-126-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:38:27-73
+126-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:38:17-76
+126-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:38:27-73
 127                <category android:name="android.intent.category.BROWSABLE" />
-127-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:39:17-78
-127-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:39:27-75
+127-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:39:17-78
+127-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:39:27-75
 128
 129                <data
-129-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:41:17-44:51
+129-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:41:17-44:51
 130                    android:host="firebase.auth"
-130-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:42:21-49
+130-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:42:21-49
 131                    android:path="/"
-131-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:43:21-37
+131-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:43:21-37
 132                    android:scheme="recaptcha" />
-132-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/transforms-3/7a006c1dc744582e2d1805afd5392b3d/transformed/firebase-auth-22.3.0/AndroidManifest.xml:44:21-48
+132-->[com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:44:21-48
 133            </intent-filter>
 134        </activity>
 135        <activity
-135-->[com.google.android.gms:play-services-base:18.0.1] /home/nicholas/.gradle/caches/transforms-3/c56f56cf5c7627f2b91becaf9042d9bd/transformed/play-services-base-18.0.1/AndroidManifest.xml:20:9-22:45
+135-->[com.google.android.gms:play-services-base:18.0.1] /home/nicholas/.gradle/caches/8.13/transforms/aae58522ad36ae0f0db03b9a13cc4eb8/transformed/play-services-base-18.0.1/AndroidManifest.xml:20:9-22:45
 136            android:name="com.google.android.gms.common.api.GoogleApiActivity"
-136-->[com.google.android.gms:play-services-base:18.0.1] /home/nicholas/.gradle/caches/transforms-3/c56f56cf5c7627f2b91becaf9042d9bd/transformed/play-services-base-18.0.1/AndroidManifest.xml:20:19-85
+136-->[com.google.android.gms:play-services-base:18.0.1] /home/nicholas/.gradle/caches/8.13/transforms/aae58522ad36ae0f0db03b9a13cc4eb8/transformed/play-services-base-18.0.1/AndroidManifest.xml:20:19-85
 137            android:exported="false"
-137-->[com.google.android.gms:play-services-base:18.0.1] /home/nicholas/.gradle/caches/transforms-3/c56f56cf5c7627f2b91becaf9042d9bd/transformed/play-services-base-18.0.1/AndroidManifest.xml:22:19-43
+137-->[com.google.android.gms:play-services-base:18.0.1] /home/nicholas/.gradle/caches/8.13/transforms/aae58522ad36ae0f0db03b9a13cc4eb8/transformed/play-services-base-18.0.1/AndroidManifest.xml:22:19-43
 138            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-138-->[com.google.android.gms:play-services-base:18.0.1] /home/nicholas/.gradle/caches/transforms-3/c56f56cf5c7627f2b91becaf9042d9bd/transformed/play-services-base-18.0.1/AndroidManifest.xml:21:19-78
+138-->[com.google.android.gms:play-services-base:18.0.1] /home/nicholas/.gradle/caches/8.13/transforms/aae58522ad36ae0f0db03b9a13cc4eb8/transformed/play-services-base-18.0.1/AndroidManifest.xml:21:19-78
 139
 140        <provider
-140-->[com.google.firebase:firebase-common:20.4.2] /home/nicholas/.gradle/caches/transforms-3/ed126a9f2ae79ad2f2e1b1744926f0b5/transformed/firebase-common-20.4.2/AndroidManifest.xml:23:9-28:39
+140-->[com.google.firebase:firebase-common:20.4.2] /home/nicholas/.gradle/caches/8.13/transforms/bc98a9cc9bac28718c2946d87615db6f/transformed/firebase-common-20.4.2/AndroidManifest.xml:23:9-28:39
 141            android:name="com.google.firebase.provider.FirebaseInitProvider"
-141-->[com.google.firebase:firebase-common:20.4.2] /home/nicholas/.gradle/caches/transforms-3/ed126a9f2ae79ad2f2e1b1744926f0b5/transformed/firebase-common-20.4.2/AndroidManifest.xml:24:13-77
+141-->[com.google.firebase:firebase-common:20.4.2] /home/nicholas/.gradle/caches/8.13/transforms/bc98a9cc9bac28718c2946d87615db6f/transformed/firebase-common-20.4.2/AndroidManifest.xml:24:13-77
 142            android:authorities="com.tunawicara.app.firebaseinitprovider"
-142-->[com.google.firebase:firebase-common:20.4.2] /home/nicholas/.gradle/caches/transforms-3/ed126a9f2ae79ad2f2e1b1744926f0b5/transformed/firebase-common-20.4.2/AndroidManifest.xml:25:13-72
+142-->[com.google.firebase:firebase-common:20.4.2] /home/nicholas/.gradle/caches/8.13/transforms/bc98a9cc9bac28718c2946d87615db6f/transformed/firebase-common-20.4.2/AndroidManifest.xml:25:13-72
 143            android:directBootAware="true"
-143-->[com.google.firebase:firebase-common:20.4.2] /home/nicholas/.gradle/caches/transforms-3/ed126a9f2ae79ad2f2e1b1744926f0b5/transformed/firebase-common-20.4.2/AndroidManifest.xml:26:13-43
+143-->[com.google.firebase:firebase-common:20.4.2] /home/nicholas/.gradle/caches/8.13/transforms/bc98a9cc9bac28718c2946d87615db6f/transformed/firebase-common-20.4.2/AndroidManifest.xml:26:13-43
 144            android:exported="false"
-144-->[com.google.firebase:firebase-common:20.4.2] /home/nicholas/.gradle/caches/transforms-3/ed126a9f2ae79ad2f2e1b1744926f0b5/transformed/firebase-common-20.4.2/AndroidManifest.xml:27:13-37
+144-->[com.google.firebase:firebase-common:20.4.2] /home/nicholas/.gradle/caches/8.13/transforms/bc98a9cc9bac28718c2946d87615db6f/transformed/firebase-common-20.4.2/AndroidManifest.xml:27:13-37
 145            android:initOrder="100" />
-145-->[com.google.firebase:firebase-common:20.4.2] /home/nicholas/.gradle/caches/transforms-3/ed126a9f2ae79ad2f2e1b1744926f0b5/transformed/firebase-common-20.4.2/AndroidManifest.xml:28:13-36
+145-->[com.google.firebase:firebase-common:20.4.2] /home/nicholas/.gradle/caches/8.13/transforms/bc98a9cc9bac28718c2946d87615db6f/transformed/firebase-common-20.4.2/AndroidManifest.xml:28:13-36
 146
 147        <activity
-147-->[androidx.compose.ui:ui-tooling-android:1.6.1] /home/nicholas/.gradle/caches/transforms-3/742b9cb2878601ce39d4961f7801aeb0/transformed/ui-tooling-release/AndroidManifest.xml:23:9-25:39
+147-->[androidx.compose.ui:ui-tooling-android:1.6.1] /home/nicholas/.gradle/caches/8.13/transforms/d7daad61d1865e348edb5e9ce3fc8b68/transformed/ui-tooling-release/AndroidManifest.xml:23:9-25:39
 148            android:name="androidx.compose.ui.tooling.PreviewActivity"
-148-->[androidx.compose.ui:ui-tooling-android:1.6.1] /home/nicholas/.gradle/caches/transforms-3/742b9cb2878601ce39d4961f7801aeb0/transformed/ui-tooling-release/AndroidManifest.xml:24:13-71
+148-->[androidx.compose.ui:ui-tooling-android:1.6.1] /home/nicholas/.gradle/caches/8.13/transforms/d7daad61d1865e348edb5e9ce3fc8b68/transformed/ui-tooling-release/AndroidManifest.xml:24:13-71
 149            android:exported="true" />
-149-->[androidx.compose.ui:ui-tooling-android:1.6.1] /home/nicholas/.gradle/caches/transforms-3/742b9cb2878601ce39d4961f7801aeb0/transformed/ui-tooling-release/AndroidManifest.xml:25:13-36
+149-->[androidx.compose.ui:ui-tooling-android:1.6.1] /home/nicholas/.gradle/caches/8.13/transforms/d7daad61d1865e348edb5e9ce3fc8b68/transformed/ui-tooling-release/AndroidManifest.xml:25:13-36
 150        <activity
-150-->[androidx.compose.ui:ui-test-manifest:1.6.1] /home/nicholas/.gradle/caches/transforms-3/7edbe3fb5a0b29e13dc2f3b32dc4ef25/transformed/ui-test-manifest-1.6.1/AndroidManifest.xml:23:9-25:39
+150-->[androidx.compose.ui:ui-test-manifest:1.6.1] /home/nicholas/.gradle/caches/8.13/transforms/cd1147a83461b7dd3054c3063f2b9342/transformed/ui-test-manifest-1.6.1/AndroidManifest.xml:23:9-25:39
 151            android:name="androidx.activity.ComponentActivity"
-151-->[androidx.compose.ui:ui-test-manifest:1.6.1] /home/nicholas/.gradle/caches/transforms-3/7edbe3fb5a0b29e13dc2f3b32dc4ef25/transformed/ui-test-manifest-1.6.1/AndroidManifest.xml:24:13-63
+151-->[androidx.compose.ui:ui-test-manifest:1.6.1] /home/nicholas/.gradle/caches/8.13/transforms/cd1147a83461b7dd3054c3063f2b9342/transformed/ui-test-manifest-1.6.1/AndroidManifest.xml:24:13-63
 152            android:exported="true" />
-152-->[androidx.compose.ui:ui-test-manifest:1.6.1] /home/nicholas/.gradle/caches/transforms-3/7edbe3fb5a0b29e13dc2f3b32dc4ef25/transformed/ui-test-manifest-1.6.1/AndroidManifest.xml:25:13-36
+152-->[androidx.compose.ui:ui-test-manifest:1.6.1] /home/nicholas/.gradle/caches/8.13/transforms/cd1147a83461b7dd3054c3063f2b9342/transformed/ui-test-manifest-1.6.1/AndroidManifest.xml:25:13-36
 153
 154        <provider
-154-->[androidx.emoji2:emoji2:1.3.0] /home/nicholas/.gradle/caches/transforms-3/9752f7f1d07b68f54c021d1eed5d1c25/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+154-->[androidx.emoji2:emoji2:1.3.0] /home/nicholas/.gradle/caches/8.13/transforms/137d4e25a73f5d93b06f53c5120c0297/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
 155            android:name="androidx.startup.InitializationProvider"
-155-->[androidx.emoji2:emoji2:1.3.0] /home/nicholas/.gradle/caches/transforms-3/9752f7f1d07b68f54c021d1eed5d1c25/transformed/emoji2-1.3.0/AndroidManifest.xml:25:13-67
+155-->[androidx.emoji2:emoji2:1.3.0] /home/nicholas/.gradle/caches/8.13/transforms/137d4e25a73f5d93b06f53c5120c0297/transformed/emoji2-1.3.0/AndroidManifest.xml:25:13-67
 156            android:authorities="com.tunawicara.app.androidx-startup"
-156-->[androidx.emoji2:emoji2:1.3.0] /home/nicholas/.gradle/caches/transforms-3/9752f7f1d07b68f54c021d1eed5d1c25/transformed/emoji2-1.3.0/AndroidManifest.xml:26:13-68
+156-->[androidx.emoji2:emoji2:1.3.0] /home/nicholas/.gradle/caches/8.13/transforms/137d4e25a73f5d93b06f53c5120c0297/transformed/emoji2-1.3.0/AndroidManifest.xml:26:13-68
 157            android:exported="false" >
-157-->[androidx.emoji2:emoji2:1.3.0] /home/nicholas/.gradle/caches/transforms-3/9752f7f1d07b68f54c021d1eed5d1c25/transformed/emoji2-1.3.0/AndroidManifest.xml:27:13-37
+157-->[androidx.emoji2:emoji2:1.3.0] /home/nicholas/.gradle/caches/8.13/transforms/137d4e25a73f5d93b06f53c5120c0297/transformed/emoji2-1.3.0/AndroidManifest.xml:27:13-37
 158            <meta-data
-158-->[androidx.emoji2:emoji2:1.3.0] /home/nicholas/.gradle/caches/transforms-3/9752f7f1d07b68f54c021d1eed5d1c25/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+158-->[androidx.emoji2:emoji2:1.3.0] /home/nicholas/.gradle/caches/8.13/transforms/137d4e25a73f5d93b06f53c5120c0297/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
 159                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-159-->[androidx.emoji2:emoji2:1.3.0] /home/nicholas/.gradle/caches/transforms-3/9752f7f1d07b68f54c021d1eed5d1c25/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
+159-->[androidx.emoji2:emoji2:1.3.0] /home/nicholas/.gradle/caches/8.13/transforms/137d4e25a73f5d93b06f53c5120c0297/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
 160                android:value="androidx.startup" />
-160-->[androidx.emoji2:emoji2:1.3.0] /home/nicholas/.gradle/caches/transforms-3/9752f7f1d07b68f54c021d1eed5d1c25/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
+160-->[androidx.emoji2:emoji2:1.3.0] /home/nicholas/.gradle/caches/8.13/transforms/137d4e25a73f5d93b06f53c5120c0297/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
 161            <meta-data
-161-->[androidx.lifecycle:lifecycle-process:2.7.0] /home/nicholas/.gradle/caches/transforms-3/2a910ca4f9b809858546941230bf8939/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:29:13-31:52
+161-->[androidx.lifecycle:lifecycle-process:2.7.0] /home/nicholas/.gradle/caches/8.13/transforms/3999bb2870a49c93ff89aa09c6c0d5c8/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:29:13-31:52
 162                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-162-->[androidx.lifecycle:lifecycle-process:2.7.0] /home/nicholas/.gradle/caches/transforms-3/2a910ca4f9b809858546941230bf8939/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:30:17-78
+162-->[androidx.lifecycle:lifecycle-process:2.7.0] /home/nicholas/.gradle/caches/8.13/transforms/3999bb2870a49c93ff89aa09c6c0d5c8/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:30:17-78
 163                android:value="androidx.startup" />
-163-->[androidx.lifecycle:lifecycle-process:2.7.0] /home/nicholas/.gradle/caches/transforms-3/2a910ca4f9b809858546941230bf8939/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:31:17-49
+163-->[androidx.lifecycle:lifecycle-process:2.7.0] /home/nicholas/.gradle/caches/8.13/transforms/3999bb2870a49c93ff89aa09c6c0d5c8/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:31:17-49
 164            <meta-data
-164-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/transforms-3/70013b3d13bc8b9d74a8ec18ad405d75/transformed/profileinstaller-1.3.1/AndroidManifest.xml:29:13-31:52
+164-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/8.13/transforms/6449739443b92fd10aba99fe8cba88cc/transformed/profileinstaller-1.3.1/AndroidManifest.xml:29:13-31:52
 165                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-165-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/transforms-3/70013b3d13bc8b9d74a8ec18ad405d75/transformed/profileinstaller-1.3.1/AndroidManifest.xml:30:17-85
+165-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/8.13/transforms/6449739443b92fd10aba99fe8cba88cc/transformed/profileinstaller-1.3.1/AndroidManifest.xml:30:17-85
 166                android:value="androidx.startup" />
-166-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/transforms-3/70013b3d13bc8b9d74a8ec18ad405d75/transformed/profileinstaller-1.3.1/AndroidManifest.xml:31:17-49
+166-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/8.13/transforms/6449739443b92fd10aba99fe8cba88cc/transformed/profileinstaller-1.3.1/AndroidManifest.xml:31:17-49
 167        </provider>
 168
 169        <meta-data
-169-->[com.google.android.gms:play-services-basement:18.2.0] /home/nicholas/.gradle/caches/transforms-3/62228db7a357329ae5729814bebc32e9/transformed/play-services-basement-18.2.0/AndroidManifest.xml:21:9-23:69
+169-->[com.google.android.gms:play-services-basement:18.2.0] /home/nicholas/.gradle/caches/8.13/transforms/2a8932f2148e102eb4ade2c4f1b796b2/transformed/play-services-basement-18.2.0/AndroidManifest.xml:21:9-23:69
 170            android:name="com.google.android.gms.version"
-170-->[com.google.android.gms:play-services-basement:18.2.0] /home/nicholas/.gradle/caches/transforms-3/62228db7a357329ae5729814bebc32e9/transformed/play-services-basement-18.2.0/AndroidManifest.xml:22:13-58
+170-->[com.google.android.gms:play-services-basement:18.2.0] /home/nicholas/.gradle/caches/8.13/transforms/2a8932f2148e102eb4ade2c4f1b796b2/transformed/play-services-basement-18.2.0/AndroidManifest.xml:22:13-58
 171            android:value="@integer/google_play_services_version" />
-171-->[com.google.android.gms:play-services-basement:18.2.0] /home/nicholas/.gradle/caches/transforms-3/62228db7a357329ae5729814bebc32e9/transformed/play-services-basement-18.2.0/AndroidManifest.xml:23:13-66
+171-->[com.google.android.gms:play-services-basement:18.2.0] /home/nicholas/.gradle/caches/8.13/transforms/2a8932f2148e102eb4ade2c4f1b796b2/transformed/play-services-basement-18.2.0/AndroidManifest.xml:23:13-66
 172
 173        <receiver
-173-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/transforms-3/70013b3d13bc8b9d74a8ec18ad405d75/transformed/profileinstaller-1.3.1/AndroidManifest.xml:34:9-52:20
+173-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/8.13/transforms/6449739443b92fd10aba99fe8cba88cc/transformed/profileinstaller-1.3.1/AndroidManifest.xml:34:9-52:20
 174            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-174-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/transforms-3/70013b3d13bc8b9d74a8ec18ad405d75/transformed/profileinstaller-1.3.1/AndroidManifest.xml:35:13-76
+174-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/8.13/transforms/6449739443b92fd10aba99fe8cba88cc/transformed/profileinstaller-1.3.1/AndroidManifest.xml:35:13-76
 175            android:directBootAware="false"
-175-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/transforms-3/70013b3d13bc8b9d74a8ec18ad405d75/transformed/profileinstaller-1.3.1/AndroidManifest.xml:36:13-44
+175-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/8.13/transforms/6449739443b92fd10aba99fe8cba88cc/transformed/profileinstaller-1.3.1/AndroidManifest.xml:36:13-44
 176            android:enabled="true"
-176-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/transforms-3/70013b3d13bc8b9d74a8ec18ad405d75/transformed/profileinstaller-1.3.1/AndroidManifest.xml:37:13-35
+176-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/8.13/transforms/6449739443b92fd10aba99fe8cba88cc/transformed/profileinstaller-1.3.1/AndroidManifest.xml:37:13-35
 177            android:exported="true"
-177-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/transforms-3/70013b3d13bc8b9d74a8ec18ad405d75/transformed/profileinstaller-1.3.1/AndroidManifest.xml:38:13-36
+177-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/8.13/transforms/6449739443b92fd10aba99fe8cba88cc/transformed/profileinstaller-1.3.1/AndroidManifest.xml:38:13-36
 178            android:permission="android.permission.DUMP" >
-178-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/transforms-3/70013b3d13bc8b9d74a8ec18ad405d75/transformed/profileinstaller-1.3.1/AndroidManifest.xml:39:13-57
+178-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/8.13/transforms/6449739443b92fd10aba99fe8cba88cc/transformed/profileinstaller-1.3.1/AndroidManifest.xml:39:13-57
 179            <intent-filter>
-179-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/transforms-3/70013b3d13bc8b9d74a8ec18ad405d75/transformed/profileinstaller-1.3.1/AndroidManifest.xml:40:13-42:29
+179-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/8.13/transforms/6449739443b92fd10aba99fe8cba88cc/transformed/profileinstaller-1.3.1/AndroidManifest.xml:40:13-42:29
 180                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-180-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/transforms-3/70013b3d13bc8b9d74a8ec18ad405d75/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:17-91
-180-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/transforms-3/70013b3d13bc8b9d74a8ec18ad405d75/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:25-88
+180-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/8.13/transforms/6449739443b92fd10aba99fe8cba88cc/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:17-91
+180-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/8.13/transforms/6449739443b92fd10aba99fe8cba88cc/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:25-88
 181            </intent-filter>
 182            <intent-filter>
-182-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/transforms-3/70013b3d13bc8b9d74a8ec18ad405d75/transformed/profileinstaller-1.3.1/AndroidManifest.xml:43:13-45:29
+182-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/8.13/transforms/6449739443b92fd10aba99fe8cba88cc/transformed/profileinstaller-1.3.1/AndroidManifest.xml:43:13-45:29
 183                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-183-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/transforms-3/70013b3d13bc8b9d74a8ec18ad405d75/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:17-85
-183-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/transforms-3/70013b3d13bc8b9d74a8ec18ad405d75/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:25-82
+183-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/8.13/transforms/6449739443b92fd10aba99fe8cba88cc/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:17-85
+183-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/8.13/transforms/6449739443b92fd10aba99fe8cba88cc/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:25-82
 184            </intent-filter>
 185            <intent-filter>
-185-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/transforms-3/70013b3d13bc8b9d74a8ec18ad405d75/transformed/profileinstaller-1.3.1/AndroidManifest.xml:46:13-48:29
+185-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/8.13/transforms/6449739443b92fd10aba99fe8cba88cc/transformed/profileinstaller-1.3.1/AndroidManifest.xml:46:13-48:29
 186                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-186-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/transforms-3/70013b3d13bc8b9d74a8ec18ad405d75/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:17-88
-186-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/transforms-3/70013b3d13bc8b9d74a8ec18ad405d75/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:25-85
+186-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/8.13/transforms/6449739443b92fd10aba99fe8cba88cc/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:17-88
+186-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/8.13/transforms/6449739443b92fd10aba99fe8cba88cc/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:25-85
 187            </intent-filter>
 188            <intent-filter>
-188-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/transforms-3/70013b3d13bc8b9d74a8ec18ad405d75/transformed/profileinstaller-1.3.1/AndroidManifest.xml:49:13-51:29
+188-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/8.13/transforms/6449739443b92fd10aba99fe8cba88cc/transformed/profileinstaller-1.3.1/AndroidManifest.xml:49:13-51:29
 189                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-189-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/transforms-3/70013b3d13bc8b9d74a8ec18ad405d75/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:17-95
-189-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/transforms-3/70013b3d13bc8b9d74a8ec18ad405d75/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:25-92
+189-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/8.13/transforms/6449739443b92fd10aba99fe8cba88cc/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:17-95
+189-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/8.13/transforms/6449739443b92fd10aba99fe8cba88cc/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:25-92
 190            </intent-filter>
 191        </receiver>
 192    </application>

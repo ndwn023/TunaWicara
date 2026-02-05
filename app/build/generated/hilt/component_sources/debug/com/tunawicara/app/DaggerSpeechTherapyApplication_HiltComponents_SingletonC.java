@@ -669,7 +669,7 @@ public final class DaggerSpeechTherapyApplication_HiltComponents_SingletonC {
     }
 
     @Override
-    public void injectSpeechTherapyApplication(SpeechTherapyApplication speechTherapyApplication) {
+    public void injectSpeechTherapyApplication(SpeechTherapyApplication arg0) {
     }
 
     @Override
