@@ -39,6 +39,12 @@ abstract class AppModule {
     abstract fun bindMateriWicaraRepository(
         materiWicaraRepositoryImpl: MateriWicaraRepositoryImpl
     ): MateriWicaraRepository
+    
+    @Binds
+    @Singleton
+    abstract fun bindDailySessionRepository(
+        dailySessionRepositoryImpl: com.tunawicara.app.data.repository.DailySessionRepositoryImpl
+    ): com.tunawicara.app.domain.repository.DailySessionRepository
 }
 
 /**

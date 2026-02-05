@@ -35,7 +35,8 @@ class LatihanViewModel @Inject constructor(
     private val firebaseAuth: FirebaseAuth,
     private val puzzleRewardRepository: PuzzleRewardRepository,
     private val analyzeSpeechUseCase: AnalyzeSpeechUseCase,
-    private val recordSpeechUseCase: RecordSpeechUseCase
+    private val recordSpeechUseCase: RecordSpeechUseCase,
+    private val saveDailySessionUseCase: com.tunawicara.app.domain.usecase.SaveDailySessionUseCase
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<LatihanState>(LatihanState.Loading)
@@ -397,11 +398,15 @@ class LatihanViewModel @Inject constructor(
         // Check if session complete (all 5 words done)
         if (_sessionResults.size >= 5) {
             // Generate final report
-            _sessionReport.value = com.tunawicara.app.data.model.SessionReport(
+            val report = com.tunawicara.app.data.model.SessionReport(
                 results = _sessionResults.toList(),
                 date = LocalDate.now().toString()
             )
-            println("Session complete! Average: ${_sessionReport.value?.averageScore}%")
+            _sessionReport.value = report
+            println("Session complete! Average: ${report.averageScore}%")
+            
+            // Save to Firestore
+            saveSessionToFirestore(report)
         } else {
             // Auto-next to next word after brief delay
             delay(2000) // 2 seconds to show result
@@ -409,6 +414,29 @@ class LatihanViewModel @Inject constructor(
             // Reset for next word
             _similarityScore.value = null
             _recognizedText.value = null
+        }
+    }
+    
+    /**
+     * Save session results to Firestore
+     */
+    private fun saveSessionToFirestore(report: com.tunawicara.app.data.model.SessionReport) {
+        val userId = firebaseAuth.currentUser?.uid
+        
+        if (userId == null) {
+            println("⚠️ User not logged in, session not saved to Firestore")
+            return
+        }
+        
+        viewModelScope.launch {
+            val result = saveDailySessionUseCase(userId, report)
+            
+            result.onSuccess {
+                println("✅ Session successfully saved to Firestore")
+            }.onFailure { error ->
+                println("❌ Failed to save session to Firestore: ${error.message}")
+                error.printStackTrace()
+            }
         }
     }
     

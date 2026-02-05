@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // 1. Aturan untuk Materi Bicara (Hanya bisa DIBACA, tidak bisa DITULIS)
+    match /materi_wicara/{documentId} {
+      allow read: if true;  // Aplikasi boleh baca
+      allow write: if false; // Aplikasi TIDAK boleh mengubah/menghapus
+    }
+    
+    // 2. Aturan untuk User Progress (Boleh BACA & TULIS agar progress tersimpan)
+    match /users/{userId}/{document=**} {
+      allow read: if true;
+      // Agar phulan isi file login lebih aman (hanya pemilik akun)
+      // allow write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // 3. 🆕 Aturan untuk Daily Sessions (User hanya bisa akses session mereka sendiri)
+    match /daily_sessions/{sessionId} {
+      // User hanya bisa read session mereka sendiri
+      allow read: if request.auth != null 
+                  && resource.data.userId == request.auth.uid;
+      
+      // User hanya bisa create/update session mereka sendiri
+      allow create, update: if request.auth != null 
+                            && request.resource.data.userId == request.auth.uid;
+      
+      // User hanya bisa delete session mereka sendiri
+      allow delete: if request.auth != null 
+                    && resource.data.userId == request.auth.uid;
+    }
+    
+    // Default: Tolak akses ke folder lain yang tidak dikenal
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
