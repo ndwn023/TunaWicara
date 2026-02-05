@@ -115,11 +115,13 @@ fun LatihanScreen(
                     )
                 }
                 is LatihanState.Success -> {
+                    val recognizedText by viewModel.recognizedText.collectAsState()
                     MateriContent(
                         latihanState = currentState,
                         isRecording = isRecording,
                         recordingDuration = recordingDuration,
                         similarityScore = similarityScore,
+                        recognizedText = recognizedText,
                         onNavigateBack = onNavigateBack,
                         onStartRecording = {
                             viewModel.toggleRecordingWithPermission(
@@ -154,6 +156,7 @@ fun MateriContent(
     isRecording: Boolean,
     recordingDuration: Long,
     similarityScore: Int?,
+    recognizedText: String?,
     onNavigateBack: () -> Unit,
     onStartRecording: () -> Unit,
     onStopRecording: () -> Unit,
@@ -283,40 +286,71 @@ fun MateriContent(
                 )
                 
                 // Hasil Rekaman
-                ActionButton(
-                    text = "Hasil Rekaman",
-                    icon = Icons.AutoMirrored.Filled.VolumeUp,
-                    backgroundColor = ButtonYellow,
-                    onClick = onPlayRecording,
-                    height = 48.dp
-                )
-                
-                // Progress Comparison Card
-                similarityScore?.let { score ->
-                    Card(
+
+                // Hasil Rekaman Button
+                if (currentMateri?.sudahDirekam == true && !isRecording) {
+                    Button(
+                        onClick = onPlayRecording,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(48.dp)
-                            .shadow(elevation = 2.dp, shape = RoundedCornerShape(16.dp)),
-                        colors = CardDefaults.cardColors(
+                            .height(56.dp)
+                            .shadow(4.dp, RoundedCornerShape(28.dp)),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = ButtonYellow,
+                            contentColor = TextDark
+                        ),
+                        shape = RoundedCornerShape(28.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                            contentDescription = "Putar Rekaman"
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = "Hasil Rekaman",
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                    
+                    Spacer(modifier = Modifier.height(16.dp))
+                }
+                
+                // Progress / Analysis Score
+                if (similarityScore != null) {
+                    Button(
+                        onClick = { /* No action, just display */ },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(56.dp)
+                            .shadow(2.dp, RoundedCornerShape(28.dp)),
+                        colors = ButtonDefaults.buttonColors(
                             containerColor = Color.White,
                             contentColor = TextDark
                         ),
-                        shape = RoundedCornerShape(16.dp)
+                        shape = RoundedCornerShape(28.dp)
                     ) {
-                        Box(
-                            modifier = Modifier.fillMaxSize(),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = "Progress : $score%",
-                                style = MaterialTheme.typography.titleMedium.copy(
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 16.sp
-                                )
-                            )
-                        }
+                        Text(
+                            text = "Progress : $similarityScore%",
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Bold
+                        )
                     }
+                    Spacer(modifier = Modifier.height(16.dp))
+                }
+                
+                // Recognized Text Display
+                if (!recognizedText.isNullOrEmpty()) {
+                    Text(
+                        text = "Terdengar: \"$recognizedText\"",
+                        textAlign = TextAlign.Center,
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = Color.Gray,
+                            fontStyle = androidx.compose.ui.text.font.FontStyle.Italic
+                        ),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    Spacer(modifier = Modifier.height(16.dp))
                 }
             }
         }

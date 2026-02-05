@@ -13,10 +13,12 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.storage.FirebaseStorage;
 import com.tunawicara.app.data.audio.AudioPlayerManager;
 import com.tunawicara.app.data.audio.AudioRecorderManager;
+import com.tunawicara.app.data.audio.SpeechAnalyzer;
 import com.tunawicara.app.data.local.PuzzleRewardDataStore;
 import com.tunawicara.app.data.repository.ExerciseRepositoryImpl;
 import com.tunawicara.app.data.repository.FirebaseAuthRepository;
 import com.tunawicara.app.data.repository.MateriWicaraRepositoryImpl;
+import com.tunawicara.app.data.repository.SpeechRepositoryImpl;
 import com.tunawicara.app.di.FirebaseModule;
 import com.tunawicara.app.di.FirebaseModule_ProvideFirebaseAuthFactory;
 import com.tunawicara.app.di.FirebaseModule_ProvideFirebaseFirestoreFactory;
@@ -25,11 +27,16 @@ import com.tunawicara.app.di.PuzzleRewardModule;
 import com.tunawicara.app.di.PuzzleRewardModule_ProvidePuzzleRewardDataStoreFactory;
 import com.tunawicara.app.di.PuzzleRewardModule_ProvidePuzzleRewardRepositoryFactory;
 import com.tunawicara.app.domain.repository.PuzzleRewardRepository;
+import com.tunawicara.app.domain.repository.SpeechRepository;
+import com.tunawicara.app.domain.usecase.AnalyzeSpeechUseCase;
 import com.tunawicara.app.domain.usecase.GetExercisesUseCase;
 import com.tunawicara.app.domain.usecase.GetMateriWithProgressUseCase;
+import com.tunawicara.app.domain.usecase.RecordSpeechUseCase;
 import com.tunawicara.app.domain.usecase.UnlockPuzzlePieceUseCase;
 import com.tunawicara.app.presentation.auth.AuthViewModel;
 import com.tunawicara.app.presentation.auth.AuthViewModel_HiltModules_KeyModule_ProvideFactory;
+import com.tunawicara.app.presentation.exercise.SpeechPracticeViewModel;
+import com.tunawicara.app.presentation.exercise.SpeechPracticeViewModel_HiltModules_KeyModule_ProvideFactory;
 import com.tunawicara.app.presentation.home.HomeViewModel;
 import com.tunawicara.app.presentation.home.HomeViewModel_HiltModules_KeyModule_ProvideFactory;
 import com.tunawicara.app.presentation.latihan.LatihanViewModel;
@@ -410,7 +417,7 @@ public final class DaggerSpeechTherapyApplication_HiltComponents_SingletonC {
 
     @Override
     public Set<String> getViewModelKeys() {
-      return ImmutableSet.<String>of(AuthViewModel_HiltModules_KeyModule_ProvideFactory.provide(), HomeViewModel_HiltModules_KeyModule_ProvideFactory.provide(), LatihanViewModel_HiltModules_KeyModule_ProvideFactory.provide(), ProfilViewModel_HiltModules_KeyModule_ProvideFactory.provide(), PuzzleRewardViewModelWrapper_HiltModules_KeyModule_ProvideFactory.provide());
+      return ImmutableSet.<String>of(AuthViewModel_HiltModules_KeyModule_ProvideFactory.provide(), HomeViewModel_HiltModules_KeyModule_ProvideFactory.provide(), LatihanViewModel_HiltModules_KeyModule_ProvideFactory.provide(), ProfilViewModel_HiltModules_KeyModule_ProvideFactory.provide(), PuzzleRewardViewModelWrapper_HiltModules_KeyModule_ProvideFactory.provide(), SpeechPracticeViewModel_HiltModules_KeyModule_ProvideFactory.provide());
     }
 
     @Override
@@ -446,6 +453,8 @@ public final class DaggerSpeechTherapyApplication_HiltComponents_SingletonC {
 
     private Provider<PuzzleRewardViewModelWrapper> puzzleRewardViewModelWrapperProvider;
 
+    private Provider<SpeechPracticeViewModel> speechPracticeViewModelProvider;
+
     private ViewModelCImpl(SingletonCImpl singletonCImpl,
         ActivityRetainedCImpl activityRetainedCImpl, SavedStateHandle savedStateHandleParam,
         ViewModelLifecycle viewModelLifecycleParam) {
@@ -464,6 +473,14 @@ public final class DaggerSpeechTherapyApplication_HiltComponents_SingletonC {
       return new GetMateriWithProgressUseCase(singletonCImpl.materiWicaraRepositoryImplProvider.get());
     }
 
+    private AnalyzeSpeechUseCase analyzeSpeechUseCase() {
+      return new AnalyzeSpeechUseCase(singletonCImpl.bindSpeechRepositoryProvider.get());
+    }
+
+    private RecordSpeechUseCase recordSpeechUseCase() {
+      return new RecordSpeechUseCase(singletonCImpl.bindSpeechRepositoryProvider.get());
+    }
+
     private UnlockPuzzlePieceUseCase unlockPuzzlePieceUseCase() {
       return new UnlockPuzzlePieceUseCase(singletonCImpl.providePuzzleRewardRepositoryProvider.get());
     }
@@ -476,11 +493,12 @@ public final class DaggerSpeechTherapyApplication_HiltComponents_SingletonC {
       this.latihanViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 2);
       this.profilViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 3);
       this.puzzleRewardViewModelWrapperProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 4);
+      this.speechPracticeViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 5);
     }
 
     @Override
     public Map<String, Provider<ViewModel>> getHiltViewModelMap() {
-      return ImmutableMap.<String, Provider<ViewModel>>of("com.tunawicara.app.presentation.auth.AuthViewModel", ((Provider) authViewModelProvider), "com.tunawicara.app.presentation.home.HomeViewModel", ((Provider) homeViewModelProvider), "com.tunawicara.app.presentation.latihan.LatihanViewModel", ((Provider) latihanViewModelProvider), "com.tunawicara.app.presentation.profil.ProfilViewModel", ((Provider) profilViewModelProvider), "com.tunawicara.app.presentation.trofi.PuzzleRewardViewModelWrapper", ((Provider) puzzleRewardViewModelWrapperProvider));
+      return ImmutableMap.<String, Provider<ViewModel>>builderWithExpectedSize(6).put("com.tunawicara.app.presentation.auth.AuthViewModel", ((Provider) authViewModelProvider)).put("com.tunawicara.app.presentation.home.HomeViewModel", ((Provider) homeViewModelProvider)).put("com.tunawicara.app.presentation.latihan.LatihanViewModel", ((Provider) latihanViewModelProvider)).put("com.tunawicara.app.presentation.profil.ProfilViewModel", ((Provider) profilViewModelProvider)).put("com.tunawicara.app.presentation.trofi.PuzzleRewardViewModelWrapper", ((Provider) puzzleRewardViewModelWrapperProvider)).put("com.tunawicara.app.presentation.exercise.SpeechPracticeViewModel", ((Provider) speechPracticeViewModelProvider)).build();
     }
 
     private static final class SwitchingProvider<T> implements Provider<T> {
@@ -511,13 +529,16 @@ public final class DaggerSpeechTherapyApplication_HiltComponents_SingletonC {
           return (T) new HomeViewModel(viewModelCImpl.getExercisesUseCase(), viewModelCImpl.getMateriWithProgressUseCase(), singletonCImpl.materiWicaraRepositoryImplProvider.get(), singletonCImpl.audioRecorderManagerProvider.get(), singletonCImpl.audioPlayerManagerProvider.get(), singletonCImpl.provideFirebaseAuthProvider.get());
 
           case 2: // com.tunawicara.app.presentation.latihan.LatihanViewModel 
-          return (T) new LatihanViewModel(viewModelCImpl.getMateriWithProgressUseCase(), singletonCImpl.materiWicaraRepositoryImplProvider.get(), singletonCImpl.audioRecorderManagerProvider.get(), singletonCImpl.audioPlayerManagerProvider.get(), singletonCImpl.provideFirebaseAuthProvider.get(), singletonCImpl.providePuzzleRewardRepositoryProvider.get());
+          return (T) new LatihanViewModel(viewModelCImpl.getMateriWithProgressUseCase(), singletonCImpl.materiWicaraRepositoryImplProvider.get(), singletonCImpl.audioRecorderManagerProvider.get(), singletonCImpl.audioPlayerManagerProvider.get(), singletonCImpl.provideFirebaseAuthProvider.get(), singletonCImpl.providePuzzleRewardRepositoryProvider.get(), viewModelCImpl.analyzeSpeechUseCase(), viewModelCImpl.recordSpeechUseCase());
 
           case 3: // com.tunawicara.app.presentation.profil.ProfilViewModel 
           return (T) new ProfilViewModel(singletonCImpl.firebaseAuthRepositoryProvider.get());
 
           case 4: // com.tunawicara.app.presentation.trofi.PuzzleRewardViewModelWrapper 
           return (T) new PuzzleRewardViewModelWrapper(singletonCImpl.providePuzzleRewardRepositoryProvider.get(), viewModelCImpl.unlockPuzzlePieceUseCase());
+
+          case 5: // com.tunawicara.app.presentation.exercise.SpeechPracticeViewModel 
+          return (T) new SpeechPracticeViewModel(viewModelCImpl.recordSpeechUseCase(), viewModelCImpl.analyzeSpeechUseCase());
 
           default: throw new AssertionError(id);
         }
@@ -618,6 +639,12 @@ public final class DaggerSpeechTherapyApplication_HiltComponents_SingletonC {
 
     private Provider<PuzzleRewardRepository> providePuzzleRewardRepositoryProvider;
 
+    private Provider<SpeechAnalyzer> speechAnalyzerProvider;
+
+    private Provider<SpeechRepositoryImpl> speechRepositoryImplProvider;
+
+    private Provider<SpeechRepository> bindSpeechRepositoryProvider;
+
     private SingletonCImpl(ApplicationContextModule applicationContextModuleParam) {
       this.applicationContextModule = applicationContextModuleParam;
       initialize(applicationContextModuleParam);
@@ -636,6 +663,9 @@ public final class DaggerSpeechTherapyApplication_HiltComponents_SingletonC {
       this.audioPlayerManagerProvider = DoubleCheck.provider(new SwitchingProvider<AudioPlayerManager>(singletonCImpl, 7));
       this.providePuzzleRewardDataStoreProvider = DoubleCheck.provider(new SwitchingProvider<PuzzleRewardDataStore>(singletonCImpl, 9));
       this.providePuzzleRewardRepositoryProvider = DoubleCheck.provider(new SwitchingProvider<PuzzleRewardRepository>(singletonCImpl, 8));
+      this.speechAnalyzerProvider = DoubleCheck.provider(new SwitchingProvider<SpeechAnalyzer>(singletonCImpl, 11));
+      this.speechRepositoryImplProvider = new SwitchingProvider<>(singletonCImpl, 10);
+      this.bindSpeechRepositoryProvider = DoubleCheck.provider((Provider) speechRepositoryImplProvider);
     }
 
     @Override
@@ -700,6 +730,12 @@ public final class DaggerSpeechTherapyApplication_HiltComponents_SingletonC {
 
           case 9: // com.tunawicara.app.data.local.PuzzleRewardDataStore 
           return (T) PuzzleRewardModule_ProvidePuzzleRewardDataStoreFactory.providePuzzleRewardDataStore(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule));
+
+          case 10: // com.tunawicara.app.data.repository.SpeechRepositoryImpl 
+          return (T) new SpeechRepositoryImpl(singletonCImpl.speechAnalyzerProvider.get(), singletonCImpl.audioRecorderManagerProvider.get());
+
+          case 11: // com.tunawicara.app.data.audio.SpeechAnalyzer 
+          return (T) new SpeechAnalyzer(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule));
 
           default: throw new AssertionError(id);
         }

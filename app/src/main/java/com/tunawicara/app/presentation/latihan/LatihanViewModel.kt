@@ -10,13 +10,18 @@ import com.tunawicara.app.domain.repository.MateriWicaraRepository
 import com.tunawicara.app.domain.repository.PuzzleRewardRepository
 import com.tunawicara.app.domain.usecase.GetMateriWithProgressUseCase
 import com.tunawicara.app.domain.usecase.MateriWithProgress
+import com.tunawicara.app.domain.usecase.AnalyzeSpeechUseCase
+import com.tunawicara.app.domain.usecase.RecordSpeechUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeout
 import javax.inject.Inject
 
 @HiltViewModel
@@ -26,14 +31,23 @@ class LatihanViewModel @Inject constructor(
     private val audioRecorderManager: AudioRecorderManager,
     private val audioPlayerManager: AudioPlayerManager,
     private val firebaseAuth: FirebaseAuth,
-    private val puzzleRewardRepository: PuzzleRewardRepository
+    private val puzzleRewardRepository: PuzzleRewardRepository,
+    private val analyzeSpeechUseCase: AnalyzeSpeechUseCase,
+    private val recordSpeechUseCase: RecordSpeechUseCase
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<LatihanState>(LatihanState.Loading)
     val uiState: StateFlow<LatihanState> = _uiState.asStateFlow()
 
-    val isRecording = audioRecorderManager.isRecording
-    val recordingDuration = audioRecorderManager.recordingDuration
+    // Manual recording state tracking (since AudioRecorder is disabled)
+    private val _isRecording = MutableStateFlow(false)
+    val isRecording: StateFlow<Boolean> = _isRecording.asStateFlow()
+    
+    // Fake recording duration (since AudioRecorder is disabled)
+    private val _recordingDuration = MutableStateFlow(0L)
+    val recordingDuration: StateFlow<Long> = _recordingDuration.asStateFlow()
+    
+    private var durationJob: Job? = null
     
     // Audio playback state
     private val _lastRecordedFilePath = MutableStateFlow<String?>(null)
@@ -43,9 +57,17 @@ class LatihanViewModel @Inject constructor(
     private val _similarityScore = MutableStateFlow<Int?>(null)
     val similarityScore: StateFlow<Int?> = _similarityScore.asStateFlow()
     
+    // Recognized Text State
+    private val _recognizedText = MutableStateFlow<String?>(null)
+    val recognizedText: StateFlow<String?> = _recognizedText.asStateFlow()
+    
     val isPlaying = audioPlayerManager.isPlaying
     val playbackPosition = audioPlayerManager.currentPosition
     val playbackDuration = audioPlayerManager.duration
+
+    // Variable to hold recognized text
+    private var recognizedTextBuilder = StringBuilder()
+    private var recordingJob: Job? = null
 
     init {
         loadMateriWicara()
@@ -183,41 +205,147 @@ class LatihanViewModel @Inject constructor(
      */
     fun toggleRecording() {
         viewModelScope.launch {
-            if (isRecording.value) {
+            if (_isRecording.value) {
                 // Stop recording
-                val filePath = audioRecorderManager.stopRecording()
-                filePath?.let {
-                    _lastRecordedFilePath.value = it
-                    println("Recording saved to: $it")
-                    // Mark current materi as recorded
-                    markMateriAsRecorded(it)
-                    
-                    // Add a practice session token for puzzle unlock
-                    puzzleRewardRepository.incrementPracticeSessionCount()
-                    
-                    // Simulate score calculation
-                    simulateSimilarityCalculation()
-                }
+                stopRecording()
             } else {
                 // Start recording
-                val filePath = audioRecorderManager.startRecording()
-                filePath?.let {
-                    println("Recording started: $it")
-                    // Reset score when starting new recording
-                    _similarityScore.value = null
-                }
+                startRecording()
             }
         }
     }
-    
-    private fun simulateSimilarityCalculation() {
-        // In a real app, this would call an AI service
-        // For now, we simulate a delay and set a high score
-        viewModelScope.launch {
-            delay(1000) // Simulate processing time
-            _similarityScore.value = 80 // Mock score as requested
+
+    private suspend fun startRecording() {
+        recognizedTextBuilder.clear()
+        _similarityScore.value = null
+        _recognizedText.value = "Mendengarkan..."
+        
+        // Set recording state manually
+        _isRecording.value = true
+        _recordingDuration.value = 0L
+        
+        // Start duration counter
+        durationJob?.cancel()
+        durationJob = viewModelScope.launch {
+            while (_isRecording.value) {
+                delay(100)
+                _recordingDuration.value += 100
+            }
+        }
+        
+        recordingJob = viewModelScope.launch {
+            try {
+                // Add timeout - 15 seconds
+                withTimeout(15000L) {
+                    recordSpeechUseCase.startListening()
+                        .collect { partialText ->
+                            println("Recognized text: $partialText")
+                            
+                            // Check if it's an error message from SpeechAnalyzer
+                            if (partialText.startsWith("ERROR: ")) {
+                                _recognizedText.value = partialText.removePrefix("ERROR: ")
+                                println("Speech recognition error: $partialText")
+                            } else {
+                                // Store partial result internally, but DON'T show to user yet
+                                recognizedTextBuilder.setLength(0)
+                                recognizedTextBuilder.append(partialText)
+                                // Keep showing "Mendengarkan..." until user clicks stop
+                                // _recognizedText.value = partialText  // DISABLED: Don't show partial
+                            }
+                        }
+                }
+            } catch (e: TimeoutCancellationException) {
+                println("Speech recognition timeout")
+                _recognizedText.value = "Timeout: Tidak mendengar suara. Coba lagi."
+            } catch (e: Exception) {
+                println("Speech recognition exception: ${e.message}")
+                e.printStackTrace()
+                _recognizedText.value = "Error: ${e.message ?: "Terjadi kesalahan"}"
+            }
         }
     }
+
+    private suspend fun stopRecording() {
+        // Stop duration counter
+        durationJob?.cancel()
+        _isRecording.value = false
+        
+        // STEP 1: Stop speech recognition properly (triggers onResults)
+        println("Stopping speech recognition...")
+        recordSpeechUseCase.stopSpeechRecognition()
+        
+        // STEP 2: Wait for final results to arrive
+        delay(500)
+        
+        // STEP 3: Stop audio recording (returns null now since AudioRecorder is disabled)
+        val filePath = recordSpeechUseCase.stopListening()
+        
+        // STEP 4: Cancel the job (flow should already be closed naturally)
+        recordingJob?.cancel()
+        
+        _lastRecordedFilePath.value = filePath  // Will be null
+        if (filePath != null) {
+            println("Recording saved to: $filePath")
+        } else {
+            println("No audio file saved (AudioRecorder disabled to avoid mic conflict)")
+        }
+        
+        // Get the final recognized text from buffer
+        val recognizedText = recognizedTextBuilder.toString()
+        
+        println("Final recognized text: '$recognizedText'")
+        
+        // Check if we have valid text
+        if (recognizedText.isEmpty()) {
+            println("No valid speech recognized. Score will be 0%")
+            _similarityScore.value = 0
+            _recognizedText.value = "Tidak ada suara yang terdengar"
+            return
+        }
+        
+        // NOW show the final recognized text to user
+        _recognizedText.value = recognizedText
+        
+        // Check if there was an error in the text
+        if (recognizedText.startsWith("ERROR") || 
+            recognizedText.contains("Timeout") || 
+            recognizedText.contains("Error") ||
+            recognizedText.contains("cancelled")) {
+            println("Error in recognized text. Score will be 0%")
+            _similarityScore.value = 0
+            return
+        }
+
+        // Mark current materi as recorded (even without audio file, we have speech recognition)
+        // Using a dummy path since we only care about marking progress
+        markMateriAsRecorded(filePath ?: "speech_recognized_${System.currentTimeMillis()}")
+        
+        // Add a practice session token for puzzle unlock
+        puzzleRewardRepository.incrementPracticeSessionCount()
+        
+        // Calculate score
+        calculateSimilarity()
+    }
+
+    private fun calculateSimilarity() {
+        val currentState = _uiState.value
+        if (currentState is LatihanState.Success) {
+            val targetText = currentState.currentMateri?.materi?.teks ?: ""
+            val recordedText = recognizedTextBuilder.toString()
+            
+            viewModelScope.launch {
+                val result = analyzeSpeechUseCase(targetText, recordedText)
+                _similarityScore.value = result.overallScore
+                
+                // Also update progress logic if needed
+                 if (result.overallScore >= 70) { // Example threshold
+                     // markMateriAsRecorded(filePath?) // We need file path for this
+                     // puzzleRewardRepository.incrementPracticeSessionCount()
+                 }
+            }
+        }
+    }
+
     
     /**
      * Play the last recorded audio

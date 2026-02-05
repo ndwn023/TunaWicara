@@ -103,6 +103,14 @@ fun NavGraph(
                 }
             )
         }
+
+        composable(route = Screen.SpeechPractice.route) {
+            com.tunawicara.app.presentation.exercise.SpeechPracticeScreen(
+                onNavigateBack = {
+                    navController.popBackStack()
+                }
+            )
+        }
     }
 }
 
@@ -122,6 +130,7 @@ sealed class Screen(val route: String) {
     object Trofi : Screen("trofi")
     object Profil : Screen("profil")
     object Latihan : Screen("latihan")
+    object SpeechPractice : Screen("speech_practice")
     object ExerciseDetail : Screen("exercise_detail")
     object Progress : Screen("progress")
 }

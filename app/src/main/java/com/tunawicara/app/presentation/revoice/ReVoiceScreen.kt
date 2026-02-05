@@ -111,8 +111,30 @@ fun ReVoiceScreen(
             },
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(bottom = 32.dp)
+                .padding(bottom = 16.dp)
         )
+
+        // New Feature Button
+        Button(
+            onClick = {
+                navController.navigate(Screen.SpeechPractice.route)
+            },
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(56.dp)
+                .padding(bottom = 32.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = TurquoiseBlue,
+                contentColor = Color.White
+            ),
+            shape = RoundedCornerShape(28.dp)
+        ) {
+            Text(
+                text = "Coba Fitur Analisis Suara",
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
     }
 }
 

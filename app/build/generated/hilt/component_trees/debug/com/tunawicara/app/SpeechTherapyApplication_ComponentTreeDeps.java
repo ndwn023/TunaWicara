@@ -22,8 +22,11 @@ import hilt_aggregated_deps._com_tunawicara_app_SpeechTherapyApplication_Generat
 import hilt_aggregated_deps._com_tunawicara_app_di_AppModule;
 import hilt_aggregated_deps._com_tunawicara_app_di_FirebaseModule;
 import hilt_aggregated_deps._com_tunawicara_app_di_PuzzleRewardModule;
+import hilt_aggregated_deps._com_tunawicara_app_di_SpeechModule;
 import hilt_aggregated_deps._com_tunawicara_app_presentation_auth_AuthViewModel_HiltModules_BindsModule;
 import hilt_aggregated_deps._com_tunawicara_app_presentation_auth_AuthViewModel_HiltModules_KeyModule;
+import hilt_aggregated_deps._com_tunawicara_app_presentation_exercise_SpeechPracticeViewModel_HiltModules_BindsModule;
+import hilt_aggregated_deps._com_tunawicara_app_presentation_exercise_SpeechPracticeViewModel_HiltModules_KeyModule;
 import hilt_aggregated_deps._com_tunawicara_app_presentation_home_HomeViewModel_HiltModules_BindsModule;
 import hilt_aggregated_deps._com_tunawicara_app_presentation_home_HomeViewModel_HiltModules_KeyModule;
 import hilt_aggregated_deps._com_tunawicara_app_presentation_latihan_LatihanViewModel_HiltModules_BindsModule;
@@ -76,8 +79,11 @@ import hilt_aggregated_deps._dagger_hilt_android_internal_modules_HiltWrapper_Ac
         _com_tunawicara_app_di_AppModule.class,
         _com_tunawicara_app_di_FirebaseModule.class,
         _com_tunawicara_app_di_PuzzleRewardModule.class,
+        _com_tunawicara_app_di_SpeechModule.class,
         _com_tunawicara_app_presentation_auth_AuthViewModel_HiltModules_BindsModule.class,
         _com_tunawicara_app_presentation_auth_AuthViewModel_HiltModules_KeyModule.class,
+        _com_tunawicara_app_presentation_exercise_SpeechPracticeViewModel_HiltModules_BindsModule.class,
+        _com_tunawicara_app_presentation_exercise_SpeechPracticeViewModel_HiltModules_KeyModule.class,
         _com_tunawicara_app_presentation_home_HomeViewModel_HiltModules_BindsModule.class,
         _com_tunawicara_app_presentation_home_HomeViewModel_HiltModules_KeyModule.class,
         _com_tunawicara_app_presentation_latihan_LatihanViewModel_HiltModules_BindsModule.class,
