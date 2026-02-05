@@ -21,4 +21,9 @@ sealed class LatihanState {
             get() = currentIndex > 0
     }
     data class Error(val message: String) : LatihanState()
+    data class AllMastered(
+        val totalWords: Int,
+        val masteredWords: Int,
+        val message: String = "🎉 Selamat! Anda sudah menguasai semua kata!"
+    ) : LatihanState()
 }

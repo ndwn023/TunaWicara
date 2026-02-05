@@ -28,7 +28,8 @@ class HomeViewModel @Inject constructor(
     private val materiWicaraRepository: MateriWicaraRepository,
     private val audioRecorderManager: AudioRecorderManager,
     private val audioPlayerManager: AudioPlayerManager,
-    private val firebaseAuth: FirebaseAuth
+    private val firebaseAuth: FirebaseAuth,
+    private val getWordStatisticsUseCase: com.tunawicara.app.domain.usecase.GetWordStatisticsUseCase
 ) : ViewModel() {
     
     
@@ -38,6 +39,10 @@ class HomeViewModel @Inject constructor(
     // Materi state for wicara exercises
     private val _materiState = MutableStateFlow<MateriState>(MateriState.Loading)
     val materiState: StateFlow<MateriState> = _materiState.asStateFlow()
+    
+    // Word statistics state
+    private val _wordStatistics = MutableStateFlow(com.tunawicara.app.data.model.WordStatistics())
+    val wordStatistics: StateFlow<com.tunawicara.app.data.model.WordStatistics> = _wordStatistics.asStateFlow()
     
     val isRecording = audioRecorderManager.isRecording
     val recordingDuration = audioRecorderManager.recordingDuration
@@ -54,6 +59,7 @@ class HomeViewModel @Inject constructor(
     init {
         loadExercises()
         loadMateriWicara()
+        loadWordStatistics()
     }
     
     fun loadExercises() {
@@ -237,6 +243,23 @@ class HomeViewModel @Inject constructor(
      */
     fun stopPlayback() {
         audioPlayerManager.stop()
+    }
+    
+    /**
+     * Load word statistics from user's session history
+     */
+    fun loadWordStatistics() {
+        val userId = firebaseAuth.currentUser?.uid
+        
+        if (userId == null) {
+            _wordStatistics.value = com.tunawicara.app.data.model.WordStatistics()
+            return
+        }
+        
+        viewModelScope.launch {
+            val stats = getWordStatisticsUseCase(userId)
+            _wordStatistics.value = stats
+        }
     }
 
     

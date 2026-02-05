@@ -1,5 +1,6 @@
 package com.tunawicara.app.presentation.latihan
 
+import AllMasteredContent
 import android.Manifest
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -127,6 +128,13 @@ fun LatihanScreen(
             when (val currentState = uiState) {
                 is LatihanState.Loading -> {
                     CircularProgressIndicator(
+                        modifier = Modifier.align(Alignment.Center)
+                    )
+                }
+                is LatihanState.AllMastered -> {
+                    AllMasteredContent(
+                        state = currentState,
+                        onNavigateBack = onNavigateBack,
                         modifier = Modifier.align(Alignment.Center)
                     )
                 }

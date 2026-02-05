@@ -58,9 +58,19 @@ fun ReVoiceScreen(
         
         Spacer(modifier = Modifier.height(40.dp))
         
+        // Get statistics for progress calculation
+        val wordStatistics by viewModel.wordStatistics.collectAsState()
+        val progressPercentage = if (wordStatistics.total > 0) {
+            wordStatistics.mastered.toFloat() / wordStatistics.total.toFloat()
+        } else {
+            0f
+        }
+        
         // Circular Progress Indicator
         CircularProgressWithText(
-            progress = 0.75f,
+            progress = progressPercentage,
+            masteredCount = wordStatistics.mastered,
+            totalCount = wordStatistics.total,
             modifier = Modifier.size(240.dp)
         )
         
@@ -83,6 +93,14 @@ fun ReVoiceScreen(
                 modifier = Modifier.padding(start = 4.dp)
             )
         }
+        
+        Spacer(modifier = Modifier.height(32.dp))
+        
+        // 🆕 Word Statistics Boxes
+        com.tunawicara.app.presentation.home.StatisticsBoxes(
+            statistics = wordStatistics,
+            modifier = Modifier.fillMaxWidth()
+        )
         
         Spacer(modifier = Modifier.weight(1f))
         
@@ -141,6 +159,8 @@ fun ReVoiceScreen(
 @Composable
 fun CircularProgressWithText(
     progress: Float,
+    masteredCount: Int,
+    totalCount: Int,
     modifier: Modifier = Modifier
 ) {
     val animatedProgress by animateFloatAsState(
@@ -186,10 +206,16 @@ fun CircularProgressWithText(
                 color = DarkText
             )
             Text(
-                text = "Selesai",
-                fontSize = 28.sp,
-                fontWeight = FontWeight.Bold,
+                text = "$masteredCount/$totalCount",
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Medium,
                 color = DarkText
+            )
+            Text(
+                text = "Kata Dikuasai",
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Normal,
+                color = Color.Gray
             )
         }
     }

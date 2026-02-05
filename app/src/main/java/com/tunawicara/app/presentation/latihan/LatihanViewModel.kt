@@ -36,7 +36,8 @@ class LatihanViewModel @Inject constructor(
     private val puzzleRewardRepository: PuzzleRewardRepository,
     private val analyzeSpeechUseCase: AnalyzeSpeechUseCase,
     private val recordSpeechUseCase: RecordSpeechUseCase,
-    private val saveDailySessionUseCase: com.tunawicara.app.domain.usecase.SaveDailySessionUseCase
+    private val saveDailySessionUseCase: com.tunawicara.app.domain.usecase.SaveDailySessionUseCase,
+    private val getMasteredWordsUseCase: com.tunawicara.app.domain.usecase.GetMasteredWordsUseCase
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<LatihanState>(LatihanState.Loading)
@@ -135,11 +136,27 @@ class LatihanViewModel @Inject constructor(
                 .collect { materiList ->
                     if (materiList.isEmpty()) {
                         println("Firestore returned empty list. Check collection 'materi_wicara'.")
-                        // Optionally could fallback to mock here too if empty is considered an error
                     }
                     
-                    // Filter to daily 5 words
+                    // Filter to daily 5 words (excluding mastered words)
                     val dailyWords = selectDailyWords(materiList, 5)
+                    
+                    // Check if all words mastered
+                    if (dailyWords.isEmpty() && materiList.isNotEmpty()) {
+                        println("🎉 All words have been mastered!")
+                        val userId = firebaseAuth.currentUser?.uid
+                        val masteredWords = if (userId != null) {
+                            getMasteredWordsUseCase(userId)
+                        } else {
+                            emptySet()
+                        }
+                        
+                        _uiState.value = LatihanState.AllMastered(
+                            totalWords = materiList.size,
+                            masteredWords = masteredWords.size
+                        )
+                        return@collect
+                    }
                     
                     println("Total words: ${materiList.size}, Daily words: ${dailyWords.size}")
                     
@@ -150,7 +167,7 @@ class LatihanViewModel @Inject constructor(
                         0
                     }
                     _uiState.value = LatihanState.Success(
-                        materiList = dailyWords,  // Only show daily selected words
+                        materiList = dailyWords,  // Only show daily selected words (non-mastered)
                         currentIndex = currentIndex
                     )
                 }
@@ -182,17 +199,40 @@ class LatihanViewModel @Inject constructor(
     }
     
     /**
-     * Select daily words based on current date
+     * Select daily words based on current date, excluding mastered words
      * Uses date as seed to ensure consistent selection throughout the day
      * @param allWords All available words
      * @param dailyCount Number of words to select (default 5)
-     * @return List of selected words for today
+     * @return List of selected words for today (excluding 100% mastered words)
      */
-    private fun selectDailyWords(
+    private suspend fun selectDailyWords(
         allWords: List<MateriWithProgress>,
         dailyCount: Int = 5
     ): List<MateriWithProgress> {
         if (allWords.isEmpty()) return emptyList()
+        
+        // Get mastered words (100% score) for current user
+        val userId = firebaseAuth.currentUser?.uid
+        val masteredWords = if (userId != null) {
+            getMasteredWordsUseCase(userId)
+        } else {
+            emptySet()  // Guest users see all words
+        }
+        
+        // Filter out mastered words
+        val wordsToLearn = allWords.filter { materiWithProgress ->
+            materiWithProgress.materi.teks !in masteredWords
+        }
+        
+        println("📚 Total words: ${allWords.size}")
+        println("✅ Mastered words: ${masteredWords.size} - $masteredWords")
+        println("📖 Words to learn: ${wordsToLearn.size}")
+        
+        // Check if all words mastered
+        if (wordsToLearn.isEmpty()) {
+            println("🎉 All words mastered!")
+            return emptyList()
+        }
         
         // Get current date as string (e.g., "2026-02-05")
         val today = LocalDate.now().toString()
@@ -201,10 +241,12 @@ class LatihanViewModel @Inject constructor(
         val seed = today.hashCode().toLong()
         val random = Random(seed)
         
-        // Shuffle with seed and take first N words
-        val selectedWords = allWords.shuffled(random).take(dailyCount.coerceAtMost(allWords.size))
+        // Shuffle remaining words and take first N
+        val selectedWords = wordsToLearn
+            .shuffled(random)
+            .take(dailyCount.coerceAtMost(wordsToLearn.size))
         
-        println("Daily Words (${today}): ${selectedWords.map { it.materi.teks }}")
+        println("🎯 Selected ${selectedWords.size} words for today: ${selectedWords.map { it.materi.teks }}")
         
         return selectedWords
     }
