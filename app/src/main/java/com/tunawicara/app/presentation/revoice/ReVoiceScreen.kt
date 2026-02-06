@@ -50,7 +50,7 @@ fun ReVoiceScreen(
         
         // Progress Hari Ini heading
         Text(
-            text = "Progress Hari Ini",
+            text = "Kata Dikuasai",
             fontSize = 20.sp,
             fontWeight = FontWeight.Bold,
             color = DarkText
@@ -76,7 +76,8 @@ fun ReVoiceScreen(
         
         Spacer(modifier = Modifier.height(24.dp))
         
-        // Streak text
+        // Streak text - COMMENTED OUT
+        /*
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center
@@ -93,6 +94,7 @@ fun ReVoiceScreen(
                 modifier = Modifier.padding(start = 4.dp)
             )
         }
+        */
         
         Spacer(modifier = Modifier.height(32.dp))
         
@@ -120,8 +122,11 @@ fun ReVoiceScreen(
                     .padding(bottom = 16.dp)
             )
         }
-        
+
+
+
         // Big Recording Button
+        /*
         RecordingButton(
             isRecording = isRecording,
             onClick = {
@@ -131,8 +136,13 @@ fun ReVoiceScreen(
                 .fillMaxWidth()
                 .padding(bottom = 16.dp)
         )
+        */
+         
 
-        // New Feature Button
+
+
+        // New Feature Button - COMMENTED OUT
+        /*
         Button(
             onClick = {
                 navController.navigate(Screen.SpeechPractice.route)
@@ -153,6 +163,7 @@ fun ReVoiceScreen(
                 fontWeight = FontWeight.Bold
             )
         }
+        */
     }
 }
 
@@ -168,7 +179,7 @@ fun CircularProgressWithText(
         animationSpec = tween(durationMillis = 1000),
         label = "progress"
     )
-    
+
     Box(
         modifier = modifier,
         contentAlignment = Alignment.Center
@@ -183,7 +194,7 @@ fun CircularProgressWithText(
                 style = Stroke(width = 32.dp.toPx(), cap = StrokeCap.Round)
             )
         }
-        
+
         // Progress arc
         Canvas(modifier = Modifier.fillMaxSize()) {
             drawArc(
@@ -194,7 +205,7 @@ fun CircularProgressWithText(
                 style = Stroke(width = 32.dp.toPx(), cap = StrokeCap.Round)
             )
         }
-        
+
         // Center text
         Column(
             horizontalAlignment = Alignment.CenterHorizontally
@@ -210,12 +221,6 @@ fun CircularProgressWithText(
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Medium,
                 color = DarkText
-            )
-            Text(
-                text = "Kata Dikuasai",
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Normal,
-                color = Color.Gray
             )
         }
     }

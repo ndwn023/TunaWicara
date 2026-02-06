@@ -22,8 +22,30 @@ class SpeechAnalyzer @Inject constructor(
     
     fun startListening(languageCode: String = "id-ID"): Flow<String> = callbackFlow {
         println("SpeechAnalyzer: Starting listening...")
+        
+        // Check if Speech Recognition is available on this device
+        if (!SpeechRecognizer.isRecognitionAvailable(context)) {
+            val errorMsg = "ERROR: Speech recognition tidak tersedia di perangkat ini. Pastikan Google app terinstall."
+            println("SpeechAnalyzer: $errorMsg")
+            trySend(errorMsg)
+            close()
+            return@callbackFlow
+        }
+        
         val speechRecognizer = SpeechRecognizer.createSpeechRecognizer(context)
+        
+        // Critical: Check if SpeechRecognizer was created successfully
+        // This can fail on Android 11+ if <queries> is not declared in AndroidManifest.xml
+        if (speechRecognizer == null) {
+            val errorMsg = "ERROR: Tidak bisa mengakses speech recognition. Pastikan Google app terinstall dan aplikasi ini memiliki izin yang diperlukan."
+            println("SpeechAnalyzer: $errorMsg")
+            trySend(errorMsg)
+            close()
+            return@callbackFlow
+        }
+        
         currentRecognizer = speechRecognizer
+
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
             putExtra(RecognizerIntent.EXTRA_LANGUAGE, languageCode)

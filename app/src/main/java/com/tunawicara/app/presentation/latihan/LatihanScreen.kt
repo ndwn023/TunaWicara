@@ -15,9 +15,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -34,6 +35,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.AsyncImage
+import com.tunawicara.app.presentation.home.ActionButton
+import com.tunawicara.app.presentation.home.ErrorContent
 
 // Custom Colors based on design
 val HeaderBlue = Color(0xFF5B9EE1)
@@ -57,6 +60,9 @@ fun LatihanScreen(
     val recordingDuration by viewModel.recordingDuration.collectAsState()
     val similarityScore by viewModel.similarityScore.collectAsState()
     val sessionReport by viewModel.sessionReport.collectAsState()
+    val isSpeaking by viewModel.isSpeaking.collectAsState()
+    val showResultDialog by viewModel.showResultDialog.collectAsState()
+    val recognizedText by viewModel.recognizedText.collectAsState()
     
     // If session is complete, show report screen
     if (sessionReport != null) {
@@ -146,6 +152,7 @@ fun LatihanScreen(
                         recordingDuration = recordingDuration,
                         similarityScore = similarityScore,
                         recognizedText = recognizedText,
+                        isSpeaking = isSpeaking,
                         onNavigateBack = onNavigateBack,
                         onStartRecording = {
                             viewModel.toggleRecordingWithPermission(
@@ -159,6 +166,9 @@ fun LatihanScreen(
                         },
                         onPlayRecording = {
                             viewModel.playRecording()
+                        },
+                        onSpeakWord = {
+                            viewModel.speakCurrentWord()
                         }
                     )
                 }
@@ -170,147 +180,312 @@ fun LatihanScreen(
                     )
                 }
             }
+            
+            // Result Dialog - Show before auto-advancing to next word
+            if (showResultDialog) {
+                ResultNotificationDialog(
+                    targetWord = (uiState as? LatihanState.Success)?.currentMateri?.materi?.teks ?: "",
+                    recognizedWord = recognizedText ?: "Tidak terdengar",
+                    score = similarityScore ?: 0,
+                    onDismiss = { viewModel.proceedToNextWord() },
+                    onRetry = { viewModel.retryCurrentWord() }
+                )
+            }
         }
     }
 }
 
 @Composable
-fun MateriContent(
-    latihanState: LatihanState.Success,
-    isRecording: Boolean,
-    recordingDuration: Long,
-    similarityScore: Int?,
-    recognizedText: String?,
-    onNavigateBack: () -> Unit,
-    onStartRecording: () -> Unit,
-    onStopRecording: () -> Unit,
-    onPlayRecording: () -> Unit,
-    modifier: Modifier = Modifier
+fun ResultNotificationDialog(
+    targetWord: String,
+    recognizedWord: String,
+    score: Int,
+    onDismiss: () -> Unit,
+    onRetry: () -> Unit
 ) {
-    val currentMateri = latihanState.currentMateri
-    
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(16.dp)
-            .verticalScroll(rememberScrollState()),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        // Back Icon and Header Title Row
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(bottom = 24.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(
-                imageVector = Icons.AutoMirrored.Filled.ArrowBack, // Using back arrow as "Return" icon visual
-                contentDescription = "Kembali ke menu",
-                modifier = Modifier
-                    .size(32.dp)
-                    .clip(CircleShape)
-                    .clickable { onNavigateBack() }
-                    .padding(4.dp),
-                tint = TextDark
-            )
-            
-            Spacer(modifier = Modifier.width(16.dp))
-            
-            Text(
-                text = "Latihan Berbicara",
-                style = MaterialTheme.typography.titleLarge.copy(
-                    fontWeight = FontWeight.SemiBold,
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Icon(
+                    imageVector = if (score >= 70) Icons.Default.CheckCircle else Icons.Default.Info,
+                    contentDescription = null,
+                    tint = if (score >= 70) Color(0xFF4CAF50) else Color(0xFFFF9800),
+                    modifier = Modifier.size(32.dp)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = if (score >= 70) "Bagus!" else "Hasil Rekaman",
+                    style = MaterialTheme.typography.titleLarge
+                )
+            }
+        },
+        text = {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = "Kata Target:",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = Color.Gray
+                )
+                Text(
+                    text = targetWord,
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold,
                     color = TextDark
                 )
-            )
-        }
-        
-        Spacer(modifier = Modifier.height(16.dp))
-        
-        // Image Area
-        currentMateri?.let { materi ->
-            materi.materi.imageUrl?.let { imageUrl ->
-                AsyncImage(
-                    model = imageUrl,
-                    contentDescription = materi.materi.teks,
-                    modifier = Modifier
-                        .size(240.dp)
-                        .padding(8.dp),
-                    contentScale = ContentScale.Fit
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                Text(
+                    text = "Yang Terdengar:",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = Color.Gray
                 )
-            } ?: Box(modifier = Modifier.size(240.dp)) // Placeholder space
-            
-            Spacer(modifier = Modifier.height(16.dp))
-            
-            // Speaker Icon - Text - Counter Row
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                // Speaker Button (Visual Only for now)
-                IconButton(
-                    onClick = { /* TODO: Implement TTS */ },
+                Text(
+                    text = "\"$recognizedWord\"",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = TextDark,
+                    textAlign = TextAlign.Center
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                // Score Progress Bar
+                Box(
                     modifier = Modifier
-                        .size(48.dp)
-                        .background(Color(0xFFAED581), CircleShape) // Light green circle background
+                        .fillMaxWidth()
+                        .height(56.dp)
+                        .background(
+                            if (score >= 70) Color(0xFFE8F5E9) else Color(0xFFFFF3E0),
+                            RoundedCornerShape(12.dp)
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = "Progress: $score%",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = if (score >= 70) Color(0xFF4CAF50) else Color(0xFFFF9800)
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                Text(
+                    text = if (score < 70) "Klik 'Ulangi' untuk mencoba lagi atau 'Lanjut' untuk kata berikutnya" 
+                           else "Klik 'Lanjut' untuk kata berikutnya atau 'Ulangi' untuk mencoba lagi",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color.Gray,
+                    textAlign = TextAlign.Center
+                )
+            }
+        },
+        confirmButton = {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                // Ulangi Kata Button
+                Button(
+                    onClick = onRetry,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color(0xFFFF9800), // Orange for retry
+                        contentColor = Color.White
+                    ),
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.weight(1f)
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Filled.VolumeUp,
-                        contentDescription = "Dengarkan",
-                        tint = TextDark
+                        imageVector = Icons.Default.Refresh,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text(
+                        "Ulangi",
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 14.sp
                     )
                 }
                 
-                // Word Text
-                Text(
-                    text = materi.materi.teks,
-                    style = MaterialTheme.typography.headlineMedium.copy(
-                        fontWeight = FontWeight.Medium,
-                        color = TextDark
+                // Lanjut Button
+                Button(
+                    onClick = onDismiss,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = ButtonGreen,
+                        contentColor = TextDark
+                    ),
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text(
+                        "Lanjut",
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 14.sp
                     )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+            }
+        },
+        containerColor = Color.White,
+        shape = RoundedCornerShape(16.dp)
+    )
+}
+
+@Composable
+fun MateriContent(
+        latihanState: LatihanState.Success,
+        isRecording: Boolean,
+        recordingDuration: Long,
+        similarityScore: Int?,
+        recognizedText: String?,
+        isSpeaking: Boolean,
+        onNavigateBack: () -> Unit,
+        onStartRecording: () -> Unit,
+        onStopRecording: () -> Unit,
+        onPlayRecording: () -> Unit,
+        onSpeakWord: () -> Unit,
+        modifier: Modifier = Modifier
+    ) {
+        val currentMateri = latihanState.currentMateri
+
+        Column(
+            modifier = modifier
+                .fillMaxSize()
+                .padding(16.dp)
+                .verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            // Back Icon and Header Title Row
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 24.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.ArrowBack, // Using back arrow as "Return" icon visual
+                    contentDescription = "Kembali ke menu",
+                    modifier = Modifier
+                        .size(32.dp)
+                        .clip(CircleShape)
+                        .clickable { onNavigateBack() }
+                        .padding(4.dp),
+                    tint = TextDark
                 )
-                
-                // Counter
+
+                Spacer(modifier = Modifier.width(16.dp))
+
                 Text(
-                    text = "${latihanState.currentIndex + 1}/${latihanState.materiList.size}",
-                    style = MaterialTheme.typography.titleMedium.copy(
+                    text = "Latihan Berbicara",
+                    style = MaterialTheme.typography.titleLarge.copy(
+                        fontWeight = FontWeight.SemiBold,
                         color = TextDark
                     )
                 )
             }
-            
-            Spacer(modifier = Modifier.height(24.dp))
-            
-            // Action Buttons
-            Column(
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
-            ) {
-                // Mulai Rekam
-                ActionButton(
-                    text = "Mulai Rekam",
-                    icon = Icons.Default.Mic,
-                    backgroundColor = ButtonGreen,
-                    onClick = onStartRecording,
-                    enabled = !isRecording,
-                    height = 48.dp
-                )
-                
-                // Berhenti Rekam
-                ActionButton(
-                    text = "Berhenti Rekam",
-                    icon = Icons.Default.Mic, // Using Mic icon for stop visually in design, but distinct color
-                    backgroundColor = ButtonRed,
-                    onClick = onStopRecording,
-                    enabled = isRecording,
-                    height = 48.dp
-                )
-                
-                // Hasil Rekaman
 
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // Image Area
+            currentMateri?.let { materi ->
+                materi.materi.imageUrl?.let { imageUrl ->
+                    AsyncImage(
+                        model = imageUrl,
+                        contentDescription = materi.materi.teks,
+                        modifier = Modifier
+                            .size(240.dp)
+                            .padding(8.dp),
+                        contentScale = ContentScale.Fit
+                    )
+                } ?: Box(modifier = Modifier.size(240.dp)) // Placeholder space
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                // Speaker Icon - Text - Counter Row
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    // Speaker Button - Text-to-Speech
+                    IconButton(
+                        onClick = onSpeakWord,
+                        enabled = !isSpeaking,
+                        modifier = Modifier
+                            .size(48.dp)
+                            .background(
+                                if (isSpeaking) Color(0xFF81C784) else Color(0xFFAED581),
+                                CircleShape
+                            )
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                            contentDescription = "Dengarkan",
+                            tint = TextDark
+                        )
+                    }
+
+                    // Word Text
+                    Text(
+                        text = materi.materi.teks,
+                        style = MaterialTheme.typography.headlineMedium.copy(
+                            fontWeight = FontWeight.Medium,
+                            color = TextDark
+                        )
+                    )
+
+                    // Counter
+                    Text(
+                        text = "${latihanState.currentIndex + 1}/${latihanState.materiList.size}",
+                        style = MaterialTheme.typography.titleMedium.copy(
+                            color = TextDark
+                        )
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                // Action Buttons
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
+                ) {
+                    // Mulai Rekam
+                    ActionButton(
+                        text = "Mulai Rekam",
+                        icon = Icons.Default.Mic,
+                        backgroundColor = ButtonGreen,
+                        onClick = onStartRecording,
+                        enabled = !isRecording
+                    )
+
+                    // Berhenti Rekam
+                    ActionButton(
+                        text = "Berhenti Rekam",
+                        icon = Icons.Default.Mic, // Using Mic icon for stop visually in design, but distinct color
+                        backgroundColor = ButtonRed,
+                        onClick = onStopRecording,
+                        enabled = isRecording
+                    )
+
+
+                    // Hasil Rekaman - DISABLED (not needed)
+                    /*
                 // Hasil Rekaman Button
                 if (currentMateri?.sudahDirekam == true && !isRecording) {
                     Button(
@@ -339,218 +514,225 @@ fun MateriContent(
                     
                     Spacer(modifier = Modifier.height(16.dp))
                 }
-                
-                // Progress / Analysis Score
-                if (similarityScore != null) {
-                    Button(
-                        onClick = { /* No action, just display */ },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(56.dp)
-                            .shadow(2.dp, RoundedCornerShape(28.dp)),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = Color.White,
-                            contentColor = TextDark
-                        ),
-                        shape = RoundedCornerShape(28.dp)
-                    ) {
-                        Text(
-                            text = "Progress : $similarityScore%",
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Bold
-                        )
+                */
+
+
+                    // Progress / Analysis Score
+                    if (similarityScore != null) {
+                        Button(
+                            onClick = { /* No action, just display */ },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(56.dp)
+                                .shadow(2.dp, RoundedCornerShape(28.dp)),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = Color.White,
+                                contentColor = TextDark
+                            ),
+                            shape = RoundedCornerShape(28.dp)
+                        ) {
+                            Text(
+                                text = "Progress : $similarityScore%",
+                                fontSize = 18.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                        Spacer(modifier = Modifier.height(16.dp))
                     }
-                    Spacer(modifier = Modifier.height(16.dp))
-                }
-                
-                // Recognized Text Display
-                if (!recognizedText.isNullOrEmpty()) {
-                    Text(
-                        text = "Terdengar: \"$recognizedText\"",
-                        textAlign = TextAlign.Center,
-                        style = MaterialTheme.typography.bodyMedium.copy(
-                            color = Color.Gray,
-                            fontStyle = androidx.compose.ui.text.font.FontStyle.Italic
-                        ),
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                    Spacer(modifier = Modifier.height(16.dp))
+
+                    // Recognized Text Display
+                    if (!recognizedText.isNullOrEmpty()) {
+                        Text(
+                            text = "Terdengar: \"$recognizedText\"",
+                            textAlign = TextAlign.Center,
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = Color.Gray,
+                                fontStyle = androidx.compose.ui.text.font.FontStyle.Italic
+                            ),
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        Spacer(modifier = Modifier.height(16.dp))
+                    }
                 }
             }
         }
     }
-}
 
 @Composable
 fun ActionButton(
-    text: String,
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
-    backgroundColor: Color,
-    onClick: () -> Unit,
-    enabled: Boolean = true,
-    height: androidx.compose.ui.unit.Dp = 56.dp,
-    modifier: Modifier = Modifier
-) {
-    Button(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = modifier
-            .fillMaxWidth()
-            .height(height)
-            .shadow(elevation = 2.dp, shape = RoundedCornerShape(16.dp)),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = backgroundColor,
-            contentColor = TextDark,
-            disabledContainerColor = backgroundColor.copy(alpha = 0.6f),
-            disabledContentColor = TextDark.copy(alpha = 0.6f)
-        ),
-        shape = RoundedCornerShape(16.dp)
+        text: String,
+        icon: androidx.compose.ui.graphics.vector.ImageVector,
+        backgroundColor: Color,
+        onClick: () -> Unit,
+        enabled: Boolean = true,
+        height: androidx.compose.ui.unit.Dp = 56.dp,
+        modifier: Modifier = Modifier
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center
+        Button(
+            onClick = onClick,
+            enabled = enabled,
+            modifier = modifier
+                .fillMaxWidth()
+                .height(height)
+                .shadow(elevation = 2.dp, shape = RoundedCornerShape(16.dp)),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = backgroundColor,
+                contentColor = TextDark,
+                disabledContainerColor = backgroundColor.copy(alpha = 0.6f),
+                disabledContentColor = TextDark.copy(alpha = 0.6f)
+            ),
+            shape = RoundedCornerShape(16.dp)
         ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                modifier = Modifier.size(24.dp)
-            )
-            Spacer(modifier = Modifier.width(8.dp))
-            Text(
-                text = text,
-                style = MaterialTheme.typography.titleMedium.copy(
-                    fontWeight = FontWeight.Bold
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    modifier = Modifier.size(24.dp)
                 )
-            )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = text,
+                    style = MaterialTheme.typography.titleMedium.copy(
+                        fontWeight = FontWeight.Bold
+                    )
+                )
+            }
         }
     }
-}
 
 @Composable
 fun BottomNavigationBar(
-    onPrevious: () -> Unit,
-    onNext: () -> Unit,
-    hasPrevious: Boolean,
-    hasNext: Boolean
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(BottomBarBlue)
-            .padding(16.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
+        onPrevious: () -> Unit,
+        onNext: () -> Unit,
+        hasPrevious: Boolean,
+        hasNext: Boolean
     ) {
-        // Kembali Button
-        Button(
-            onClick = onPrevious,
-            enabled = hasPrevious,
-            colors = ButtonDefaults.buttonColors(
-                containerColor = NavButtonOrange,
-                contentColor = TextDark,
-                disabledContainerColor = NavButtonOrange.copy(alpha = 0.6f),
-                disabledContentColor = TextDark.copy(alpha = 0.6f)
-            ),
-            shape = RoundedCornerShape(24.dp),
+        Row(
             modifier = Modifier
-                .weight(1f)
-                .padding(end = 8.dp)
-                .height(48.dp)
+                .fillMaxWidth()
+                .background(BottomBarBlue)
+                .padding(16.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
-            Spacer(modifier = Modifier.width(4.dp))
-            Text(
-                "Kembali",
-                fontWeight = FontWeight.Bold
-            )
-        }
-        
-        // Lanjut Button
-        Button(
-            onClick = onNext,
-            enabled = hasNext,
-            colors = ButtonDefaults.buttonColors(
-                containerColor = NavButtonOrange,
-                contentColor = TextDark,
-                disabledContainerColor = NavButtonOrange.copy(alpha = 0.6f),
-                disabledContentColor = TextDark.copy(alpha = 0.6f)
-            ),
-            shape = RoundedCornerShape(24.dp),
-            modifier = Modifier
-                .weight(1f)
-                .padding(start = 8.dp)
-                .height(48.dp)
-        ) {
-            Text(
-                "Lanjut",
-                fontWeight = FontWeight.Bold
-            )
-            Spacer(modifier = Modifier.width(4.dp))
-            Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null)
+            // Kembali Button
+            Button(
+                onClick = onPrevious,
+                enabled = hasPrevious,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = NavButtonOrange,
+                    contentColor = TextDark,
+                    disabledContainerColor = NavButtonOrange.copy(alpha = 0.6f),
+                    disabledContentColor = TextDark.copy(alpha = 0.6f)
+                ),
+                shape = RoundedCornerShape(24.dp),
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(end = 8.dp)
+                    .height(48.dp)
+            ) {
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                Spacer(modifier = Modifier.width(4.dp))
+                Text(
+                    "Kembali",
+                    fontWeight = FontWeight.Bold
+                )
+            }
+
+            // Lanjut Button
+            Button(
+                onClick = onNext,
+                enabled = hasNext,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = NavButtonOrange,
+                    contentColor = TextDark,
+                    disabledContainerColor = NavButtonOrange.copy(alpha = 0.6f),
+                    disabledContentColor = TextDark.copy(alpha = 0.6f)
+                ),
+                shape = RoundedCornerShape(24.dp),
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(start = 8.dp)
+                    .height(48.dp)
+            ) {
+                Text(
+                    "Lanjut",
+                    fontWeight = FontWeight.Bold
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null)
+            }
         }
     }
-}
 
 @Composable
 fun ErrorContent(
-    message: String,
-    onRetry: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    Column(
-        modifier = modifier.padding(24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+        message: String,
+        onRetry: () -> Unit,
+        modifier: Modifier = Modifier
     ) {
-        // Error Illustration/Icon
-        Icon(
-            imageVector = Icons.Default.Refresh, // Placeholder for an error illustration
-            contentDescription = null,
-            modifier = Modifier
-                .size(64.dp)
-                .background(ButtonRed.copy(alpha = 0.2f), CircleShape)
-                .padding(16.dp),
-            tint = ButtonRed
-        )
-        
-        Spacer(modifier = Modifier.height(24.dp))
-        
-        Text(
-            text = "Ups, ada kendala!",
-            style = MaterialTheme.typography.titleLarge.copy(
-                fontWeight = FontWeight.Bold,
-                color = TextDark
-            )
-        )
-        
-        Spacer(modifier = Modifier.height(8.dp))
-        
-        Text(
-            text = message,
-            style = MaterialTheme.typography.bodyMedium,
-            color = Color.Gray,
-            textAlign = TextAlign.Center
-        )
-        
-        Spacer(modifier = Modifier.height(32.dp))
-        
-        Button(
-            onClick = onRetry,
-            colors = ButtonDefaults.buttonColors(
-                containerColor = ButtonGreen,
-                contentColor = TextDark
-            ),
-            shape = RoundedCornerShape(16.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(48.dp)
+        Column(
+            modifier = modifier.padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
         ) {
-            Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(20.dp))
-            Spacer(modifier = Modifier.width(8.dp))
-            Text(
-                "Coba Lagi",
-                fontWeight = FontWeight.Bold
+            // Error Illustration/Icon
+            Icon(
+                imageVector = Icons.Default.Refresh, // Placeholder for an error illustration
+                contentDescription = null,
+                modifier = Modifier
+                    .size(64.dp)
+                    .background(ButtonRed.copy(alpha = 0.2f), CircleShape)
+                    .padding(16.dp),
+                tint = ButtonRed
             )
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            Text(
+                text = "Ups, ada kendala!",
+                style = MaterialTheme.typography.titleLarge.copy(
+                    fontWeight = FontWeight.Bold,
+                    color = TextDark
+                )
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Text(
+                text = message,
+                style = MaterialTheme.typography.bodyMedium,
+                color = Color.Gray,
+                textAlign = TextAlign.Center
+            )
+
+            Spacer(modifier = Modifier.height(32.dp))
+
+            Button(
+                onClick = onRetry,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = ButtonGreen,
+                    contentColor = TextDark
+                ),
+                shape = RoundedCornerShape(16.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(48.dp)
+            ) {
+                Icon(
+                    Icons.Default.Refresh,
+                    contentDescription = null,
+                    modifier = Modifier.size(20.dp)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    "Coba Lagi",
+                    fontWeight = FontWeight.Bold
+                )
+            }
         }
     }
-}
+

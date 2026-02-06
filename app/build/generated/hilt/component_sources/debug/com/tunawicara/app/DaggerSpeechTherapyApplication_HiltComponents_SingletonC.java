@@ -14,6 +14,7 @@ import com.google.firebase.storage.FirebaseStorage;
 import com.tunawicara.app.data.audio.AudioPlayerManager;
 import com.tunawicara.app.data.audio.AudioRecorderManager;
 import com.tunawicara.app.data.audio.SpeechAnalyzer;
+import com.tunawicara.app.data.audio.TextToSpeechManager;
 import com.tunawicara.app.data.local.PuzzleRewardDataStore;
 import com.tunawicara.app.data.repository.DailySessionRepositoryImpl;
 import com.tunawicara.app.data.repository.ExerciseRepositoryImpl;
@@ -546,7 +547,7 @@ public final class DaggerSpeechTherapyApplication_HiltComponents_SingletonC {
           return (T) new HomeViewModel(viewModelCImpl.getExercisesUseCase(), viewModelCImpl.getMateriWithProgressUseCase(), singletonCImpl.materiWicaraRepositoryImplProvider.get(), singletonCImpl.audioRecorderManagerProvider.get(), singletonCImpl.audioPlayerManagerProvider.get(), singletonCImpl.provideFirebaseAuthProvider.get(), viewModelCImpl.getWordStatisticsUseCase());
 
           case 2: // com.tunawicara.app.presentation.latihan.LatihanViewModel 
-          return (T) new LatihanViewModel(viewModelCImpl.getMateriWithProgressUseCase(), singletonCImpl.materiWicaraRepositoryImplProvider.get(), singletonCImpl.audioRecorderManagerProvider.get(), singletonCImpl.audioPlayerManagerProvider.get(), singletonCImpl.provideFirebaseAuthProvider.get(), singletonCImpl.providePuzzleRewardRepositoryProvider.get(), viewModelCImpl.analyzeSpeechUseCase(), viewModelCImpl.recordSpeechUseCase(), viewModelCImpl.saveDailySessionUseCase(), viewModelCImpl.getMasteredWordsUseCase());
+          return (T) new LatihanViewModel(viewModelCImpl.getMateriWithProgressUseCase(), singletonCImpl.materiWicaraRepositoryImplProvider.get(), singletonCImpl.audioRecorderManagerProvider.get(), singletonCImpl.audioPlayerManagerProvider.get(), singletonCImpl.provideFirebaseAuthProvider.get(), singletonCImpl.providePuzzleRewardRepositoryProvider.get(), viewModelCImpl.analyzeSpeechUseCase(), viewModelCImpl.recordSpeechUseCase(), viewModelCImpl.saveDailySessionUseCase(), viewModelCImpl.getMasteredWordsUseCase(), singletonCImpl.textToSpeechManagerProvider.get());
 
           case 3: // com.tunawicara.app.presentation.profil.ProfilViewModel 
           return (T) new ProfilViewModel(singletonCImpl.firebaseAuthRepositoryProvider.get());
@@ -666,6 +667,8 @@ public final class DaggerSpeechTherapyApplication_HiltComponents_SingletonC {
 
     private Provider<SpeechRepository> bindSpeechRepositoryProvider;
 
+    private Provider<TextToSpeechManager> textToSpeechManagerProvider;
+
     private SingletonCImpl(ApplicationContextModule applicationContextModuleParam) {
       this.applicationContextModule = applicationContextModuleParam;
       initialize(applicationContextModuleParam);
@@ -689,6 +692,7 @@ public final class DaggerSpeechTherapyApplication_HiltComponents_SingletonC {
       this.speechAnalyzerProvider = DoubleCheck.provider(new SwitchingProvider<SpeechAnalyzer>(singletonCImpl, 12));
       this.speechRepositoryImplProvider = new SwitchingProvider<>(singletonCImpl, 11);
       this.bindSpeechRepositoryProvider = DoubleCheck.provider((Provider) speechRepositoryImplProvider);
+      this.textToSpeechManagerProvider = DoubleCheck.provider(new SwitchingProvider<TextToSpeechManager>(singletonCImpl, 13));
     }
 
     @Override
@@ -762,6 +766,9 @@ public final class DaggerSpeechTherapyApplication_HiltComponents_SingletonC {
 
           case 12: // com.tunawicara.app.data.audio.SpeechAnalyzer 
           return (T) new SpeechAnalyzer(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule));
+
+          case 13: // com.tunawicara.app.data.audio.TextToSpeechManager 
+          return (T) new TextToSpeechManager(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule));
 
           default: throw new AssertionError(id);
         }

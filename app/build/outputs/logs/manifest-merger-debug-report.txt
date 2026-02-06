@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:2:1-29:12
-INJECTED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:2:1-29:12
-INJECTED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:2:1-29:12
-INJECTED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:2:1-29:12
+ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:2:1-36:12
+INJECTED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:2:1-36:12
+INJECTED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:2:1-36:12
+INJECTED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:2:1-36:12
 MERGED from [com.google.android.gms:play-services-auth:20.7.0] /home/nicholas/.gradle/caches/8.13/transforms/efba5a2cdae8eb3db6900df2377390ba/transformed/play-services-auth-20.7.0/AndroidManifest.xml:17:1-40:12
 MERGED from [androidx.hilt:hilt-navigation-compose:1.1.0] /home/nicholas/.gradle/caches/8.13/transforms/f64fb67e03db42566ad61755b1ba0e17/transformed/hilt-navigation-compose-1.1.0/AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.hilt:hilt-navigation:1.1.0] /home/nicholas/.gradle/caches/8.13/transforms/f15d58997c1f26102a0b6298750f0516/transformed/hilt-navigation-1.1.0/AndroidManifest.xml:2:1-7:12
@@ -113,12 +113,20 @@ MERGED from [com.google.firebase:protolite-well-known-types:18.0.0] /home/nichol
 		INJECTED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml
 	xmlns:android
 		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:2:11-69
+queries
+ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:6:5-10:15
+intent#action:name:android.speech.RecognitionService
+ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:7:9-9:18
+action#android.speech.RecognitionService
+ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:8:13-72
+	android:name
+		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:8:21-69
 uses-permission#android.permission.RECORD_AUDIO
-ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:5:5-71
+ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:12:5-71
 	android:name
-		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:5:22-68
+		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:12:22-68
 uses-permission#android.permission.INTERNET
-ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:6:5-67
+ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:13:5-67
 MERGED from [com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:25:5-67
 MERGED from [com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:25:5-67
 MERGED from [com.google.firebase:firebase-storage:20.3.0] /home/nicholas/.gradle/caches/8.13/transforms/410bf325ca60964eb0b64d132a426f29/transformed/firebase-storage-20.3.0/AndroidManifest.xml:24:5-67
@@ -128,9 +136,9 @@ MERGED from [com.google.firebase:firebase-firestore:24.10.0] /home/nicholas/.gra
 MERGED from [com.google.android.recaptcha:recaptcha:18.1.2] /home/nicholas/.gradle/caches/8.13/transforms/c5eb24ff1c137ac05e96752566d66c32/transformed/recaptcha-18.1.2/AndroidManifest.xml:7:5-67
 MERGED from [com.google.android.recaptcha:recaptcha:18.1.2] /home/nicholas/.gradle/caches/8.13/transforms/c5eb24ff1c137ac05e96752566d66c32/transformed/recaptcha-18.1.2/AndroidManifest.xml:7:5-67
 	android:name
-		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:6:22-64
+		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:13:22-64
 uses-permission#android.permission.ACCESS_NETWORK_STATE
-ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:7:5-79
+ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:14:5-79
 MERGED from [com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:26:5-79
 MERGED from [com.google.firebase:firebase-auth:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/97295af29cf516a5ced05ae56425299f/transformed/firebase-auth-22.3.0/AndroidManifest.xml:26:5-79
 MERGED from [com.google.firebase:firebase-storage:20.3.0] /home/nicholas/.gradle/caches/8.13/transforms/410bf325ca60964eb0b64d132a426f29/transformed/firebase-storage-20.3.0/AndroidManifest.xml:23:5-79
@@ -142,10 +150,10 @@ MERGED from [com.google.android.recaptcha:recaptcha:18.1.2] /home/nicholas/.grad
 MERGED from [io.grpc:grpc-android:1.52.1] /home/nicholas/.gradle/caches/8.13/transforms/6f83fd7f76a8e11ddc9fa8da1911fa30/transformed/grpc-android-1.52.1/AndroidManifest.xml:9:5-79
 MERGED from [io.grpc:grpc-android:1.52.1] /home/nicholas/.gradle/caches/8.13/transforms/6f83fd7f76a8e11ddc9fa8da1911fa30/transformed/grpc-android-1.52.1/AndroidManifest.xml:9:5-79
 	android:name
-		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:7:22-76
+		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:14:22-76
 application
-ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:9:5-27:19
-INJECTED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:9:5-27:19
+ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:16:5-34:19
+INJECTED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:16:5-34:19
 MERGED from [com.google.android.gms:play-services-auth:20.7.0] /home/nicholas/.gradle/caches/8.13/transforms/efba5a2cdae8eb3db6900df2377390ba/transformed/play-services-auth-20.7.0/AndroidManifest.xml:22:5-38:19
 MERGED from [com.google.android.gms:play-services-auth:20.7.0] /home/nicholas/.gradle/caches/8.13/transforms/efba5a2cdae8eb3db6900df2377390ba/transformed/play-services-auth-20.7.0/AndroidManifest.xml:22:5-38:19
 MERGED from [com.google.firebase:firebase-auth-ktx:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/4477eb6cd79b747fe70ee71ec3a03408/transformed/firebase-auth-ktx-22.3.0/AndroidManifest.xml:7:5-15:19
@@ -201,39 +209,39 @@ MERGED from [androidx.startup:startup-runtime:1.1.1] /home/nicholas/.gradle/cach
 	android:appComponentFactory
 		ADDED from [androidx.core:core:1.12.0] /home/nicholas/.gradle/caches/8.13/transforms/77023c863f4b8d52aa3c762cd22db157/transformed/core-1.12.0/AndroidManifest.xml:28:18-86
 	android:supportsRtl
-		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:15:9-35
+		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:22:9-35
 	android:label
-		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:14:9-41
+		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:21:9-41
 	android:fullBackupContent
-		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:13:9-54
+		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:20:9-54
 	tools:targetApi
-		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:17:9-29
+		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:24:9-29
 	android:allowBackup
-		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:11:9-35
+		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:18:9-35
 	android:theme
-		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:16:9-48
+		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:23:9-48
 	android:dataExtractionRules
-		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:12:9-65
+		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:19:9-65
 	android:name
-		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:10:9-49
+		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:17:9-49
 activity#com.tunawicara.app.MainActivity
-ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:18:9-26:20
+ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:25:9-33:20
 	android:exported
-		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:20:13-36
+		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:27:13-36
 	android:theme
-		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:21:13-52
+		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:28:13-52
 	android:name
-		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:19:13-41
+		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:26:13-41
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:22:13-25:29
+ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:29:13-32:29
 action#android.intent.action.MAIN
-ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:23:17-69
+ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:30:17-69
 	android:name
-		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:23:25-66
+		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:30:25-66
 category#android.intent.category.LAUNCHER
-ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:24:17-77
+ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:31:17-77
 	android:name
-		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:24:27-74
+		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:31:27-74
 uses-sdk
 INJECTED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml

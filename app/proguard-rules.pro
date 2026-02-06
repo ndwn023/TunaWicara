@@ -19,3 +19,13 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# Keep Speech Recognition classes
+-keep class android.speech.** { *; }
+-keepclassmembers class android.speech.** { *; }
+
+# Keep RecognitionListener implementations
+-keep class * implements android.speech.RecognitionListener {
+    *;
+}
+

@@ -37,7 +37,8 @@ class LatihanViewModel @Inject constructor(
     private val analyzeSpeechUseCase: AnalyzeSpeechUseCase,
     private val recordSpeechUseCase: RecordSpeechUseCase,
     private val saveDailySessionUseCase: com.tunawicara.app.domain.usecase.SaveDailySessionUseCase,
-    private val getMasteredWordsUseCase: com.tunawicara.app.domain.usecase.GetMasteredWordsUseCase
+    private val getMasteredWordsUseCase: com.tunawicara.app.domain.usecase.GetMasteredWordsUseCase,
+    private val textToSpeechManager: com.tunawicara.app.data.audio.TextToSpeechManager
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<LatihanState>(LatihanState.Loading)
@@ -65,6 +66,10 @@ class LatihanViewModel @Inject constructor(
     private val _recognizedText = MutableStateFlow<String?>(null)
     val recognizedText: StateFlow<String?> = _recognizedText.asStateFlow()
     
+    // Result dialog state - show results before auto-advancing
+    private val _showResultDialog = MutableStateFlow(false)
+    val showResultDialog: StateFlow<Boolean> = _showResultDialog.asStateFlow()
+    
     // Session tracking for one-attempt feature
     private val _sessionResults = mutableListOf<com.tunawicara.app.data.model.WordResult>()
     private val _sessionReport = MutableStateFlow<com.tunawicara.app.data.model.SessionReport?>(null)
@@ -73,6 +78,9 @@ class LatihanViewModel @Inject constructor(
     val isPlaying = audioPlayerManager.isPlaying
     val playbackPosition = audioPlayerManager.currentPosition
     val playbackDuration = audioPlayerManager.duration
+    
+    // Text-to-Speech speaking state
+    val isSpeaking = textToSpeechManager.isSpeaking
 
     // Variable to hold recognized text
     private var recognizedTextBuilder = StringBuilder()
@@ -450,12 +458,8 @@ class LatihanViewModel @Inject constructor(
             // Save to Firestore
             saveSessionToFirestore(report)
         } else {
-            // Auto-next to next word after brief delay
-            delay(2000) // 2 seconds to show result
-            nextMateri()
-            // Reset for next word
-            _similarityScore.value = null
-            _recognizedText.value = null
+            // Show result dialog instead of auto-advancing immediately
+            _showResultDialog.value = true
         }
     }
     
@@ -490,6 +494,28 @@ class LatihanViewModel @Inject constructor(
         _sessionReport.value = null
         _similarityScore.value = null
         _recognizedText.value = null
+        _showResultDialog.value = false
+    }
+    
+    /**
+     * Proceed to next word after user confirms result dialog
+     */
+    fun proceedToNextWord() {
+        _showResultDialog.value = false
+        nextMateri()
+        // Reset for next word
+        _similarityScore.value = null
+        _recognizedText.value = null
+    }
+    
+    /**
+     * Retry current word - clear results but stay on same word
+     */
+    fun retryCurrentWord() {
+        _showResultDialog.value = false
+        _similarityScore.value = null
+        _recognizedText.value = null
+        // Don't advance to next word, just clear results
     }
 
     private fun calculateSimilarity() {
@@ -532,6 +558,21 @@ class LatihanViewModel @Inject constructor(
     fun stopPlayback() {
         audioPlayerManager.stop()
     }
+    
+    /**
+     * Speak the current word using Text-to-Speech
+     */
+    fun speakCurrentWord() {
+        val currentState = _uiState.value
+        if (currentState is LatihanState.Success) {
+            val currentMateri = currentState.currentMateri
+            if (currentMateri != null) {
+                val text = currentMateri.materi.teks
+                println("TTS: Speaking word: $text")
+                textToSpeechManager.speak(text)
+            }
+        }
+    }
 
     override fun onCleared() {
         super.onCleared()
@@ -541,5 +582,6 @@ class LatihanViewModel @Inject constructor(
             }
         }
         audioPlayerManager.release()
+        textToSpeechManager.release()
     }
 }
