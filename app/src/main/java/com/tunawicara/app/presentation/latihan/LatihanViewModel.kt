@@ -415,8 +415,8 @@ class LatihanViewModel @Inject constructor(
         // Using a dummy path since we only care about marking progress
         markMateriAsRecorded(filePath ?: "speech_recognized_${System.currentTimeMillis()}")
         
-        // Add a practice session token for puzzle unlock
-        puzzleRewardRepository.incrementPracticeSessionCount()
+        // NOTE: Puzzle unlock moved to session completion (after 5 words with avg >= 80%)
+        // puzzleRewardRepository.incrementPracticeSessionCount()
         
         // Calculate score
         calculateSimilarity()
@@ -454,6 +454,14 @@ class LatihanViewModel @Inject constructor(
             )
             _sessionReport.value = report
             println("Session complete! Average: ${report.averageScore}%")
+            
+            // Unlock puzzle piece if average score >= 80%
+            if (report.averageScore >= 80) {
+                puzzleRewardRepository.incrementPracticeSessionCount()
+                println("✅ Puzzle piece unlocked! (Average: ${report.averageScore}%)")
+            } else {
+                println("⚠️ No puzzle unlock - score too low (${report.averageScore}% < 80%)")
+            }
             
             // Save to Firestore
             saveSessionToFirestore(report)
