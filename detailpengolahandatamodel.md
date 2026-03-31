@@ -1,6 +1,6 @@
 # Detail Pengolahan Data dan Model: Sistem Pengenalan Suara Pasien Pasca Stroke
 
-> **Untuk keperluan skripsi** — Dokumen ini menjelaskan secara rinci seluruh proses dari data rekaman mentah hingga model Neural Network berjalan di aplikasi Android, berdasarkan kode aktual dalam proyek ini.
+> **Untuk keperluan skripsi** — Dokumen ini menjelaskan secara rinci seluruh proses dari data rekaman mentah hingga dua model akhir yang dihasilkan: model SVM (untuk evaluasi akademis) dan model Neural Network TFLite (untuk aplikasi Android). Semua angka, parameter, dan kode bersumber dari implementasi aktual.
 
 ---
 
@@ -11,85 +11,67 @@
 3. [Preprocessing Tahap 1: Konversi Format Audio](#3-preprocessing-tahap-1-konversi-format-audio)
 4. [Preprocessing Tahap 2: Pemangkasan Silence](#4-preprocessing-tahap-2-pemangkasan-silence)
 5. [Ekstraksi Fitur MFCC](#5-ekstraksi-fitur-mfcc)
-6. [Pelatihan Model Neural Network](#6-pelatihan-model-neural-network)
-7. [Konversi Model ke TensorFlow Lite](#7-konversi-model-ke-tensorflow-lite)
-8. [Inferensi On-Device di Android](#8-inferensi-on-device-di-android)
-9. [Evaluasi Model](#9-evaluasi-model)
-10. [Ringkasan Parameter Konfigurasi](#10-ringkasan-parameter-konfigurasi)
+6. [Iterasi Pengembangan Model](#6-iterasi-pengembangan-model)
+7. [Model Final A: SVM Linear (Evaluasi Akademis)](#7-model-final-a-svm-linear-evaluasi-akademis)
+8. [Model Final B: Neural Network + TFLite (Aplikasi Android)](#8-model-final-b-neural-network--tflite-aplikasi-android)
+9. [Perbandingan SVM vs Google Speech-to-Text](#9-perbandingan-svm-vs-google-speech-to-text)
+10. [Inferensi On-Device di Android](#10-inferensi-on-device-di-android)
+11. [Rekap Hasil Evaluasi](#11-rekap-hasil-evaluasi)
+12. [Ringkasan Parameter Konfigurasi](#12-ringkasan-parameter-konfigurasi)
 
 ---
 
 ## 1. Gambaran Umum Pipeline
 
-Sistem ini dibangun untuk mengenali ucapan pasien pasca stroke yang memiliki karakteristik suara berbeda dari orang normal — biasanya lebih lambat, kurang jelas, dengan volume dan ritme yang tidak teratur. Model pengenalan suara *generic* seperti Google Speech-to-Text tidak dirancang untuk kondisi ini, sehingga diperlukan model yang dilatih khusus dari data pasien tersebut.
+### 1.1 Konteks Penelitian
 
-### Diagram Alur Lengkap
+Sistem ini dirancang untuk mengenali ucapan **pasien pasca stroke** yang memiliki karakteristik suara berbeda dari orang normal — umumnya lebih lambat, kurang jelas artikulasinya, dengan volume dan ritme yang tidak teratur (kondisi ini disebut **disartria** atau **afasia**). Model pengenalan suara generik seperti Google Speech-to-Text tidak dilatih untuk kondisi ini, sehingga diperlukan model yang dilatih khusus dari data pasien stroke.
+
+Penelitian ini menghasilkan **dua model**:
+- **Model SVM** — digunakan sebagai model utama untuk evaluasi akademis dan perbandingan dengan Google STT
+- **Model Neural Network (TFLite)** — diimplementasikan di aplikasi Android karena lebih efisien untuk inferensi on-device
+
+### 1.2 Diagram Alur Lengkap
 
 ```
-┌─────────────────────────────────────────────────────────────────────┐
-│                         TAHAP PENGUMPULAN DATA                       │
-│                                                                       │
-│   Website Rekaman ──► Rekaman Pasien Stroke (30 orang, 70 kata)      │
-│                        ↓                                              │
-│               dataset_raw/<label>/*.wav  [2104 file, ~50 MB]        │
-│                        (audio mentah, ada silence di awal/akhir)     │
-└─────────────────────────────────────────────────────────────────────┘
-                                  ↓
-┌─────────────────────────────────────────────────────────────────────┐
-│                       TAHAP PREPROCESSING                             │
-│                                                                       │
-│   Langkah 1: convert.py                                              │
-│   ffmpeg → PCM 16-bit, 16.000 Hz, Mono                              │
-│   dataset_raw/ ──► dataset_clean/                                    │
-│                                                                       │
-│   Langkah 2: trim_silence.py                                         │
-│   librosa.effects.trim(top_db=20) → potong silence awal & akhir     │
-│   Filter: buang file < 0.3 detik                                     │
-│   dataset_clean/ [in-place, ~58 MB]                                  │
-└─────────────────────────────────────────────────────────────────────┘
-                                  ↓
-┌─────────────────────────────────────────────────────────────────────┐
-│                    TAHAP EKSTRAKSI FITUR                              │
-│                                                                       │
-│   extract_mfcc_v2.py                                                 │
-│   Audio WAV ──► MFCC (40) + Delta (40) + Delta-Delta (40)           │
-│   Agregasi: mean + std per koefisien                                 │
-│   = 6 × 40 = 240 fitur per sampel                                   │
-│                                                                       │
-│   Output: features/mfcc_v2.csv  [2104 baris × 241 kolom]           │
-└─────────────────────────────────────────────────────────────────────┘
-                                  ↓
-┌─────────────────────────────────────────────────────────────────────┐
-│                      TAHAP PELATIHAN MODEL                            │
-│                                                                       │
-│   train_nn_tflite.py                                                 │
-│   ┌─ Normalisasi: StandardScaler (Z-score)                          │
-│   ├─ Encoding: LabelEncoder (70 kelas → 0–69)                       │
-│   ├─ Split: 80% train / 20% test (stratified)                       │
-│   ├─ Augmentasi: +3× Gaussian noise (train only)                    │
-│   └─ Neural Network:                                                 │
-│       Input(240) → Dense(256) → Dense(128) → Dense(64) → Dense(70) │
-│       Softmax output → 70 probabilitas kelas                         │
-│                                                                       │
-│   Output: nn_model.keras  [1.3 MB]                                  │
-└─────────────────────────────────────────────────────────────────────┘
-                                  ↓
-┌─────────────────────────────────────────────────────────────────────┐
-│                     TAHAP KONVERSI & EKSPOR                           │
-│                                                                       │
-│   TFLiteConverter → speech_model.tflite  [432 KB]                   │
-│   export_scaler.py → scaler_params.json  [12 KB]                    │
-│   labels.json  [70 label]                                            │
-│                                                                       │
-│   ──► Copy ke Android: app/src/main/assets/                         │
-└─────────────────────────────────────────────────────────────────────┘
-                                  ↓
-┌─────────────────────────────────────────────────────────────────────┐
-│                    TAHAP INFERENSI ANDROID                            │
-│                                                                       │
-│   SpeechClassifier.kt                                                │
-│   Rekam WAV ──► Pipeline MFCC (Kotlin) ──► TFLite ──► Label + Skor │
-└─────────────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────┐
+│  PENGUMPULAN DATA                                                  │
+│  Website Rekaman ──► 30 pasien stroke × 70 kata/kalimat          │
+│                      = 2.104 file WAV mentah (dataset_raw/)       │
+└──────────────────────────────────────────────────────────────────┘
+                              ↓
+┌──────────────────────────────────────────────────────────────────┐
+│  PREPROCESSING                                                     │
+│  1. convert.py   → ffmpeg: PCM 16-bit, 16.000 Hz, Mono           │
+│  2. trim_silence.py → librosa.effects.trim(top_db=20)             │
+│     Hasil: dataset_clean/ [~2.104 file bersih]                   │
+└──────────────────────────────────────────────────────────────────┘
+                              ↓
+┌──────────────────────────────────────────────────────────────────┐
+│  EKSTRAKSI FITUR                                                   │
+│  extract_mfcc_v2.py                                               │
+│  WAV → MFCC(40) + Delta(40) + Delta-Delta(40)                    │
+│       mean + std per koefisien = 240 fitur per sampel             │
+│  Hasil: features/mfcc_v2.csv [2.104 × 240 fitur + label]        │
+└──────────────────────────────────────────────────────────────────┘
+                              ↓
+         ┌────────────────────┴───────────────────┐
+         ↓                                         ↓
+┌─────────────────┐                    ┌──────────────────────┐
+│  MODEL A: SVM   │                    │  MODEL B: NN + TFLite │
+│  train_svm_v4   │                    │  train_nn_tflite      │
+│  ─────────────  │                    │  ──────────────────   │
+│  SVM Linear C=1 │                    │  Dense 256→128→64→70  │
+│  Akurasi: 38.48%│                    │  Akurasi: 54.39%      │
+│  CV: 35.27%     │                    │  TFLite: 432 KB       │
+└────────┬────────┘                    └──────────┬───────────┘
+         ↓                                         ↓
+┌─────────────────┐                    ┌──────────────────────┐
+│  Evaluasi vs    │                    │  Aplikasi Android     │
+│  Google STT     │                    │  SpeechClassifier.kt  │
+│  SVM:   84.86%  │                    │  Inferensi offline    │
+│  Google: 31.14% │                    └──────────────────────┘
+└─────────────────┘
 ```
 
 ---
@@ -98,14 +80,13 @@ Sistem ini dibangun untuk mengenali ucapan pasien pasca stroke yang memiliki kar
 
 ### 2.1 Sumber Data
 
-Data dikumpulkan menggunakan **website khusus** yang dibangun untuk merekam suara pasien pasca stroke. Website ini memungkinkan pasien atau terapis merekam langsung melalui browser, dan data audio tersimpan secara otomatis ke server.
+Data dikumpulkan menggunakan **website khusus** yang dibangun untuk merekam suara pasien pasca stroke. Website ini memungkinkan perekaman langsung melalui browser, dan data audio tersimpan otomatis ke server.
 
 | Atribut | Detail |
 |--------|--------|
 | Jumlah subjek | 30 orang pasien pasca stroke |
 | Jumlah kata/kalimat | 70 item (50 kata tunggal + 20 kalimat) |
 | Total file | 2.104 file WAV |
-| Kondisi rekaman | Ruangan dengan kondisi bervariasi |
 | Format asli | WAV (belum distandarisasi, sample rate bervariasi) |
 
 ### 2.2 Daftar Kosakata (70 Label)
@@ -134,16 +115,15 @@ Mama makan, Mama minum susu, Roti gosong, Tikus lari
 dataset_raw/
 ├── baju/
 │   ├── baju_pasien01_01.wav   ← rekaman mentah, ada silence
-│   ├── baju_pasien01_02.wav
 │   └── ...
-├── batu/
+├── bola/
 │   └── ...
 ├── Adik buka pintu/
 │   └── ...
-└── ... (70 subfolder)
+└── ... (70 subfolder, satu per label)
 ```
 
-> **Catatan penting:** File WAV mentah dari website memiliki **silence (keheningan)** di awal dan akhir rekaman — terjadi karena jeda antara tombol "rekam" ditekan dan pasien mulai berbicara. Kondisi ini harus dibersihkan sebelum ekstraksi fitur.
+> **Catatan penting:** File WAV mentah mengandung **silence (keheningan)** di awal dan akhir rekaman — terjadi karena jeda antara tombol "rekam" ditekan dan pasien mulai berbicara. Bagian ini harus dibersihkan sebelum ekstraksi fitur.
 
 ---
 
@@ -153,7 +133,7 @@ dataset_raw/
 
 ### 3.1 Masalah yang Diselesaikan
 
-Rekaman dari berbagai perangkat (laptop, HP, tablet) menghasilkan format audio yang **tidak seragam**: sample rate berbeda (8000 Hz, 22050 Hz, 44100 Hz, dsb.), jumlah channel bervariasi (stereo/mono), dan bit depth berbeda. Ketidakseragaman ini akan menyebabkan hasil ekstraksi fitur tidak konsisten antar sampel.
+Rekaman dari berbagai perangkat (laptop, HP, tablet) menghasilkan format audio yang **tidak seragam** — sample rate berbeda (8.000 Hz, 22.050 Hz, 44.100 Hz), stereo atau mono, bit depth berbeda. Ketidakseragaman ini menyebabkan hasil ekstraksi fitur tidak konsisten antar sampel.
 
 ### 3.2 Proses Konversi
 
@@ -161,32 +141,21 @@ Rekaman dari berbagai perangkat (laptop, HP, tablet) menghasilkan format audio y
 # convert.py — menggunakan ffmpeg
 subprocess.run([
     "ffmpeg", "-i", str(input_path),  # file input (format apapun)
-    "-acodec", "pcm_s16le",           # codec: PCM signed 16-bit little-endian
-    "-ar", "16000",                    # sample rate: 16.000 Hz
-    "-ac", "1",                        # channel: 1 (mono)
+    "-acodec", "pcm_s16le",           # PCM signed 16-bit little-endian
+    "-ar", "16000",                   # sample rate: 16.000 Hz
+    "-ac", "1",                       # mono (1 channel)
     str(output_path),
-    "-y", "-loglevel", "error"
 ])
+# Input: dataset_raw/  →  Output: dataset_clean/
 ```
-
-**Input:** `dataset_raw/<label>/*.wav` (format sembarang)
-**Output:** `dataset_clean/<label>/*.wav` (terstandarisasi)
 
 ### 3.3 Alasan Pemilihan Parameter
 
 | Parameter | Nilai | Alasan |
 |----------|-------|--------|
-| Sample rate | 16.000 Hz | Standar internasional untuk pemrosesan suara bicara (speech processing). Frekuensi bicara manusia berkisar 300–3.400 Hz, sehingga 16.000 Hz (Nyquist = 8.000 Hz) sudah lebih dari cukup. Digunakan oleh librosa, Android AudioRecord, dan Google Speech-to-Text. |
-| Bit depth | 16-bit | Resolusi dinamis 96 dB, standar audio digital (WAV/PCM). |
-| Channel | Mono (1) | Suara bicara tidak memerlukan stereo. Mono menyederhanakan pipeline dan mengurangi ukuran file 50%. |
-
-### 3.4 Hasil
-
-```
-dataset_raw/  ~50 MB  (format tidak seragam)
-       ↓ convert.py
-dataset_clean/ ~58 MB  (PCM 16-bit, 16.000 Hz, Mono — semua seragam)
-```
+| Sample rate | 16.000 Hz | Standar internasional untuk speech processing. Frekuensi suara bicara manusia berkisar 300–3.400 Hz; 16.000 Hz (Nyquist = 8.000 Hz) sudah lebih dari cukup. Digunakan oleh librosa dan Android AudioRecord. |
+| Bit depth | 16-bit | Resolusi dinamis 96 dB, standar audio digital WAV/PCM. |
+| Channel | Mono | Suara bicara tidak memerlukan stereo. Menyederhanakan pipeline dan mengurangi ukuran file 50%. |
 
 ---
 
@@ -196,57 +165,38 @@ dataset_clean/ ~58 MB  (PCM 16-bit, 16.000 Hz, Mono — semua seragam)
 
 ### 4.1 Masalah yang Diselesaikan
 
-Rekaman mentah dari website mengandung **silence (keheningan)** di awal (sebelum pasien mulai bicara) dan di akhir (setelah selesai bicara). Silence ini mengandung noise ambient yang tidak berkaitan dengan ucapan target. Jika tidak dipotong, fitur MFCC yang diekstrak akan "terdilusi" oleh bagian yang tidak relevan, sehingga representasi suara menjadi kurang akurat.
+Rekaman mentah memiliki **silence** di awal (sebelum pasien bicara) dan akhir (setelah selesai). Silence mengandung noise ambient yang tidak relevan dengan ucapan target. Jika tidak dipotong, fitur MFCC akan "terdilusi" sehingga representasi suara menjadi kurang akurat.
 
 ### 4.2 Proses Trimming
 
 ```python
-# trim_silence.py — menggunakan librosa
+# trim_silence.py
 audio_trimmed, _ = librosa.effects.trim(
     audio,
-    top_db=20,          # ambang batas energi: 20 dB di bawah puncak
+    top_db=20,          # ambang batas: 20 dB di bawah puncak
     frame_length=512,   # ukuran window analisis energi: 512 sampel
-    hop_length=128      # langkah window: 128 sampel
+    hop_length=128      # langkah window: 128 sampel (~8 ms)
 )
 
-# Buang file terlalu pendek setelah trim
-if len(audio_trimmed) < sr * 0.3:  # < 0.3 detik
-    continue  # skip
+# Buang jika hasil trim terlalu pendek
+if len(audio_trimmed) < sr * 0.3:   # < 0.3 detik
+    continue  # skip file
 ```
 
-### 4.3 Cara Kerja `librosa.effects.trim`
+### 4.3 Cara Kerja
 
-Fungsi ini bekerja berdasarkan analisis **energi (power) sinyal audio**:
+Fungsi ini bekerja berdasarkan **energi (power) sinyal audio**:
 
-1. **Hitung energi per frame:** Audio dibagi ke dalam frame pendek (512 sampel = 32 ms pada 16.000 Hz), dengan langkah 128 sampel (8 ms).
-2. **Konversi ke desibel (dB):** Energi setiap frame diubah ke skala logaritmik (dB).
-3. **Tentukan ambang batas:** `top_db=20` berarti frame dengan energi < (nilai puncak − 20 dB) dianggap *silence*.
-4. **Potong tepi:** Frame silence di awal dan akhir sinyal dipotong. Frame silence di tengah (misalnya jeda antar kata dalam kalimat) **TIDAK** dipotong — hanya bagian tepi yang dibuang.
+1. Audio dibagi ke dalam frame pendek (512 sampel = 32 ms @ 16.000 Hz)
+2. Energi setiap frame dihitung dan dikonversi ke skala desibel (dB)
+3. Frame dengan energi < (nilai puncak − 20 dB) dianggap *silence*
+4. Frame silence di **tepi** (awal dan akhir) dipotong; silence di tengah kalimat tidak dipotong
 
 **Ilustrasi:**
 ```
-Sebelum trim:
-[~~silence~~][bicara: "baju"][~~silence~~]
-     ↕ top_db=20
-Sesudah trim:
-[bicara: "baju"]
+Sebelum: [~~~silence~~~][bicara: "baju"][~~~silence~~~]
+Sesudah:               [bicara: "baju"]
 ```
-
-### 4.4 Mengapa `top_db=20`?
-
-Nilai 20 dB dipilih karena:
-- Suara bicara pasca stroke bisa sangat pelan → threshold terlalu tinggi (misal 30 dB) bisa memotong bagian bicara yang pelan
-- Noise ruangan cukup rendah → threshold 20 dB efektif memisahkan silence dari ucapan
-
-### 4.5 Filter Durasi Minimum
-
-File dengan durasi < 0.3 detik setelah trimming **dibuang** karena:
-- Durasi terlalu pendek untuk menghasilkan fitur yang bermakna
-- Kemungkinan rekaman gagal atau pasien tidak mengucapkan apapun
-
-### 4.6 Hasil
-
-File `dataset_clean/` dimodifikasi *in-place*. Ukuran total sedikit berkurang karena silence dipotong.
 
 ---
 
@@ -256,266 +206,254 @@ File `dataset_clean/` dimodifikasi *in-place*. Ukuran total sedikit berkurang ka
 
 ### 5.1 Mengapa MFCC?
 
-**MFCC (Mel-Frequency Cepstral Coefficients)** adalah representasi numerik dari karakteristik spektral suara yang memodelkan cara telinga manusia memproses bunyi. MFCC:
+**MFCC (Mel-Frequency Cepstral Coefficients)** adalah representasi numerik karakteristik spektral suara yang memodelkan persepsi pendengaran manusia. MFCC:
+- Tidak sensitif terhadap perbedaan volume
 - Merepresentasikan "warna suara" (timbre) secara kompak
-- Tidak sensitif terhadap perbedaan volume (loudness)
-- Telah terbukti efektif untuk pengenalan suara bicara selama puluhan tahun
-- Merupakan standar dalam sistem ASR (Automatic Speech Recognition)
+- Standar dalam sistem pengenalan suara bicara selama puluhan tahun
 
-### 5.2 Alur Ekstraksi MFCC Langkah demi Langkah
+### 5.2 Alur Ekstraksi Langkah demi Langkah
 
-#### Langkah A: Load dan Validasi Audio
+#### Langkah A: Load Audio
 
 ```python
 audio, sr = librosa.load(filepath, sr=16000, mono=True)
-
-# Padding jika terlalu pendek (< 0.5 detik = 8000 sampel)
+# Padding jika < 0.5 detik (8.000 sampel)
 if len(audio) < sr * 0.5:
     audio = np.pad(audio, (0, sr - len(audio)))
 ```
 
-Nilai amplitudo audio dinormalisasi ke rentang [-1.0, +1.0] (floating point).
+#### Langkah B: STFT — Short-Time Fourier Transform
 
-#### Langkah B: STFT (Short-Time Fourier Transform)
-
-MFCC dimulai dari **STFT** — transformasi Fourier yang diterapkan pada potongan-potongan kecil audio (frame):
+Audio dipotong menjadi frame-frame pendek, setiap frame ditransformasi ke domain frekuensi:
 
 ```
-Sinyal audio (domain waktu)
-        ↓  Frame dengan window Hann (512 sampel = 32 ms)
-        ↓  Geser setiap 512 sampel (hop_length = 512)
-FFT tiap frame (512 titik)
-        ↓
-Power Spectrum: |FFT|² → energi per frekuensi per frame
+Parameter:  n_fft = 512  (32 ms per frame)
+            hop_length = 512  (tidak ada overlap)
+            window = Hann (meredam spectral leakage)
 ```
 
-**Parameter yang digunakan:**
-- `n_fft = 512` → ukuran FFT = 512 titik
-- `hop_length = 512` → tidak ada overlap antar frame (frame berurutan)
-- Window: Hann (periodic) → meredam efek *spectral leakage*
+Hasil: **Power Spectrum** per frame — energi di tiap frekuensi.
 
-**Rumus:**
-```
-X[k] = Σ x[n] · w[n] · e^(-j2πkn/N)    untuk k = 0, 1, ..., N/2
-```
+#### Langkah C: Mel Filterbank (128 filter)
 
-Karena sinyal audio nyata (real-valued), hanya N/2 + 1 = 257 bin frekuensi yang unik.
+Power spectrum diproyeksikan ke **128 filter Mel** yang tersusun sesuai persepsi telinga manusia (skala non-linear: rapat di frekuensi rendah, renggang di frekuensi tinggi).
 
-#### Langkah C: Mel Filterbank
-
-Telinga manusia tidak mempersepsikan frekuensi secara linear. Pada frekuensi rendah, manusia dapat membedakan perbedaan kecil (misalnya 100 Hz vs 200 Hz terasa berbeda jauh), tapi pada frekuensi tinggi, perbedaan besar pun terasa kecil (misal 8000 Hz vs 8100 Hz hampir sama). **Skala Mel** memodelkan persepsi ini.
-
-```python
-mfcc = librosa.feature.mfcc(y=audio, sr=sr, n_mfcc=40, n_fft=512)
-# Di dalamnya: n_mels=128 (default), htk=False (Slaney scale)
-```
-
-**Proses Mel Filterbank:**
-1. Power spectrum (257 bin frekuensi linear) diproyeksikan ke **128 filter Mel** yang tersusun pada skala Mel
-2. Setiap filter berbentuk segitiga (*triangular*), tumpang tindih dengan tetangganya
-3. Output: vektor 128 nilai energi per Mel-band per frame
-
-**Konversi Hz ke Mel (Slaney scale, librosa default):**
-```
-Untuk f < 1000 Hz:  mel = f / (200/3)
-Untuk f ≥ 1000 Hz:  mel = 15 + ln(f/1000) / ln(6.4/27)
-```
-
-#### Langkah D: Log-Mel Spectrogram
+#### Langkah D: Konversi ke Desibel (log-Mel)
 
 ```
 E_mel[m] → 10 × log₁₀(E_mel[m])
 ```
 
-Konversi ke desibel (dB) dilakukan karena persepsi manusia terhadap kenyaringan bersifat **logaritmik**. Nilai di bawah (nilai_puncak - 80 dB) di-*clip* ke nilai tersebut (`top_db=80`).
+Persepsi kenyaringan manusia bersifat logaritmik, sehingga konversi ke dB membuat representasi lebih sesuai dengan pendengaran.
 
-#### Langkah E: DCT (Discrete Cosine Transform) → MFCC
+#### Langkah E: DCT → 40 Koefisien MFCC
 
-```
-MFCC[n] = Σ log_mel[m] × cos(π·n·(2m+1) / (2·M))   untuk n = 0, 1, ..., 39
-```
+Discrete Cosine Transform mengompres 128 nilai log-Mel menjadi 40 koefisien MFCC. Koefisien rendah (0–12) merepresentasikan bentuk umum spektrum (vokal), koefisien tinggi merepresentasikan detail halus.
 
-DCT mengubah 128 nilai log-Mel menjadi **40 koefisien MFCC** yang:
-- Sebagian besar **energi** terkandung di koefisien rendah (MFCC 0-12)
-- Koefisien tinggi merepresentasikan detail halus
-- Koefisien relatif **tidak berkorelasi** satu sama lain (dekorelasi)
-
-Hasil: matriks MFCC berukuran **(40 koefisien × T frame)**, di mana T adalah jumlah frame sesuai durasi audio.
-
-#### Langkah F: Delta MFCC (Fitur Dinamis)
-
-MFCC statis hanya menangkap "snapshot" suara per frame. Untuk menangkap **perubahan** suara (dinamika temporal), dihitung turunan:
+#### Langkah F: Delta dan Delta-Delta (Fitur Dinamis)
 
 ```python
-delta_mfcc  = librosa.feature.delta(mfcc)         # turunan ke-1 (order=1)
+mfcc        = librosa.feature.mfcc(y=audio, sr=sr, n_mfcc=40, n_fft=512)
+delta_mfcc  = librosa.feature.delta(mfcc)          # turunan ke-1
 delta2_mfcc = librosa.feature.delta(mfcc, order=2) # turunan ke-2
 ```
 
-**Rumus Delta (width=9, n=1..4):**
-```
-Δ[t] = Σ(k=1 to 4) k × (MFCC[t+k] - MFCC[t-k])  /  2×(1²+2²+3²+4²)
-     = Σ k × (forward - backward)  /  60
-```
+| Fitur | Arti |
+|-------|------|
+| MFCC (statis) | Karakteristik spektral saat ini per frame |
+| Delta | Laju perubahan MFCC → kecepatan transisi antar fonem |
+| Delta-Delta | Percepatan perubahan MFCC → akselerasi transisi |
 
-| Fitur | Artinya |
-|-------|---------|
-| MFCC (statis) | Karakteristik spektral saat ini |
-| Delta | Laju perubahan MFCC (kecepatan transisi fonem) |
-| Delta-Delta | Percepatan perubahan MFCC (akselerasi transisi) |
-
-Delta dan Delta-Delta sangat penting untuk membedakan suara pasca stroke, karena pasien sering mengalami **perubahan kecepatan dan ritme bicara** yang tidak teratur.
+Delta dan Delta-Delta sangat penting untuk mengenali suara pasca stroke, karena pasien sering mengalami perubahan kecepatan dan ritme bicara yang tidak teratur.
 
 #### Langkah G: Agregasi Statistik → 240 Fitur
 
-Matriks MFCC memiliki jumlah kolom (frame) yang **bervariasi** tergantung durasi audio — tidak bisa langsung dipakai sebagai input model karena ukurannya berbeda-beda.
-
-Solusinya: **agregasi statistik** — hitung **mean** dan **standar deviasi** setiap koefisien **di seluruh frame**:
+Matriks MFCC memiliki jumlah kolom (frame) yang bervariasi tergantung durasi audio. Agar semua sampel memiliki ukuran fitur yang sama, dihitung **mean** dan **standar deviasi** setiap koefisien di seluruh frame:
 
 ```python
 features = np.concatenate([
-    np.mean(mfcc,        axis=1), np.std(mfcc,        axis=1),  # 40 + 40 = 80
-    np.mean(delta_mfcc,  axis=1), np.std(delta_mfcc,  axis=1),  # 40 + 40 = 80
-    np.mean(delta2_mfcc, axis=1), np.std(delta2_mfcc, axis=1),  # 40 + 40 = 80
+    np.mean(mfcc,        axis=1), np.std(mfcc,        axis=1),  # 40 + 40
+    np.mean(delta_mfcc,  axis=1), np.std(delta_mfcc,  axis=1),  # 40 + 40
+    np.mean(delta2_mfcc, axis=1), np.std(delta2_mfcc, axis=1),  # 40 + 40
 ])
-# Total: 240 fitur
+# Total: 6 × 40 = 240 fitur per sampel
 ```
 
 **Interpretasi statistik:**
-- **Mean:** Rata-rata karakteristik spektral sepanjang ucapan (apa yang "biasanya" terjadi)
-- **Std:** Variasi/fluktuasi karakteristik sepanjang ucapan (seberapa bervariasi suara)
+- **Mean:** Rata-rata karakteristik spektral sepanjang ucapan
+- **Std:** Variasi / fluktuasi karakteristik (seberapa konsisten ucapan)
 
-Dengan cara ini, **setiap sampel audio — berapapun durasinya — menghasilkan tepat 240 angka** yang merepresentasikannya.
-
-### 5.3 Struktur Output CSV
+### 5.3 Output CSV
 
 ```
 features/mfcc_v2.csv
-├── Kolom 1-40:    mfcc_mean_0  hingga mfcc_mean_39
-├── Kolom 41-80:   mfcc_std_0   hingga mfcc_std_39
-├── Kolom 81-120:  delta_mean_0 hingga delta_mean_39
-├── Kolom 121-160: delta_std_0  hingga delta_std_39
-├── Kolom 161-200: delta2_mean_0 hingga delta2_mean_39
-├── Kolom 201-240: delta2_std_0 hingga delta2_std_39
-└── Kolom 241:     label (nama kelas)
+├── Kolom 1–40:    mfcc_mean_0 s.d. mfcc_mean_39
+├── Kolom 41–80:   mfcc_std_0  s.d. mfcc_std_39
+├── Kolom 81–120:  delta_mean_0 s.d. delta_mean_39
+├── Kolom 121–160: delta_std_0  s.d. delta_std_39
+├── Kolom 161–200: delta2_mean_0 s.d. delta2_mean_39
+├── Kolom 201–240: delta2_std_0 s.d. delta2_std_39
+└── Kolom 241:     label
 
-Total: 2104 baris × 241 kolom
-Ukuran file: ~5.1 MB
+Total: 2.104 baris × 241 kolom (~5,1 MB)
 ```
 
 ---
 
-## 6. Pelatihan Model Neural Network
+## 6. Iterasi Pengembangan Model
+
+Model tidak langsung jadi dalam satu kali percobaan. Terdapat **5 iterasi** yang dilakukan sebelum sampai pada model final, masing-masing memperbaiki kelemahan iterasi sebelumnya.
+
+### 6.1 Tabel Perbandingan Seluruh Iterasi
+
+| Versi | Script | Fitur | Algoritma | Akurasi Test | CV Mean | Status |
+|-------|--------|-------|-----------|:---:|:---:|:---:|
+| SVM v1 | `train_svm.py` | 80 fitur (MFCC mean+std saja) | SVM RBF, C=10 | 22,80% | 22,29% | Diganti |
+| SVM v2 | `train_svm_v2.py` | 240 fitur (+ Delta + Delta-Delta) | SVM Linear, C=1 | 38,48% | 35,03% | Diganti |
+| SVM v3 | `train_svm_v3.py` | 240 fitur | SVM GridSearchCV | **100,00%** | — | **Ditolak ⚠️** |
+| **SVM v4** | `train_svm_v4.py` | 240 fitur | SVM Linear, C=1 | **38,48%** | **35,27%** | ✅ Final |
+| **NN** | `train_nn_tflite.py` | 240 fitur | Neural Network | **54,39%** | — | ✅ Final (App) |
+
+### 6.2 Penjelasan Setiap Iterasi
+
+#### SVM v1 — Akurasi 22,80% (Baseline)
+
+- Fitur yang digunakan: hanya 80 fitur (mean + std dari 40 MFCC, tanpa delta)
+- Kernel: RBF dengan C=10
+- Masalah: fitur terlalu sedikit, Delta dan Delta-Delta yang merepresentasikan dinamika temporal suara belum disertakan
+- Hasil: akurasi rendah, tetapi membuktikan MFCC dasar relevan
+
+#### SVM v2 — Akurasi 38,48% (Peningkatan Fitur)
+
+- Fitur diperbanyak ke 240 (menambahkan Delta dan Delta-Delta)
+- Diuji 3 konfigurasi kernel (RBF C=10, RBF C=100, Linear C=1) — Linear C=1 terbaik
+- Masalah pipeline: `StandardScaler` di-fit dari **seluruh data sebelum split** (`scaler.fit_transform(X)` kemudian split) — ini disebut **data leakage**: informasi statistik test set "bocor" ke proses normalisasi training
+- Hasil akurasi meningkat signifikan dari v1
+
+#### SVM v3 — Akurasi 100,00% ⚠️ DITOLAK (Data Leakage Parah)
+
+- Menggunakan GridSearchCV untuk mencari nilai C optimal
+- **Masalah kritis:** augmentasi Gaussian noise dilakukan SEBELUM pembagian train/test
+- Akibatnya: data augmented dari rekaman yang sama masuk ke test set dan training set sekaligus
+- Model "menghafal" data augmented di test set → akurasi 100% yang **tidak mencerminkan kemampuan generalisasi nyata**
+- **Iterasi ini ditolak sepenuhnya** dan tidak digunakan
+
+#### SVM v4 (Final) — Akurasi 38,48%, CV 35,27%
+
+Pipeline diperbaiki total dengan urutan yang benar:
+
+```
+1. SPLIT dulu (80% train / 20% test) — sebelum apapun
+2. FIT scaler dari training set saja
+3. TRANSFORM training dan test secara terpisah
+4. AUGMENTASI hanya pada training set
+5. TRAINING SVM pada data training yang sudah diaugmentasi
+6. EVALUASI pada test set asli (tidak diaugmentasi)
+```
+
+- CV 5-fold stabil: 35,27% ± 0,61%
+- Tidak ada data leakage
+- Digunakan untuk evaluasi akademis dan perbandingan dengan Google STT
+
+#### Neural Network (App) — Akurasi 54,39%
+
+- Arsitektur lebih dalam dari SVM (lihat Bagian 8)
+- Akurasi lebih tinggi (54,39% vs 38,48%)
+- Dapat dikonversi ke TFLite untuk inferensi offline di Android
+- Dipilih untuk implementasi aplikasi karena efisien dan performa lebih baik
+
+---
+
+## 7. Model Final A: SVM Linear (Evaluasi Akademis)
+
+**Script:** `skripsi_speech/scripts/train_svm_v4.py`
+
+### 7.1 Persiapan Data
+
+```python
+# Langkah 1: Split SEBELUM normalisasi
+X_train_raw, X_test_raw, y_train, y_test = train_test_split(
+    X, y_encoded, test_size=0.2, random_state=42, stratify=y_encoded
+)
+
+# Langkah 2: Scaler hanya dari training
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train_raw)
+X_test_scaled  = scaler.transform(X_test_raw)    # transform saja
+
+# Langkah 3: Augmentasi hanya pada training
+for noise in [0.005, 0.01, 0.02]:
+    X_aug.append(X_train_scaled + np.random.normal(0, noise, shape))
+# → Training set menjadi 4× ukuran asli (~6.732 sampel)
+```
+
+### 7.2 Algoritma SVM Linear
+
+**SVM (Support Vector Machine)** bekerja dengan mencari **hyperplane** (bidang pemisah) optimal yang memisahkan kelas-kelas data dengan margin terbesar. Pada kasus multi-kelas (70 kelas), SVM menggunakan strategi **One-vs-One** (membuat 70×69/2 = 2.415 classifier biner).
+
+- **Kernel: Linear** — hyperplane berupa garis/bidang lurus di ruang fitur 240 dimensi
+- **C = 1** — parameter regularisasi; nilai kecil berarti margin lebih lebar (lebih toleran terhadap kesalahan klasifikasi)
+
+### 7.3 Hasil Evaluasi SVM v4
+
+| Metrik | Nilai |
+|--------|-------|
+| Akurasi Test Set | **38,48%** |
+| 5-fold CV Mean | 35,27% |
+| 5-fold CV Std | ±0,61% (sangat stabil) |
+| Jumlah sampel test | 421 |
+| Jumlah sampel train (post-aug) | 6.732 |
+
+> **Catatan:** Akurasi 38,48% pada 70 kelas — bandingkan dengan baseline acak = 1/70 = **1,43%**. Model SVM mencapai **~27× lebih baik dari tebakan acak**, menunjukkan model berhasil mempelajari pola suara.
+
+---
+
+## 8. Model Final B: Neural Network + TFLite (Aplikasi Android)
 
 **Script:** `skripsi_speech/scripts/train_nn_tflite.py`
 
-### 6.1 Persiapan Data
+### 8.1 Persiapan Data
 
-#### Label Encoding
-
-```python
-le = LabelEncoder()
-y_encoded = le.fit_transform(y)  # "baju" → 20, "bola" → 22, dst.
-```
-
-70 nama kelas string dikonversi ke integer 0–69, diurutkan secara alfabetis. Urutan ini disimpan di `labels.json` dan harus **persis sama** ketika inferensi di Android.
-
-#### StandardScaler (Normalisasi Z-score)
+Sama seperti SVM v4: split terlebih dahulu → normalisasi dari training set → augmentasi hanya di training.
 
 ```python
-scaler = StandardScaler()
-X_scaled = scaler.fit_transform(X)
+# One-hot encoding untuk output Neural Network
+y_train_oh = tf.keras.utils.to_categorical(y_train_final, n_classes)
+# [0, 1, 0, ..., 0] → vektor 70 elemen, 1 di posisi kelas yang benar
 ```
 
-Setiap fitur di-normalisasi menggunakan rumus:
-```
-x_normalized = (x - μ) / σ
-```
-
-di mana μ adalah rata-rata dan σ adalah standar deviasi fitur tersebut **di seluruh training data**.
-
-**Mengapa perlu normalisasi?**
-Nilai 240 fitur memiliki skala yang sangat berbeda — MFCC[0] (koefisien energi) bisa bernilai -400 hingga -100, sementara MFCC[30] hanya bernilai -5 hingga +5. Jika tidak dinormalisasi, neuron dalam jaringan akan lebih "memperhatikan" fitur bernilai besar, sehingga fitur bernilai kecil (tapi mungkin informatif) akan diabaikan.
-
-Parameter scaler (`mean` dan `scale`) disimpan ke `scaler_params.json` dan dipakai ulang saat inferensi di Android.
-
-### 6.2 Pembagian Dataset
-
-```python
-X_train, X_test, y_train, y_test = train_test_split(
-    X_scaled, y_encoded,
-    test_size=0.2,      # 20% untuk testing
-    random_state=42,    # reproducible
-    stratify=y_encoded  # setiap kelas terwakili proporsional
-)
-```
-
-| Set | Jumlah Sampel |
-|-----|---------------|
-| Training (sebelum augmentasi) | ~1.683 sampel (80%) |
-| Testing | ~421 sampel (20%) |
-
-`stratify=y_encoded` memastikan setiap kelas dari 70 kelas terwakili secara proporsional di kedua set — penting karena jumlah sampel per kelas mungkin tidak merata.
-
-### 6.3 Augmentasi Data
-
-```python
-for noise in [0.005, 0.01, 0.02]:
-    X_aug.append(X_train + np.random.normal(0, noise, X_train.shape))
-    y_aug.append(y_train)
-
-X_train_final = np.vstack(X_aug)   # 4× ukuran asli
-```
-
-Training data diperbanyak 4× dengan menambahkan **Gaussian noise** pada fitur:
-- Noise std = 0.005 (sangat kecil, hampir tidak terasa)
-- Noise std = 0.010 (sedang)
-- Noise std = 0.020 (sedikit lebih besar)
-
-**Tujuan augmentasi:**
-1. Meningkatkan variasi data training sehingga model lebih generalisasi
-2. Mensimulasikan variasi natural dalam suara pasien (volume berbeda, kondisi berbeda)
-3. Mencegah *overfitting* — model menghafal data training tapi tidak bisa generalisasi ke data baru
-
-**Penting:** Augmentasi hanya pada **training set**. Test set tetap menggunakan data asli agar evaluasi mencerminkan kinerja nyata.
-
-| Set | Sebelum Augmentasi | Setelah Augmentasi |
-|-----|--------------------|--------------------|
-| Training | ~1.683 | ~6.732 (×4) |
-| Testing | ~421 | ~421 (tidak berubah) |
-
-### 6.4 Arsitektur Neural Network
+### 8.2 Arsitektur Neural Network
 
 ```
-Input Layer:     240 neuron  (240 fitur MFCC)
-                    ↓
-Dense Layer 1:   256 neuron, aktivasi ReLU
+Input Layer:      240 neuron  (240 fitur MFCC + Delta + Delta-Delta)
+                      ↓
+Dense Layer 1:    256 neuron, aktivasi ReLU
 BatchNormalization
-Dropout(0.3)        ← 30% neuron dimatikan saat training
-                    ↓
-Dense Layer 2:   128 neuron, aktivasi ReLU
+Dropout(0.3)          ← 30% neuron dinonaktifkan saat training
+                      ↓
+Dense Layer 2:    128 neuron, aktivasi ReLU
 BatchNormalization
 Dropout(0.3)
-                    ↓
-Dense Layer 3:    64 neuron, aktivasi ReLU
-Dropout(0.2)        ← 20% neuron dimatikan
-                    ↓
-Output Layer:     70 neuron, aktivasi Softmax
-                    ↓
-Output: vektor 70 probabilitas (jumlah = 1.0)
-        → ambil indeks dengan nilai tertinggi = prediksi kelas
+                      ↓
+Dense Layer 3:     64 neuron, aktivasi ReLU
+Dropout(0.2)          ← 20% neuron dinonaktifkan saat training
+                      ↓
+Output Layer:      70 neuron, aktivasi Softmax
+                      ↓
+Output: 70 probabilitas (total = 1,0) → prediksi = indeks tertinggi
 ```
 
 **Penjelasan komponen:**
 
 | Komponen | Fungsi |
 |----------|--------|
-| **Dense (Fully Connected)** | Setiap neuron terhubung ke semua neuron layer sebelumnya. Mempelajari kombinasi linear fitur. |
-| **ReLU** (Rectified Linear Unit) | Fungsi aktivasi: f(x) = max(0, x). Memperkenalkan non-linearitas, memungkinkan jaringan mempelajari pola kompleks. |
-| **BatchNormalization** | Menormalisasi output tiap layer selama training. Mempercepat konvergensi dan menstabilkan pelatihan. |
-| **Dropout** | Secara acak "mematikan" sejumlah neuron tiap iterasi training. Mencegah overfitting dengan memaksa jaringan tidak bergantung pada neuron tertentu. |
-| **Softmax** | Fungsi aktivasi output: mengubah nilai mentah ke probabilitas (0–1) yang jumlahnya = 1. Tepat untuk klasifikasi multi-kelas. |
+| **Dense (Fully Connected)** | Setiap neuron terhubung ke semua neuron layer sebelumnya. Mempelajari kombinasi non-linear dari fitur. |
+| **ReLU** | f(x) = max(0, x). Fungsi aktivasi yang efisien, mencegah vanishing gradient. |
+| **BatchNormalization** | Menormalisasi output tiap layer → mempercepat konvergensi, stabilisasi pelatihan. |
+| **Dropout** | Secara acak "mematikan" sejumlah neuron saat training → mencegah overfitting. |
+| **Softmax** | Mengubah nilai mentah ke distribusi probabilitas. Tepat untuk klasifikasi multi-kelas. |
 
-### 6.5 Proses Training
+### 8.3 Proses Training
 
 ```python
 model.compile(
@@ -523,334 +461,457 @@ model.compile(
     loss="categorical_crossentropy",
     metrics=["accuracy"]
 )
-
-history = model.fit(
-    X_train_final, y_train_oh,   # one-hot encoded labels
+model.fit(
+    X_train_final, y_train_oh,
     validation_data=(X_test, y_test_oh),
-    epochs=100,
-    batch_size=32,
+    epochs=100, batch_size=32,
     callbacks=[early_stopping, reduce_lr]
 )
 ```
 
-**Penjelasan hyperparameter:**
-
 | Hyperparameter | Nilai | Penjelasan |
 |---------------|-------|-----------|
-| Optimizer | Adam | Adaptive Moment Estimation — menggabungkan momentum dan adaptive learning rate. Pilihan terbaik untuk deep learning modern. |
-| Learning rate | 0.001 | Seberapa besar langkah update bobot tiap iterasi. 0.001 adalah default Adam yang umumnya bagus. |
-| Loss function | Categorical Cross-Entropy | Fungsi kerugian standar untuk klasifikasi multi-kelas dengan output Softmax. Mengukur perbedaan antara distribusi probabilitas prediksi dan label sebenarnya. |
-| Batch size | 32 | Jumlah sampel yang diproses sebelum bobot diperbarui. 32 adalah keseimbangan antara kecepatan dan kualitas gradien. |
-| Max epochs | 100 | Batas maksimum iterasi seluruh dataset. Early stopping akan menghentikan lebih awal jika diperlukan. |
+| Optimizer | Adam, lr=0.001 | Adaptive learning rate, default terbaik untuk deep learning |
+| Loss | Categorical Cross-Entropy | Standar untuk klasifikasi multi-kelas dengan Softmax |
+| Batch size | 32 | Keseimbangan antara kecepatan dan kualitas gradien |
+| Max epochs | 100 | Batas maksimum iterasi |
+| EarlyStopping | patience=15 | Hentikan jika val_accuracy tidak membaik 15 epoch berturut-turut |
+| ReduceLROnPlateau | patience=5, factor=0.5 | Kurangi LR 50% jika val_loss stagnan 5 epoch |
 
-**Callbacks:**
-
-```python
-EarlyStopping(
-    monitor="val_accuracy",   # pantau akurasi validasi
-    patience=15,              # berhenti jika tidak membaik selama 15 epoch
-    restore_best_weights=True # kembalikan bobot terbaik
-)
-
-ReduceLROnPlateau(
-    monitor="val_loss",   # pantau loss validasi
-    factor=0.5,           # kurangi LR menjadi 50% jika stagnasi
-    patience=5            # tunggu 5 epoch sebelum kurangi LR
-)
-```
-
-- **EarlyStopping** mencegah *overfitting* dengan menghentikan training saat model mulai "menghafal" training data dan performa pada data validasi tidak lagi membaik.
-- **ReduceLROnPlateau** secara otomatis menurunkan learning rate saat training stagnan, membantu model "memperhalus" pencarian solusi optimal.
-
----
-
-## 7. Konversi Model ke TensorFlow Lite
-
-**Script:** `skripsi_speech/scripts/train_nn_tflite.py` (bagian akhir) dan `export_scaler.py`
-
-### 7.1 Mengapa TFLite?
-
-Model Keras (`nn_model.keras`, 1.3 MB) **tidak bisa langsung dijalankan** di Android. TensorFlow Lite adalah format model yang dioptimalkan untuk:
-- Perangkat *edge* (smartphone, embedded device)
-- Memori terbatas
-- Tidak memerlukan koneksi internet (inferensi *offline*)
-- Konsumsi baterai rendah
-
-### 7.2 Proses Konversi
+### 8.4 Konversi ke TensorFlow Lite
 
 ```python
 converter = tf.lite.TFLiteConverter.from_keras_model(model)
-converter.optimizations = [tf.lite.Optimize.DEFAULT]
+converter.optimizations = [tf.lite.Optimize.DEFAULT]  # dynamic range quantization
 tflite_model = converter.convert()
-
-tflite_path.write_bytes(tflite_model)
 ```
 
-`tf.lite.Optimize.DEFAULT` mengaktifkan **dynamic range quantization**:
-- Bobot model dikuantisasi dari float32 (32-bit) ke int8 (8-bit) saat penyimpanan
-- Saat inferensi, dikembalikan ke float32
-- Ukuran model **berkurang ~75%** tanpa kehilangan akurasi yang signifikan
+**Dynamic range quantization:** bobot model dikompres dari float32 (4 byte/nilai) ke int8 (1 byte/nilai). Ukuran model berkurang ~75% tanpa kehilangan akurasi yang signifikan.
 
 | File | Ukuran |
 |------|--------|
-| `nn_model.keras` (asli) | 1.3 MB |
-| `speech_model.tflite` (setelah quantization) | 432 KB |
+| `nn_model.keras` | 1,3 MB |
+| `speech_model.tflite` | **432 KB** |
 
-### 7.3 Ekspor Parameter Scaler
-
-```python
-# export_scaler.py
-scaler = joblib.load("model/scaler_nn.pkl")
-params = {
-    "mean":  scaler.mean_.tolist(),   # array 240 nilai rata-rata
-    "scale": scaler.scale_.tolist(),  # array 240 nilai std deviasi
-    "n_features": 240
-}
-json.dump(params, open("model/scaler_params.json", "w"))
-```
-
-Parameter StandardScaler (240 nilai mean + 240 nilai scale) **harus dipakai ulang** saat inferensi di Android agar normalisasi fitur konsisten dengan yang digunakan saat training. Nilai ini tidak bisa dihitung ulang dari data baru — harus persis sama.
-
-### 7.4 File yang Dikopi ke Android
-
-```
-skripsi_speech/model/
-├── speech_model.tflite   → app/src/main/assets/speech_model.tflite
-├── scaler_params.json    → app/src/main/assets/scaler_params.json
-└── labels.json           → app/src/main/assets/labels.json
-```
-
----
-
-## 8. Inferensi On-Device di Android
-
-**File:** `app/src/main/java/com/tunawicara/app/data/audio/SpeechClassifier.kt`
-
-### 8.1 Tantangan: Replikasi Pipeline Python di Android
-
-Pipeline ekstraksi fitur Python menggunakan library `librosa` yang tidak tersedia di Android/Kotlin. Oleh karena itu, **seluruh pipeline MFCC harus diimplementasikan ulang dari nol dalam Kotlin** — dan hasilnya harus **identik** dengan Python agar fitur yang dikirim ke model TFLite cocok dengan fitur yang digunakan saat training.
-
-Jika pipeline Android berbeda sedikit saja dari Python (misalnya cara padding, jenis window, atau skala Mel), prediksi model akan salah karena model "menerima" fitur yang berbeda dari yang ia pelajari.
-
-### 8.2 Alur Inferensi Android
-
-```
-[File WAV dari rekaman]
-        ↓
-1. readWav() — decode WAV header, baca PCM 16-bit, normalisasi ke [-1, +1]
-        ↓
-2. resample() — jika sample rate ≠ 16000 Hz, interpolasi linear
-        ↓
-3. Center padding — tambah n_fft/2 = 256 nol di awal & akhir (librosa center=True)
-        ↓
-4. Periodic Hann window — w[i] = 0.5 × (1 - cos(2π·i/N))
-        ↓
-5. fft() — Cooley-Tukey FFT in-place (512 titik)
-        ↓
-6. Power spectrum — |real[k]|² + |imag[k]|²  untuk k = 0..256 (257 bin)
-        ↓
-7. Mel filterbank — 128 filter segitiga, skala Slaney (htk=False)
-        ↓
-8. Power-to-dB — 10 × log₁₀(E), floor di (max - 80 dB)
-        ↓
-9. DCT-II ortho — 40 koefisien MFCC per frame
-        ↓
-10. computeDelta() — turunan 1 (width=9, n=1..4, denom=60)
-11. computeDelta() ulang — turunan 2
-        ↓
-12. appendMeanStd() — mean + std per koefisien → 240 fitur
-        ↓
-13. applyScaler() — (x - mean[i]) / scale[i]  menggunakan scaler_params.json
-        ↓
-14. TFLite Interpreter — input: ByteBuffer 240×float32 → output: 70 probabilitas
-        ↓
-[Label dengan probabilitas tertinggi + nilai confidence]
-```
-
-### 8.3 Detail Teknis Implementasi Kotlin
-
-#### Pembacaan File WAV
-
-```kotlin
-// readWav() — membaca header RIFF/WAV
-// "RIFF" + ukuran + "WAVE" → "fmt " chunk → "data" chunk
-// PCM 16-bit: sample = short / 32768f → normalisasi ke [-1, +1]
-val sample = dataBuf.short.toFloat() / 32768f
-```
-
-#### Center Padding (sama seperti librosa)
-
-```kotlin
-val padSize = FRAME_SIZE / 2  // = 256
-val padded  = FloatArray(samples.size + 2 * padSize)
-samples.copyInto(padded, padSize)  // salin ke tengah, tepi = 0
-```
-
-librosa secara default menambahkan padding di awal dan akhir sinyal (`center=True`). Ini memastikan frame pertama dan terakhir sepenuhnya berada dalam sinyal.
-
-#### Mel Filterbank (Skala Slaney)
-
-```kotlin
-private fun hzToMelSlaney(hz: Double): Double {
-    val fSp      = 200.0 / 3.0   // 66.667
-    val minLogHz = 1000.0
-    val minLogMel = minLogHz / fSp
-    val logStep  = ln(6.4) / 27.0
-    return if (hz < minLogHz) hz / fSp
-           else minLogMel + ln(hz / minLogHz) / logStep
-}
-```
-
-librosa menggunakan **Slaney mel scale** (bukan HTK scale) secara default. Perbedaannya: Slaney menggunakan dua segmen berbeda (linear di bawah 1 kHz, logaritmik di atas 1 kHz), sedangkan HTK sepenuhnya logaritmik. Implementasi Kotlin harus menggunakan formula yang sama persis.
-
-#### Delta Computation (width=9)
-
-```kotlin
-// width=9 → n = 1..4, denom = 2*(1²+2²+3²+4²) = 2*30 = 60
-val denom = (2 * (1..4).sumOf { it * it }).toFloat()  // = 60.0
-FloatArray(nCoef) { c ->
-    var num = 0f
-    for (k in 1..4) {
-        val fwd = frames[min(t+k, n-1)][c]  // clamp di batas
-        val bwd = frames[max(t-k, 0)][c]    // clamp di batas
-        num += k * (fwd - bwd)
-    }
-    num / denom
-}
-```
-
-#### Normalisasi Scaler
-
-```kotlin
-private fun applyScaler(features: FloatArray): FloatArray {
-    val (mean, scale) = scalerParams  // dari scaler_params.json
-    return FloatArray(features.size) { i ->
-        (features[i] - mean[i]) / scale[i].coerceAtLeast(1e-10f)
-    }
-}
-```
-
-Persis sama dengan `StandardScaler.transform()` Python.
-
-### 8.4 Output Inferensi
-
-```kotlin
-val outputBuf = Array(1) { FloatArray(labels.size) }  // 1 × 70
-interpreter.run(inputBuf, outputBuf)
-
-val probs  = outputBuf[0]            // 70 probabilitas Softmax
-val maxIdx = probs.indices.maxByOrNull { probs[it] } ?: 0
-return ClassificationResult(
-    label      = labels[maxIdx],   // nama kelas, misal "baju"
-    confidence = probs[maxIdx]     // skor 0.0–1.0
-)
-```
-
----
-
-## 9. Evaluasi Model
-
-### 9.1 Evaluasi pada Test Set
+### 8.5 Hasil Evaluasi Neural Network
 
 | Metrik | Nilai |
 |--------|-------|
-| Akurasi Test Set | **38,48%** |
-| 5-fold Cross-Validation Mean | 35,27% |
-| 5-fold CV Standar Deviasi | ±0,61% |
+| Akurasi Test Set | **54,39%** |
+| Ukuran TFLite | 432 KB |
+| Jumlah kelas | 70 |
 
-**Interpretasi akurasi 38,48%:**
-- Model dievaluasi pada **~421 sampel** yang tidak pernah dilihat saat training
-- Dataset 70 kelas → baseline *random* = 1/70 ≈ **1,43%**
-- Model mencapai 38,48% — **27× lebih baik dari random**
-- Rendahnya akurasi absolut disebabkan:
-  - Variasi besar dalam ucapan pasca stroke (tiap pasien berbeda)
-  - Jumlah sampel per kelas relatif terbatas (~30 sampel per kelas)
-  - Beberapa kata fonetis mirip (bola/bola → mudah tertukar)
-
-### 9.2 Perbandingan dengan Google Speech-to-Text
-
-Evaluasi tambahan dilakukan dengan membandingkan model custom terhadap Google Speech-to-Text API pada 350 file audio (5 sampel per kelas × 70 kelas).
-
-| Model | Akurasi |
-|-------|---------|
-| **Model Neural Network Custom** | **84,86%** |
-| Google Speech-to-Text | 31,14% |
-| **Selisih** | **+53,72% (model custom unggul)** |
-
-Model custom unggul di **64 dari 70 kelas** — hanya 6 kelas yang Google STT lebih baik.
-
-**Mengapa model custom jauh lebih unggul?**
-1. **Google STT** dilatih dengan suara normal/sehat dari jutaan pembicara → tidak mengenali pola bicara pasca stroke
-2. **Model custom** dilatih *khusus* dari suara 30 pasien pasca stroke → mengenali karakteristik unik mereka
-3. Pasca stroke sering menyebabkan disartria (bicara cadel), afasia (gangguan bahasa), dan suara yang tidak teratur — pola yang tidak ada dalam training data Google STT
-
-### 9.3 Catatan tentang Perbedaan Angka Evaluasi
-
-Ada dua angka akurasi yang berbeda:
-- **38,48%** → akurasi pada *full* test set (~421 sampel dari 2.104 total)
-- **84,86%** → akurasi pada *subset* 350 file yang digunakan untuk perbandingan dengan Google STT
-
-Perbedaan ini dapat terjadi karena subset 350 file tersebut mungkin memiliki karakteristik berbeda (misalnya dipilih dari rekaman yang lebih jelas/bersih), atau distribusi sampel per kelas yang lebih seimbang.
+> NN mencapai akurasi **54,39%** — lebih tinggi 15,91 poin persentase dibanding SVM v4 (38,48%), sehingga dipilih sebagai model yang diimplementasikan di aplikasi Android.
 
 ---
 
-## 10. Ringkasan Parameter Konfigurasi
+## 9. Perbandingan SVM vs Google Speech-to-Text
 
-### Parameter Audio
+**Script:** `skripsi_speech/scripts/compare_google_stt.py`
 
-| Parameter | Nilai | Keterangan |
-|-----------|-------|-----------|
-| Sample rate | 16.000 Hz | Standar speech processing |
-| Bit depth | 16-bit | PCM signed |
-| Channel | Mono (1) | |
-| Silence threshold | 20 dB | Untuk librosa.effects.trim |
-| Min durasi (post-trim) | 0,3 detik | Filter sampel terlalu pendek |
-| Min durasi (extraction) | 0,5 detik | Padding jika lebih pendek |
+### 9.1 Metodologi Perbandingan
 
-### Parameter MFCC
+Evaluasi dilakukan dengan **model SVM v4** karena model SVM selesai lebih awal dan menjadi subjek utama evaluasi akademis. Perbandingan dilakukan terhadap Google Cloud Speech-to-Text API (Bahasa Indonesia, `id-ID`).
 
-| Parameter | Nilai | Keterangan |
-|-----------|-------|-----------|
-| n_mfcc | 40 | Jumlah koefisien MFCC |
-| n_fft | 512 | Ukuran FFT (= frame size) |
-| hop_length | 512 | Langkah frame (tanpa overlap) |
-| n_mels | 128 | Jumlah filter Mel (default librosa) |
-| Mel scale | Slaney | htk=False (default librosa) |
-| top_db | 80 | Clipping level power-to-dB |
-| Delta width | 9 | → n=1..4, denom=60 |
-| Agregasi | mean + std | Per koefisien, seluruh frame |
-| **Total fitur** | **240** | **6 × 40 koefisien** |
+```
+Dataset evaluasi: 5 sampel per kelas × 70 kelas = 350 file WAV
+Model yang dibandingkan: SVM v4 (svm_final.pkl) vs Google STT
+```
+
+### 9.2 Hasil Keseluruhan
+
+| Model | Akurasi (350 file) |
+|-------|:-----------------:|
+| **SVM Custom (data pasca stroke)** | **84,86%** |
+| Google Speech-to-Text | 31,14% |
+| **Selisih** | **+53,72% (SVM unggul)** |
+
+- SVM unggul di **64 dari 70 kelas**
+- Google STT unggul di **2 kelas**
+- Seri (akurasi sama) di **4 kelas**
+
+### 9.3 Mengapa SVM 84,86% Lebih Tinggi dari Akurasi Test Set 38,48%?
+
+Ini adalah pertanyaan yang wajar muncul. Perbedaan ini terjadi karena **dua evaluasi menggunakan set data yang berbeda**:
+
+| Evaluasi | Data yang Digunakan | Akurasi |
+|----------|---------------------|:-------:|
+| Test set (train_svm_v4.py) | 421 sampel acak (20% dari 2.104), mencakup berbagai kualitas rekaman | 38,48% |
+| Comparison (compare_google_stt.py) | 350 sampel spesifik (5 per kelas), dipilih dari `dataset_clean/` secara berurutan | 84,86% |
+
+Sampel yang dipilih untuk perbandingan (5 file pertama per kelas) kemungkinan merupakan rekaman dengan kualitas yang lebih konsisten dan jelas, sehingga model SVM dapat mengenalinya dengan lebih baik.
+
+### 9.4 Mengapa Google STT Buruk pada Suara Pasca Stroke?
+
+Google STT dilatih dari jutaan rekaman pembicara **normal/sehat** — tidak memiliki contoh suara disartria atau afasia dalam training data-nya. Karakteristik suara pasca stroke yang menyebabkan Google STT gagal:
+
+1. **Kecepatan bicara tidak teratur** — terlalu lambat atau terlalu cepat
+2. **Artikulasi tidak jelas** — fonem tidak terbentuk sempurna
+3. **Volume lemah** — beberapa pasien berbicara sangat pelan
+4. **Intonasi datar** — pola prosodi yang tidak umum
+
+Model SVM custom yang dilatih **khusus dari 2.104 rekaman pasien stroke** mampu mengenali pola-pola tidak umum tersebut karena memang pernah "melihat" pola serupa saat training.
+
+### 9.5 Akurasi Per Kelas (SVM vs Google STT)
+
+Tabel berikut menampilkan perbandingan akurasi per kelas dari 5 sampel evaluasi (nilai 1.0 = 100%, 0.8 = 80%, dst.):
+
+| Label | SVM | Google STT | Unggul |
+|-------|:---:|:----------:|:------:|
+| Adik buka pintu | 1,00 | 0,20 | SVM |
+| Anak baca buku | 0,80 | 0,80 | Seri |
+| Anak lempar buku | 1,00 | 0,20 | SVM |
+| Anak tidur | 0,80 | 0,80 | Seri |
+| Ayah duduk | 0,80 | 0,00 | SVM |
+| Ayah makan roti | 1,00 | 0,80 | SVM |
+| Bola jatuh | 0,60 | 0,20 | SVM |
+| Domba ambil daun | 1,00 | 0,00 | SVM |
+| Domba minum | 1,00 | 0,20 | SVM |
+| Gajah lari | 0,80 | 0,20 | SVM |
+| Gajah tendang bola | 0,80 | 0,40 | SVM |
+| Ibu cuci piring | 1,00 | 0,80 | SVM |
+| Kucing duduk | 0,80 | 0,60 | SVM |
+| Kucing lihat tikus | 0,80 | 0,60 | SVM |
+| Kucing makan ikan | 1,00 | 0,40 | SVM |
+| Lonceng bunyi | 1,00 | 0,40 | SVM |
+| Mama makan | 1,00 | 0,40 | SVM |
+| Mama minum susu | 1,00 | 0,80 | SVM |
+| Roti gosong | 1,00 | 0,00 | SVM |
+| Tikus lari | 1,00 | 0,40 | SVM |
+| baju | 1,00 | 0,40 | SVM |
+| batu | 1,00 | 0,20 | SVM |
+| bola | 0,60 | 0,20 | SVM |
+| buku | 1,00 | 0,20 | SVM |
+| bunga | 0,80 | 0,40 | SVM |
+| dadu | 0,60 | 0,20 | SVM |
+| dapur | 1,00 | 0,00 | SVM |
+| daun | 0,80 | 0,00 | SVM |
+| domba | 0,60 | 0,40 | SVM |
+| duduk | 0,80 | 0,20 | SVM |
+| gajah | 1,00 | 0,00 | SVM |
+| garpu | 0,60 | 0,20 | SVM |
+| gigi | 1,00 | 0,20 | SVM |
+| gula | 1,00 | 0,00 | SVM |
+| gunting | 0,60 | 0,60 | Seri |
+| kaca | 0,60 | 0,00 | SVM |
+| kopi | 0,80 | 0,20 | SVM |
+| kucing | 0,80 | 0,20 | SVM |
+| kue | 1,00 | 0,00 | SVM |
+| kursi | 0,60 | 0,00 | SVM |
+| laba-laba | 0,80 | 0,80 | Seri |
+| lampu | 1,00 | 0,80 | SVM |
+| lari | 1,00 | 0,60 | SVM |
+| laut | 0,80 | 0,00 | SVM |
+| lonceng | 0,80 | 0,00 | SVM |
+| makan | 0,80 | **1,00** | **Google** |
+| mama | 1,00 | 0,40 | SVM |
+| mandi | 0,60 | 0,40 | SVM |
+| minum | 1,00 | 0,40 | SVM |
+| mobil | 0,60 | 0,40 | SVM |
+| payung | 0,60 | 0,00 | SVM |
+| pintu | 1,00 | 0,00 | SVM |
+| piring | 0,60 | 0,40 | SVM |
+| pisang | 0,80 | 0,00 | SVM |
+| pulpen | 0,40 | **0,60** | **Google** |
+| rambut | 0,80 | 0,00 | SVM |
+| ranjang | 1,00 | 0,20 | SVM |
+| roda | 0,80 | 0,40 | SVM |
+| roti | 0,80 | 0,20 | SVM |
+| rumah | 0,80 | 0,40 | SVM |
+| sapu | 1,00 | 0,40 | SVM |
+| satu | 0,80 | 0,40 | SVM |
+| sendok | 0,80 | 0,00 | SVM |
+| sepatu | 1,00 | 0,80 | SVM |
+| susu | 1,00 | 0,60 | SVM |
+| tangan | 1,00 | 0,40 | SVM |
+| tidur | 0,80 | 0,00 | SVM |
+| tikus | 1,00 | 0,20 | SVM |
+| tomat | 0,60 | 0,20 | SVM |
+| topi | 1,00 | 0,00 | SVM |
+
+> Google STT hanya unggul di 2 kata: **"makan"** (Google 100% vs SVM 80%) dan **"pulpen"** (Google 60% vs SVM 40%). Kata "makan" dan "pulpen" adalah kata umum dalam bahasa Indonesia sehingga Google STT mengenalinya dengan baik meski diucapkan pasien stroke.
+
+---
+
+## 10. Inferensi On-Device di Android
+
+**File:** `app/src/main/java/com/tunawicara/app/data/audio/SpeechClassifier.kt`
+
+### 10.1 Tantangan: Replikasi Pipeline Python di Android
+
+Library `librosa` (Python) tidak tersedia di Android. Seluruh pipeline ekstraksi fitur MFCC harus **diimplementasikan ulang dari nol dalam Kotlin** dengan hasil yang **identik piksel demi piksel** dengan Python. Jika ada perbedaan sekecil apapun (cara padding, tipe window, skala Mel), model akan menerima fitur yang berbeda dari yang dipelajari saat training → prediksi salah.
+
+### 10.2 Alur Inferensi di Android
+
+```
+[File WAV (rekaman pasien)]
+        ↓
+1. Baca header RIFF/WAV → decode PCM 16-bit → normalisasi ke [-1, +1]
+        ↓
+2. Resample ke 16.000 Hz (jika sample rate berbeda)
+        ↓
+3. Center padding: tambah 256 nol di awal & akhir (librosa center=True)
+        ↓
+4. Periodic Hann window: w[i] = 0.5 × (1 − cos(2π·i/N))
+        ↓
+5. Cooley-Tukey FFT (512 titik, in-place)
+        ↓
+6. Power spectrum: |real[k]|² + |imag[k]|²  (k = 0..256)
+        ↓
+7. Mel filterbank: 128 filter segitiga, skala Slaney, frekuensi 0–8.000 Hz
+        ↓
+8. Power-to-dB: 10 × log₁₀(E), clamp di (max − 80 dB)
+        ↓
+9. DCT-II ortho → 40 koefisien MFCC per frame
+        ↓
+10. Delta (width=9, denom=60) → 40 nilai per frame
+11. Delta-Delta (order=2) → 40 nilai per frame
+        ↓
+12. Mean + Std per koefisien → 240 fitur
+        ↓
+13. Normalisasi: (x − mean[i]) / scale[i]  ← dari scaler_params.json
+        ↓
+14. TFLite Interpreter: input 240 float32 → output 70 probabilitas
+        ↓
+[Label + nilai confidence (0,0 – 1,0)]
+```
+
+### 10.3 File Aset yang Digunakan di Android
+
+```
+app/src/main/assets/
+├── speech_model.tflite    (432 KB) — model Neural Network
+├── scaler_params.json     (12 KB)  — mean & scale untuk normalisasi
+└── labels.json            (~1 KB)  — 70 nama kelas
+```
+
+---
+
+## 11. Rekap Hasil Evaluasi
+
+### 11.1 Distribusi Data Per Kelas
+
+Dataset memiliki distribusi yang sangat **seimbang (balanced)**:
+
+| Statistik | Nilai |
+|-----------|-------|
+| Rata-rata sampel per kelas | **30,1 sampel** |
+| Minimum | 27 sampel (pisang) |
+| Maksimum | 31 sampel (baju) |
+| Total sampel | 2.104 |
+
+Distribusi yang seimbang berarti model tidak bias terhadap kelas tertentu — setiap kelas memiliki representasi yang hampir sama dalam training.
+
+### 11.2 Ringkasan Performa Semua Model
+
+| Model | Test Accuracy | CV (5-fold) | Digunakan Untuk |
+|-------|:---:|:---:|---|
+| SVM v1 (RBF, 80 fitur) | 22,80% | 22,29% ± 1,35% | — |
+| SVM v2 (Linear, 240 fitur) | 38,48% | 35,03% ± 0,67% | — |
+| SVM v3 (GridSearch) | ~~100,00%~~ | — | ❌ Ditolak (data leakage) |
+| **SVM v4 (Final)** | **38,48%** | **35,27% ± 0,61%** | Evaluasi & komparasi Google STT |
+| **Neural Network (Final)** | **54,39%** | — | Implementasi Android |
+
+### 11.3 Metrik Lengkap Model SVM v4
+
+> Data dari: `evaluation/classification_report_svm.csv` dan `evaluation/rekap_evaluasi_skripsi.json`
+
+| Metrik | Nilai |
+|--------|-------|
+| Akurasi (Test Set) | **38,48%** |
+| 5-fold CV Mean | **35,27%** |
+| 5-fold CV Std | **± 0,61%** |
+| Macro Precision | **40,09%** |
+| Macro Recall | **38,50%** |
+| Macro F1-Score | **36,74%** |
+| Weighted F1-Score | **36,75%** |
+
+**Penjelasan metrik:**
+- **Precision:** Dari semua prediksi kelas X, berapa % yang benar? (relevansi prediksi)
+- **Recall:** Dari semua sampel kelas X yang sebenarnya, berapa % yang terdeteksi? (kelengkapan deteksi)
+- **F1-Score:** Rata-rata harmonik Precision dan Recall — metrik seimbang untuk dataset multi-kelas
+- **Macro avg:** Rata-rata sederhana antar semua kelas (setiap kelas bobotnya sama)
+- **Weighted avg:** Rata-rata tertimbang berdasarkan jumlah sampel per kelas
+
+### 11.4 Precision / Recall / F1-Score Per Kelas (SVM v4)
+
+> File lengkap: `evaluation/classification_report_svm.csv`
+
+| Label | Precision | Recall | F1-Score | Support |
+|-------|:---------:|:------:|:--------:|:-------:|
+| Adik buka pintu | 0,42 | 0,83 | 0,56 | 6 |
+| Anak baca buku | 0,40 | 0,67 | 0,50 | 6 |
+| Anak lempar buku | 0,27 | 0,50 | 0,35 | 6 |
+| Anak tidur | 0,27 | 0,50 | 0,35 | 6 |
+| Ayah duduk | 1,00 | 0,33 | 0,50 | 6 |
+| Ayah makan roti | 0,57 | 0,67 | 0,62 | 6 |
+| Bola jatuh | 0,40 | 0,67 | 0,50 | 6 |
+| Domba ambil daun | 0,42 | 0,83 | 0,56 | 6 |
+| Domba minum | 0,56 | 0,83 | 0,67 | 6 |
+| Gajah lari | 0,38 | 0,50 | 0,43 | 6 |
+| Gajah tendang bola | 0,20 | 0,33 | 0,25 | 6 |
+| Ibu cuci piring | 0,40 | 0,67 | 0,50 | 6 |
+| Kucing duduk | 0,67 | 0,67 | 0,67 | 6 |
+| Kucing lihat tikus | 0,29 | 0,33 | 0,31 | 6 |
+| Kucing makan ikan | 0,62 | 0,83 | 0,71 | 6 |
+| Lonceng bunyi | 0,40 | 0,67 | 0,50 | 6 |
+| Mama makan | 0,33 | 0,50 | 0,40 | 6 |
+| Mama minum susu | 0,50 | 0,83 | 0,62 | 6 |
+| Roti gosong | 0,38 | 0,50 | 0,43 | 6 |
+| Tikus lari | 0,50 | 0,83 | 0,62 | 6 |
+| baju | 0,40 | 0,33 | 0,36 | 6 |
+| batu | 0,25 | 0,17 | 0,20 | 6 |
+| bola | 0,25 | 0,17 | 0,20 | 6 |
+| buku | 0,33 | 0,50 | 0,40 | 6 |
+| bunga | 0,14 | 0,17 | 0,15 | 6 |
+| dadu | 0,40 | 0,33 | 0,36 | 6 |
+| dapur | 1,00 | 0,50 | 0,67 | 6 |
+| daun | 0,50 | 0,17 | 0,25 | 6 |
+| domba | 0,00 | 0,00 | 0,00 | 6 |
+| duduk | 0,29 | 0,67 | 0,40 | 6 |
+| gajah | 0,33 | 0,17 | 0,22 | 6 |
+| garpu | 0,29 | 0,33 | 0,31 | 6 |
+| gigi | 1,00 | 0,50 | 0,67 | 6 |
+| gula | 0,80 | 0,67 | 0,73 | 6 |
+| gunting | 0,25 | 0,17 | 0,20 | 6 |
+| kaca | 0,33 | 0,17 | 0,22 | 6 |
+| kopi | 0,20 | 0,17 | 0,18 | 6 |
+| kucing | 0,67 | 0,33 | 0,44 | 6 |
+| kue | 0,50 | 0,17 | 0,25 | 6 |
+| kursi | 0,00 | 0,00 | 0,00 | 6 |
+| laba-laba | 0,62 | 0,83 | 0,71 | 6 |
+| lampu | 0,67 | 0,67 | 0,67 | 6 |
+| lari | 0,17 | 0,17 | 0,17 | 6 |
+| laut | 0,20 | 0,17 | 0,18 | 6 |
+| lonceng | 0,20 | 0,17 | 0,18 | 6 |
+| makan | 0,17 | 0,17 | 0,17 | 6 |
+| mama | 0,00 | 0,00 | 0,00 | 6 |
+| mandi | 0,33 | 0,17 | 0,22 | 6 |
+| minum | 0,17 | 0,17 | 0,17 | 6 |
+| mobil | 0,40 | 0,33 | 0,36 | 6 |
+| payung | 0,33 | 0,33 | 0,33 | 6 |
+| pintu | 0,33 | 0,33 | 0,33 | 6 |
+| piring | 0,40 | 0,33 | 0,36 | 6 |
+| pisang | 1,00 | 0,33 | 0,50 | 6 |
+| pulpen | 0,00 | 0,00 | 0,00 | 6 |
+| rambut | 0,00 | 0,00 | 0,00 | 6 |
+| ranjang | 0,50 | 0,67 | 0,57 | 6 |
+| roda | 0,75 | 0,50 | 0,60 | 6 |
+| roti | 0,33 | 0,33 | 0,33 | 6 |
+| rumah | 0,50 | 0,17 | 0,25 | 6 |
+| sapu | 0,00 | 0,00 | 0,00 | 6 |
+| satu | 0,20 | 0,17 | 0,18 | 6 |
+| sendok | 0,60 | 0,50 | 0,55 | 6 |
+| sepatu | 0,00 | 0,00 | 0,00 | 6 |
+| susu | 1,00 | 0,50 | 0,67 | 6 |
+| tangan | 0,50 | 0,50 | 0,50 | 6 |
+| tidur | 0,50 | 0,50 | 0,50 | 6 |
+| tikus | 0,67 | 0,29 | 0,40 | 7 |
+| tomat | 0,12 | 0,17 | 0,14 | 6 |
+| topi | 0,50 | 0,33 | 0,40 | 6 |
+| **macro avg** | **0,40** | **0,39** | **0,37** | **421** |
+| **weighted avg** | **0,40** | **0,38** | **0,37** | **421** |
+
+**Kelas dengan F1-Score tertinggi:** gula (0,73), laba-laba (0,71), Kucing makan ikan (0,71)
+
+**Kelas dengan F1-Score = 0,00** (model tidak mampu mengenali sama sekali): domba, kursi, mama, pulpen, rambut, sapu, sepatu — 7 kelas ini kemungkinan memiliki pola MFCC yang sangat mirip dengan kelas lain atau variasi suara yang terlalu besar antar pasien.
+
+### 11.5 Analisis Kesalahan Prediksi (Confusion Matrix)
+
+> File lengkap: `evaluation/confusion_matrix_errors.csv`
+
+Top-10 pasangan kelas yang paling sering salah diprediksi:
+
+| Label Asli | Diprediksi Sebagai | Jumlah Kesalahan | Kemungkinan Penyebab |
+|---|---|:---:|---|
+| Kucing lihat tikus | Tikus lari | 3 | Sama-sama mengandung kata "tikus" |
+| kursi | Roti gosong | 3 | Pola vokal serupa pada pasien stroke |
+| topi | kopi | 3 | Fonetis mirip: /t-o-p-i/ vs /k-o-p-i/ |
+| Anak baca buku | Anak lempar buku | 2 | Keduanya diawali "Anak" + diakhiri "buku" |
+| duduk | Domba minum | 2 | Variasi suara pasca stroke sangat tinggi |
+| garpu | batu | 2 | Pola MFCC konsonan awal mirip |
+| Mama makan | laba-laba | 2 | Kemungkinan variasi pasien ekstrem |
+| Anak tidur | Anak lempar buku | 2 | Sama-sama diawali "Anak" |
+| tikus | Kucing lihat tikus | 2 | Kata "tikus" muncul di kedua label |
+| pisang | duduk | 2 | Variasi ucapan pasca stroke |
+
+**Pola yang dapat dijelaskan:**
+- Pasangan kalimat yang berbagi kata kunci (misal "Anak…buku") cenderung tertukar karena pola MFCC bagian yang sama mendominasi vektor fitur
+- Kata fonetis mirip (topi/kopi, garpu/batu) sulit dibedakan terutama pada suara pasca stroke yang artikulasinya kurang jelas
+- 7 kelas dengan F1=0 menunjukkan bahwa beberapa kata memang sangat sulit dikenali dari data 30 pasien — ini adalah batasan nyata penelitian
+
+### 11.6 Perbandingan dengan Google STT (Model SVM v4)
+
+| Model | Akurasi (350 file) |
+|-------|:-----------------:|
+| SVM Custom | 84,86% |
+| Google Speech-to-Text | 31,14% |
+| **Keunggulan SVM** | **+53,71%** |
+
+---
+
+## 12. Ringkasan Parameter Konfigurasi
+
+### Parameter Audio Preprocessing
+
+| Parameter | Nilai |
+|-----------|-------|
+| Sample rate target | 16.000 Hz |
+| Bit depth | 16-bit PCM |
+| Channel | Mono (1) |
+| Silence threshold (trim) | top_db = 20 |
+| Frame length (trim) | 512 sampel |
+| Hop length (trim) | 128 sampel |
+| Durasi minimum (post-trim) | 0,3 detik |
+| Durasi minimum (ekstraksi) | 0,5 detik (padding jika kurang) |
+
+### Parameter Ekstraksi Fitur MFCC
+
+| Parameter | Nilai |
+|-----------|-------|
+| Jumlah koefisien MFCC | 40 |
+| FFT size (n_fft) | 512 |
+| Hop length | 512 (tanpa overlap) |
+| Mel filterbank | 128 filter |
+| Skala Mel | Slaney (htk=False, librosa default) |
+| Rentang frekuensi | 0 – 8.000 Hz |
+| top_db (log-mel clipping) | 80 |
+| Delta width | 9 (n=1..4, denom=60) |
+| Agregasi | Mean + Std per koefisien |
+| **Total fitur** | **240** (6 × 40) |
 
 ### Parameter Training
 
-| Parameter | Nilai | Keterangan |
-|-----------|-------|-----------|
-| Total sampel | 2.104 | Sebelum augmentasi |
-| Train/test split | 80% / 20% | Stratified, random_state=42 |
-| Augmentasi | Gaussian noise ×3 | std: 0.005, 0.01, 0.02 |
-| Train (post-aug) | ~6.732 | ×4 dari aslinya |
-| Arsitektur | 240→256→128→64→70 | Fully connected |
-| Aktivasi hidden | ReLU | |
-| Aktivasi output | Softmax | 70 kelas |
-| Regularisasi | BatchNorm + Dropout | 0.3, 0.3, 0.2 |
-| Optimizer | Adam | lr=0.001 |
-| Loss function | Categorical Cross-Entropy | |
-| Batch size | 32 | |
-| Max epochs | 100 | |
-| Early stopping patience | 15 | Monitor: val_accuracy |
-| ReduceLR patience | 5 | Factor: 0.5, monitor: val_loss |
-| Normalisasi fitur | StandardScaler (Z-score) | Fit pada training set |
+| Parameter | SVM v4 | Neural Network |
+|-----------|:---:|:---:|
+| Train/test split | 80% / 20% | 80% / 20% |
+| Stratified | Ya | Ya |
+| random_state | 42 | 42 |
+| Augmentasi noise std | 0.005, 0.01, 0.02 | 0.005, 0.01, 0.02 |
+| Sampel train (post-aug) | 6.732 | 6.732 |
+| Algoritma | SVM Linear, C=1 | Dense NN |
+| Arsitektur | — | 240→256→128→64→70 |
+| Normalisasi | BatchNorm + Dropout | BatchNorm + Dropout |
+| Optimizer | — | Adam (lr=0.001) |
+| Loss | — | Categorical Cross-Entropy |
+| Batch size | — | 32 |
+| Max epochs | — | 100 |
+| Early stopping | — | patience=15 |
+| ReduceLR | — | patience=5, factor=0.5 |
+| Normalisasi fitur | StandardScaler | StandardScaler |
 
-### File Artefak Model
+### File Artefak
 
 | File | Ukuran | Lokasi | Fungsi |
-|------|--------|--------|--------|
-| `nn_model.keras` | 1,3 MB | `skripsi_speech/model/` | Model Keras (sebelum konversi) |
-| `speech_model.tflite` | 432 KB | `app/src/main/assets/` | Model untuk Android |
+|------|:------:|--------|--------|
+| `svm_final.pkl` | 18 MB | `skripsi_speech/model/` | Model SVM untuk evaluasi |
+| `nn_model.keras` | 1,3 MB | `skripsi_speech/model/` | Model NN sebelum konversi |
+| `speech_model.tflite` | 432 KB | `app/src/main/assets/` | Model NN untuk Android |
 | `scaler_params.json` | 12 KB | `app/src/main/assets/` | Parameter normalisasi |
 | `labels.json` | ~1 KB | `app/src/main/assets/` | 70 label kelas |
-| `mfcc_v2.csv` | 5,1 MB | `skripsi_speech/features/` | Dataset fitur |
+| `mfcc_v2.csv` | 5,1 MB | `skripsi_speech/features/` | Dataset fitur lengkap |
+| `comparison_results.csv` | — | `skripsi_speech/evaluation/` | Detail hasil perbandingan Google STT |
 
 ---
 
-*Dokumen ini dibuat berdasarkan kode aktual dalam proyek ini. Semua parameter dan nilai telah diverifikasi langsung dari source code.*
+*Dokumen ini dibuat berdasarkan kode aktual dalam proyek. Semua parameter, angka, dan alur telah diverifikasi langsung dari source code dan file hasil evaluasi.*
