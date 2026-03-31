@@ -32,7 +32,7 @@ class AudioRecorderManager @Inject constructor(
     @ApplicationContext private val context: Context
 ) {
     // Audio recording parameters
-    private val sampleRate = 44100
+    private val sampleRate = 16000
     private val channelConfig = AudioFormat.CHANNEL_IN_MONO
     private val audioFormat = AudioFormat.ENCODING_PCM_16BIT
     private val bufferSize = AudioRecord.getMinBufferSize(sampleRate, channelConfig, audioFormat)
@@ -83,7 +83,7 @@ class AudioRecorderManager @Inject constructor(
             
             // Initialize AudioRecord
             audioRecord = AudioRecord(
-                MediaRecorder.AudioSource.MIC,
+                MediaRecorder.AudioSource.VOICE_RECOGNITION,
                 sampleRate,
                 channelConfig,
                 audioFormat,

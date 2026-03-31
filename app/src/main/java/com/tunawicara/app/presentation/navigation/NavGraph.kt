@@ -100,6 +100,11 @@ fun NavGraph(
                 },
                 onNavigateBack = {
                     navController.popBackStack()
+                },
+                onNavigateToTrofi = {
+                    navController.navigate(Screen.Trofi.route) {
+                        popUpTo(Screen.Latihan.route) { inclusive = true }
+                    }
                 }
             )
         }

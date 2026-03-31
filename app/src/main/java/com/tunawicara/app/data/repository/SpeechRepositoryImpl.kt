@@ -2,7 +2,9 @@ package com.tunawicara.app.data.repository
 
 import com.tunawicara.app.data.audio.AudioRecorderManager
 import com.tunawicara.app.data.audio.SpeechAnalyzer
+import com.tunawicara.app.data.audio.SpeechClassifier
 import com.tunawicara.app.domain.model.SpeechAnalysisResult
+import com.tunawicara.app.domain.model.SpeechRecognitionResult
 import com.tunawicara.app.domain.repository.SpeechRepository
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
@@ -11,10 +13,11 @@ import kotlin.math.min
 
 class SpeechRepositoryImpl @Inject constructor(
     private val speechAnalyzer: SpeechAnalyzer,
-    private val audioRecorderManager: AudioRecorderManager
+    private val audioRecorderManager: AudioRecorderManager,
+    private val speechClassifier: SpeechClassifier
 ) : SpeechRepository {
 
-    override suspend fun startListening(languageCode: String): Flow<String> {
+    override suspend fun startListening(languageCode: String): Flow<SpeechRecognitionResult> {
         // IMPORTANT: AudioRecorder and SpeechRecognizer CANNOT run simultaneously!
         // Android only allows ONE app to access microphone at a time.
         // We prioritize SpeechRecognizer for speech-to-text feedback.
@@ -87,6 +90,19 @@ class SpeechRepositoryImpl @Inject constructor(
         
         val accuracy = (1.0 - distance.toDouble() / maxLength) * 100
         return accuracy.toInt().coerceIn(0, 100)
+    }
+
+    override suspend fun classifyAudio(wavPath: String): Pair<String, Float>? {
+        val result = speechClassifier.classify(wavPath) ?: return null
+        return result.label to result.confidence
+    }
+
+    override suspend fun startAudioRecording(): String? {
+        return audioRecorderManager.startRecording()
+    }
+
+    override suspend fun stopAudioRecording(): String? {
+        return audioRecorderManager.stopRecording()
     }
 
     private fun levenshteinDistance(lhs: CharSequence, rhs: CharSequence): Int {

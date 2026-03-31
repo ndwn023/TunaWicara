@@ -13,276 +13,308 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.tunawicara.app.presentation.revoice.DarkText
-import com.tunawicara.app.presentation.revoice.MintGreen
 import com.tunawicara.app.presentation.revoice.TurquoiseBlue
 
-/**
- * Laporan Screen - Shows progress reports and charts
- */
+private val BarColor = Color(0xFFCE93D8)
+private val LineColor = Color(0xFF1E88E5)
+private val GridColor = Color(0xFFE0E0E0)
+private val LabelColor = Color(0xFF757575)
+
 @Composable
-fun LaporanScreen() {
+fun LaporanScreen(viewModel: LaporanViewModel = hiltViewModel()) {
+    val state by viewModel.state.collectAsState()
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
+            .background(Color(0xFFF5F5F5))
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        // Content
+        Text(
+            text = "Laporan ${state.currentMonthLabel}",
+            fontSize = 17.sp,
+            fontWeight = FontWeight.Bold,
+            color = DarkText
+        )
+
+        when {
+            state.isLoading -> {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(200.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator(color = TurquoiseBlue)
+                }
+            }
+
+            state.isEmpty -> EmptyLaporanCard()
+
+            else -> {
+                DailyProgressChart(data = state.dailyProgress)
+
+                if (state.wordNeedPractice.isNotEmpty()) {
+                    WordRankingCard(
+                        title = "Kata yang perlu dilatih kembali bulan ini",
+                        data = state.wordNeedPractice
+                    )
+                }
+
+                if (state.wordBestRanking.isNotEmpty()) {
+                    WordRankingCard(
+                        title = "Peringkat hasil membaca terbaik bulan ini",
+                        data = state.wordBestRanking
+                    )
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+    }
+}
+
+@Composable
+private fun EmptyLaporanCard() {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.White),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    ) {
         Column(
             modifier = Modifier
-                .fillMaxSize()
-                .padding(24.dp),
+                .fillMaxWidth()
+                .padding(32.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            Text(text = "📊", fontSize = 48.sp)
+            Spacer(modifier = Modifier.height(16.dp))
             Text(
-                text = "Grafik Tren Kemajuan",
-                fontSize = 20.sp,
-                fontWeight = FontWeight.Bold,
+                text = "Belum ada data latihan bulan ini",
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Medium,
                 color = DarkText,
-                modifier = Modifier.padding(bottom = 24.dp)
+                textAlign = TextAlign.Center
             )
-            
-            // Articulation Accuracy Chart
-            ArticulationAccuracyChart(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(250.dp)
-                    .padding(bottom = 32.dp)
-            )
-            
-            // Response Speed Chart
-            ResponseSpeedChart(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(250.dp)
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = "Mulai latihan berbicara untuk melihat laporan perkembanganmu!",
+                fontSize = 13.sp,
+                color = Color.Gray,
+                textAlign = TextAlign.Center
             )
         }
     }
 }
 
-/**
- * Line chart showing articulation accuracy over time
- */
 @Composable
-fun ArticulationAccuracyChart(
-    modifier: Modifier = Modifier
-) {
-    // Sample data (percentage match over weeks)
-    val dataPoints = listOf(45f, 52f, 58f, 65f, 70f, 75f, 78f)
-    val weeks = listOf("W1", "W2", "W3", "W4", "W5", "W6", "W7")
-    
+private fun DailyProgressChart(data: List<DailyProgress>) {
+    val density = LocalDensity.current
+    val labelTextSizePx = with(density) { 9.sp.toPx() }
+    val valueTextSizePx = with(density) { 10.sp.toPx() }
+
     Card(
-        modifier = modifier,
+        modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = Color.White
-        ),
-        elevation = CardDefaults.cardElevation(
-            defaultElevation = 4.dp
-        )
+        colors = CardDefaults.cardColors(containerColor = Color.White),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Column(
             modifier = Modifier
-                .fillMaxSize()
+                .fillMaxWidth()
                 .padding(16.dp)
         ) {
             Text(
-                text = "Akurasi Artikulasi",
-                fontSize = 16.sp,
+                text = "Hasil Latihan Terapi Wicara Harian",
+                fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = DarkText,
-                modifier = Modifier.padding(bottom = 8.dp)
+                color = DarkText
             )
-            
+            Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Persentase kecocokan suara dari AI",
+                text = "Persentase kemajuan per sesi",
                 fontSize = 12.sp,
                 color = Color.Gray,
                 modifier = Modifier.padding(bottom = 16.dp)
             )
-            
-            // Chart
-            Box(
+
+            Canvas(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .weight(1f)
+                    .height(220.dp)
             ) {
-                Canvas(
-                    modifier = Modifier.fillMaxSize()
-                ) {
-                    val width = size.width
-                    val height = size.height
-                    val spacing = width / (dataPoints.size - 1)
-                    val maxValue = 100f
-                    
-                    // Draw grid lines
-                    for (i in 0..4) {
-                        val y = height * (i / 4f)
-                        drawLine(
-                            color = Color.LightGray.copy(alpha = 0.3f),
-                            start = Offset(0f, y),
-                            end = Offset(width, y),
-                            strokeWidth = 1.dp.toPx(),
-                            pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 10f))
-                        )
-                    }
-                    
-                    // Draw line chart
+                val w = size.width
+                val h = size.height
+                val leftPad = 44.dp.toPx()
+                val rightPad = 16.dp.toPx()
+                val topPad = 22.dp.toPx()
+                val bottomPad = 28.dp.toPx()
+                val chartW = w - leftPad - rightPad
+                val chartH = h - topPad - bottomPad
+
+                val ySteps = listOf(0, 20, 40, 60, 80, 100)
+
+                // Grid lines + Y-axis labels
+                ySteps.forEach { value ->
+                    val y = topPad + chartH * (1f - value / 100f)
+                    drawLine(
+                        color = GridColor,
+                        start = Offset(leftPad, y),
+                        end = Offset(leftPad + chartW, y),
+                        strokeWidth = 1.dp.toPx()
+                    )
+                    drawContext.canvas.nativeCanvas.drawText(
+                        "$value%",
+                        leftPad - 6.dp.toPx(),
+                        y + labelTextSizePx / 3f,
+                        android.graphics.Paint().apply {
+                            color = LabelColor.toArgb()
+                            textSize = labelTextSizePx
+                            textAlign = android.graphics.Paint.Align.RIGHT
+                            isAntiAlias = true
+                        }
+                    )
+                }
+
+                if (data.isEmpty()) return@Canvas
+
+                fun xAt(i: Int) = leftPad + if (data.size > 1) (chartW / (data.size - 1)) * i else chartW / 2f
+                fun yAt(score: Int) = topPad + chartH * (1f - score / 100f)
+
+                // Line
+                if (data.size > 1) {
                     val path = Path()
-                    dataPoints.forEachIndexed { index, value ->
-                        val x = index * spacing
-                        val y = height - (height * (value / maxValue))
-                        
-                        if (index == 0) {
-                            path.moveTo(x, y)
-                        } else {
-                            path.lineTo(x, y)
-                        }
-                        
-                        // Draw data points
-                        drawCircle(
-                            color = MintGreen,
-                            radius = 6.dp.toPx(),
-                            center = Offset(x, y)
-                        )
+                    data.forEachIndexed { i, point ->
+                        if (i == 0) path.moveTo(xAt(i), yAt(point.score))
+                        else path.lineTo(xAt(i), yAt(point.score))
                     }
-                    
-                    // Draw the path
-                    drawPath(
-                        path = path,
-                        color = TurquoiseBlue,
-                        style = Stroke(width = 3.dp.toPx())
-                    )
+                    drawPath(path, LineColor, style = Stroke(width = 2.5.dp.toPx()))
                 }
-            }
-            
-            // X-axis labels (weeks)
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 8.dp),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                weeks.forEach { week ->
-                    Text(
-                        text = week,
-                        fontSize = 10.sp,
-                        color = Color.Gray
-                    )
+
+                // Dots, value labels, X-axis labels
+                val nativeCanvas = drawContext.canvas.nativeCanvas
+                val paint = android.graphics.Paint().apply {
+                    isAntiAlias = true
+                    textAlign = android.graphics.Paint.Align.CENTER
+                }
+
+                data.forEachIndexed { i, point ->
+                    val x = xAt(i)
+                    val y = yAt(point.score)
+
+                    // Circle: white fill + blue border
+                    drawCircle(Color.White, radius = 5.dp.toPx(), center = Offset(x, y))
+                    drawCircle(LineColor, radius = 5.dp.toPx(), center = Offset(x, y), style = Stroke(2.dp.toPx()))
+
+                    // Value label above dot
+                    paint.color = android.graphics.Color.DKGRAY
+                    paint.textSize = valueTextSizePx
+                    nativeCanvas.drawText("${point.score}%", x, y - 9.dp.toPx(), paint)
+
+                    // X-axis date label
+                    paint.color = LabelColor.toArgb()
+                    paint.textSize = labelTextSizePx
+                    nativeCanvas.drawText(point.dateLabel, x, h - 4.dp.toPx(), paint)
                 }
             }
         }
     }
 }
 
-/**
- * Bar chart showing response speed over time
- */
 @Composable
-fun ResponseSpeedChart(
-    modifier: Modifier = Modifier
-) {
-    // Sample data (response time in seconds)
-    val dataPoints = listOf(4.5f, 4.0f, 3.8f, 3.2f, 2.9f, 2.5f, 2.2f)
-    val weeks = listOf("W1", "W2", "W3", "W4", "W5", "W6", "W7")
-    
+private fun WordRankingCard(title: String, data: List<WordScore>) {
     Card(
-        modifier = modifier,
+        modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = Color.White
-        ),
-        elevation = CardDefaults.cardElevation(
-            defaultElevation = 4.dp
-        )
+        colors = CardDefaults.cardColors(containerColor = Color.White),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Column(
             modifier = Modifier
-                .fillMaxSize()
+                .fillMaxWidth()
                 .padding(16.dp)
         ) {
             Text(
-                text = "Kecepatan Respons",
-                fontSize = 16.sp,
-                fontWeight = FontWeight.SemiBold,
+                text = title,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.Medium,
                 color = DarkText,
-                modifier = Modifier.padding(bottom = 8.dp)
-            )
-            
-            Text(
-                text = "Waktu respons terhadap stimulus (detik)",
-                fontSize = 12.sp,
-                color = Color.Gray,
                 modifier = Modifier.padding(bottom = 16.dp)
             )
-            
-            // Chart
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f)
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxSize(),
-                    horizontalArrangement = Arrangement.SpaceEvenly,
-                    verticalAlignment = Alignment.Bottom
-                ) {
-                    val maxValue = dataPoints.maxOrNull() ?: 5f
-                    
-                    dataPoints.forEachIndexed { index, value ->
-                        Column(
-                            modifier = Modifier.weight(1f),
-                            horizontalAlignment = Alignment.CenterHorizontally
-                        ) {
-                            // Value label
-                            Text(
-                                text = "${value}s",
-                                fontSize = 10.sp,
-                                color = DarkText,
-                                fontWeight = FontWeight.Medium,
-                                modifier = Modifier.padding(bottom = 4.dp)
-                            )
-                            
-                            // Bar
-                            Box(
-                                modifier = Modifier
-                                    .width(32.dp)
-                                    .fillMaxHeight(value / maxValue)
-                                    .background(
-                                        color = TurquoiseBlue,
-                                        shape = RoundedCornerShape(
-                                            topStart = 8.dp,
-                                            topEnd = 8.dp
-                                        )
-                                    )
-                            )
-                        }
-                    }
-                }
-            }
-            
-            // X-axis labels (weeks)
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 8.dp),
-                horizontalArrangement = Arrangement.SpaceEvenly
-            ) {
-                weeks.forEach { week ->
-                    Text(
-                        text = week,
-                        fontSize = 10.sp,
-                        color = Color.Gray,
-                        modifier = Modifier.weight(1f),
-                        textAlign = androidx.compose.ui.text.style.TextAlign.Center
-                    )
-                }
+
+            data.forEachIndexed { index, item ->
+                WordRankRow(rank = index + 1, word = item.word, score = item.score)
+                if (index < data.size - 1) Spacer(modifier = Modifier.height(10.dp))
             }
         }
+    }
+}
+
+@Composable
+private fun WordRankRow(rank: Int, word: String, score: Int) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        // Nomor urut
+        Text(
+            text = "$rank",
+            fontSize = 14.sp,
+            fontWeight = FontWeight.Bold,
+            color = DarkText,
+            modifier = Modifier.width(20.dp)
+        )
+        Spacer(modifier = Modifier.width(8.dp))
+
+        // Bar
+        Box(
+            modifier = Modifier
+                .weight(1f)
+                .height(30.dp)
+        ) {
+            // Bar terisi sesuai persentase (minimal 5% agar selalu terlihat)
+            val fraction = maxOf(score / 100f, 0.05f)
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth(fraction)
+                    .fillMaxHeight()
+                    .background(BarColor, RoundedCornerShape(4.dp)),
+                contentAlignment = Alignment.CenterStart
+            ) {
+                Text(
+                    text = word,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = Color.White,
+                    modifier = Modifier.padding(horizontal = 8.dp),
+                    maxLines = 1
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.width(8.dp))
+
+        // Persentase
+        Text(
+            text = "$score%",
+            fontSize = 13.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = DarkText,
+            modifier = Modifier.width(40.dp),
+            textAlign = TextAlign.End
+        )
     }
 }

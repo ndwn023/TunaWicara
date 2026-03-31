@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.tunawicara.app-mergeDebugResources-65:/values-fr-rCA/values-fr-rCA.xml",
+            "outputFile": "com.tunawicara.app-mergeDebugResources-73:/values-fr-rCA/values-fr-rCA.xml",
             "map": [
                 {
                     "source": "/home/nicholas/.gradle/caches/8.13/transforms/f12f597839bc5141a130afda68518703/transformed/material3-release/res/values-fr-rCA/values-fr-rCA.xml",

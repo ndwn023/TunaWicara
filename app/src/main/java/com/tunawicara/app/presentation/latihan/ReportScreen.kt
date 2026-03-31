@@ -23,7 +23,8 @@ import com.tunawicara.app.data.model.WordResult
 @Composable
 fun ReportScreen(
     report: SessionReport,
-    onFinish: () -> Unit,
+    onSuccess: () -> Unit,
+    onRetry: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -106,18 +107,19 @@ fun ReportScreen(
         
         Spacer(modifier = Modifier.height(24.dp))
         
-        // Finish button
+        // Tombol aksi berdasarkan skor
+        val isSuccess = report.averageScore >= 80
         Button(
-            onClick = onFinish,
+            onClick = if (isSuccess) onSuccess else onRetry,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(56.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = HeaderBlue
+                containerColor = if (isSuccess) HeaderBlue else Color(0xFFFF9800)
             )
         ) {
             Text(
-                text = "Selesai",
+                text = if (isSuccess) "Selesai" else "Ayo Coba Lagi",
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold
             )

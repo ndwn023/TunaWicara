@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.tunawicara.app-mergeDebugResources-65:/values-te/values-te.xml",
+            "outputFile": "com.tunawicara.app-mergeDebugResources-73:/values-te/values-te.xml",
             "map": [
                 {
                     "source": "/home/nicholas/.gradle/caches/8.13/transforms/c187cfbf13a1f5441527f160943eb6d4/transformed/ui-release/res/values-te/values-te.xml",

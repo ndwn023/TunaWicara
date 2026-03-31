@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.tunawicara.app-mergeDebugResources-65:/values-en-rGB/values-en-rGB.xml",
+            "outputFile": "com.tunawicara.app-mergeDebugResources-73:/values-en-rGB/values-en-rGB.xml",
             "map": [
                 {
                     "source": "/home/nicholas/.gradle/caches/8.13/transforms/c26eff2618c4180b5e59958ff9f1fb9e/transformed/foundation-release/res/values-en-rGB/values-en-rGB.xml",

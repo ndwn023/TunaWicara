@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:2:1-36:12
-INJECTED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:2:1-36:12
-INJECTED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:2:1-36:12
-INJECTED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:2:1-36:12
+ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:2:1-38:12
+INJECTED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:2:1-38:12
+INJECTED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:2:1-38:12
+INJECTED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:2:1-38:12
 MERGED from [com.google.android.gms:play-services-auth:20.7.0] /home/nicholas/.gradle/caches/8.13/transforms/efba5a2cdae8eb3db6900df2377390ba/transformed/play-services-auth-20.7.0/AndroidManifest.xml:17:1-40:12
 MERGED from [androidx.hilt:hilt-navigation-compose:1.1.0] /home/nicholas/.gradle/caches/8.13/transforms/f64fb67e03db42566ad61755b1ba0e17/transformed/hilt-navigation-compose-1.1.0/AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.hilt:hilt-navigation:1.1.0] /home/nicholas/.gradle/caches/8.13/transforms/f15d58997c1f26102a0b6298750f0516/transformed/hilt-navigation-1.1.0/AndroidManifest.xml:2:1-7:12
@@ -58,9 +58,12 @@ MERGED from [androidx.activity:activity-ktx:1.8.2] /home/nicholas/.gradle/caches
 MERGED from [androidx.activity:activity-compose:1.8.2] /home/nicholas/.gradle/caches/8.13/transforms/ee686aaa51ef9887a9100cbfcfb21d6d/transformed/activity-compose-1.8.2/AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] /home/nicholas/.gradle/caches/8.13/transforms/b5b635e7f0e5c5cb6d2d89119f90ec3f/transformed/savedstate-ktx-1.2.1/AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.savedstate:savedstate:1.2.1] /home/nicholas/.gradle/caches/8.13/transforms/543f6992b0cf3e690f43907226a38d3e/transformed/savedstate-1.2.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.work:work-runtime-ktx:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/c0dab3e4ebfe2af00d18221ec77165ef/transformed/work-runtime-ktx-2.9.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:17:1-145:12
 MERGED from [androidx.emoji2:emoji2:1.3.0] /home/nicholas/.gradle/caches/8.13/transforms/137d4e25a73f5d93b06f53c5120c0297/transformed/emoji2-1.3.0/AndroidManifest.xml:17:1-35:12
 MERGED from [androidx.lifecycle:lifecycle-process:2.7.0] /home/nicholas/.gradle/caches/8.13/transforms/3999bb2870a49c93ff89aa09c6c0d5c8/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:17:1-35:12
 MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.7.0] /home/nicholas/.gradle/caches/8.13/transforms/97bb878a0481c4d247acdaadc9baf652/transformed/lifecycle-livedata-core-ktx-2.7.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-service:2.7.0] /home/nicholas/.gradle/caches/8.13/transforms/1fdb7202286ad5ff9419333c0eb18956/transformed/lifecycle-service-2.7.0/AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.lifecycle:lifecycle-livedata:2.7.0] /home/nicholas/.gradle/caches/8.13/transforms/55d11539041d2f3e26267e0bb3eb1b66/transformed/lifecycle-livedata-2.7.0/AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.7.0] /home/nicholas/.gradle/caches/8.13/transforms/c6d6a96139bcad1e8e61aa5eae70f6dc/transformed/lifecycle-livedata-core-2.7.0/AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.7.0] /home/nicholas/.gradle/caches/8.13/transforms/06a3d4b350abd562adbd47305b718002/transformed/lifecycle-viewmodel-savedstate-2.7.0/AndroidManifest.xml:17:1-22:12
@@ -72,6 +75,8 @@ MERGED from [androidx.lifecycle:lifecycle-runtime:2.7.0] /home/nicholas/.gradle/
 MERGED from [androidx.lifecycle:lifecycle-runtime-compose:2.7.0] /home/nicholas/.gradle/caches/8.13/transforms/850d077e5badb16065d17450b63be4a3/transformed/lifecycle-runtime-compose-2.7.0/AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose:2.7.0] /home/nicholas/.gradle/caches/8.13/transforms/a3097296a7b9db69d9416371110ee047/transformed/lifecycle-viewmodel-compose-2.7.0/AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.lifecycle:lifecycle-runtime-ktx:2.7.0] /home/nicholas/.gradle/caches/8.13/transforms/9e0f8662b9699a322bfc2281e72684fa/transformed/lifecycle-runtime-ktx-2.7.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.room:room-runtime:2.6.1] /home/nicholas/.gradle/caches/8.13/transforms/b5f366dff4b0d0267ff7f2553f75652d/transformed/room-runtime-2.6.1/AndroidManifest.xml:17:1-31:12
+MERGED from [androidx.room:room-ktx:2.6.1] /home/nicholas/.gradle/caches/8.13/transforms/46d16e3f1694ee747e6729a7b47cf8b6/transformed/room-ktx-2.6.1/AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.compose.runtime:runtime-saveable-android:1.6.1] /home/nicholas/.gradle/caches/8.13/transforms/c63893c8c126f2a07a05728d603b864a/transformed/runtime-saveable-release/AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.compose.runtime:runtime-android:1.6.1] /home/nicholas/.gradle/caches/8.13/transforms/a32f238833dda9469e9ae0e22b3d90fd/transformed/runtime-release/AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.datastore:datastore-preferences:1.0.0] /home/nicholas/.gradle/caches/8.13/transforms/e5770cf81038e8b44ac856e2f2e7e0ac/transformed/datastore-preferences-1.0.0/AndroidManifest.xml:17:1-24:12
@@ -90,18 +95,23 @@ MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] /home/nicholas/.gradl
 MERGED from [androidx.core:core:1.12.0] /home/nicholas/.gradle/caches/8.13/transforms/77023c863f4b8d52aa3c762cd22db157/transformed/core-1.12.0/AndroidManifest.xml:17:1-30:12
 MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /home/nicholas/.gradle/caches/8.13/transforms/e33f34ef350295c65ddd7074b317aa0d/transformed/customview-poolingcontainer-1.0.0/AndroidManifest.xml:17:1-23:12
 MERGED from [androidx.core:core-ktx:1.12.0] /home/nicholas/.gradle/caches/8.13/transforms/88cfb91c72d110b740cac63757cbda5e/transformed/core-ktx-1.12.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.core:core-splashscreen:1.0.1] /home/nicholas/.gradle/caches/8.13/transforms/c19c180a6cda10cf469940a6fbf0f6dc/transformed/core-splashscreen-1.0.1/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.sqlite:sqlite-framework:2.4.0] /home/nicholas/.gradle/caches/8.13/transforms/66d9c84df6f7c6a01ebf25b2420425fb/transformed/sqlite-framework-2.4.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.sqlite:sqlite:2.4.0] /home/nicholas/.gradle/caches/8.13/transforms/73243f1313600ff040bb2e71a728e3e3/transformed/sqlite-2.4.0/AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.annotation:annotation-experimental:1.4.0] /home/nicholas/.gradle/caches/8.13/transforms/f4193560405c2ebef80d55538442a901/transformed/annotation-experimental-1.4.0/AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/nicholas/.gradle/caches/8.13/transforms/8825adf38f7602242ec96769aba6b147/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:17:1-27:12
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /home/nicholas/.gradle/caches/8.13/transforms/a75662663a3446fd96ae38708032220d/transformed/core-runtime-2.2.0/AndroidManifest.xml:17:1-22:12
 MERGED from [com.google.firebase:firebase-components:17.1.5] /home/nicholas/.gradle/caches/8.13/transforms/9ea88b4f436168eec4960f3b3a6a1484/transformed/firebase-components-17.1.5/AndroidManifest.xml:15:1-20:12
 MERGED from [androidx.interpolator:interpolator:1.0.0] /home/nicholas/.gradle/caches/8.13/transforms/1eeb328927f75d7c4e5d349672e752d8/transformed/interpolator-1.0.0/AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.arch.core:core-runtime:2.2.0] /home/nicholas/.gradle/caches/8.13/transforms/a75662663a3446fd96ae38708032220d/transformed/core-runtime-2.2.0/AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/8.13/transforms/6449739443b92fd10aba99fe8cba88cc/transformed/profileinstaller-1.3.1/AndroidManifest.xml:17:1-55:12
-MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] /home/nicholas/.gradle/caches/8.13/transforms/870f53e7b968d468e04c61ab154a131a/transformed/localbroadcastmanager-1.0.0/AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.startup:startup-runtime:1.1.1] /home/nicholas/.gradle/caches/8.13/transforms/82f75765967c43c87e800db7449504b9/transformed/startup-runtime-1.1.1/AndroidManifest.xml:17:1-33:12
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] /home/nicholas/.gradle/caches/8.13/transforms/870f53e7b968d468e04c61ab154a131a/transformed/localbroadcastmanager-1.0.0/AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.tracing:tracing:1.0.0] /home/nicholas/.gradle/caches/8.13/transforms/4001e2c723beb573382d85ea2bd26c9b/transformed/tracing-1.0.0/AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.exifinterface:exifinterface:1.3.6] /home/nicholas/.gradle/caches/8.13/transforms/3368ac697bd11d067111ac3dc8dbfd28/transformed/exifinterface-1.3.6/AndroidManifest.xml:17:1-24:12
 MERGED from [com.google.dagger:dagger-lint-aar:2.48] /home/nicholas/.gradle/caches/8.13/transforms/f976c245b51de16b6e92efa43787135e/transformed/dagger-lint-aar-2.48/AndroidManifest.xml:16:1-19:12
 MERGED from [io.grpc:grpc-android:1.52.1] /home/nicholas/.gradle/caches/8.13/transforms/6f83fd7f76a8e11ddc9fa8da1911fa30/transformed/grpc-android-1.52.1/AndroidManifest.xml:2:1-11:12
+MERGED from [com.google.ai.edge.litert:litert:1.0.1] /home/nicholas/.gradle/caches/8.13/transforms/44729bb53b8f15400faf17246727a43c/transformed/litert-1.0.1/AndroidManifest.xml:2:1-11:12
+MERGED from [com.google.ai.edge.litert:litert-api:1.0.1] /home/nicholas/.gradle/caches/8.13/transforms/87461d608207cb872f6f635034ff3907/transformed/litert-api-1.0.1/AndroidManifest.xml:2:1-11:12
 MERGED from [com.google.firebase:protolite-well-known-types:18.0.0] /home/nicholas/.gradle/caches/8.13/transforms/3fcb2724e4a5ebd78e999e77fe79c177/transformed/protolite-well-known-types-18.0.0/AndroidManifest.xml:2:1-11:12
 	package
 		INJECTED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml
@@ -147,13 +157,15 @@ MERGED from [com.google.firebase:firebase-firestore:24.10.0] /home/nicholas/.gra
 MERGED from [com.google.firebase:firebase-firestore:24.10.0] /home/nicholas/.gradle/caches/8.13/transforms/df07fe4c8a9bf78a5e483529ae66df50/transformed/firebase-firestore-24.10.0/AndroidManifest.xml:10:5-79
 MERGED from [com.google.android.recaptcha:recaptcha:18.1.2] /home/nicholas/.gradle/caches/8.13/transforms/c5eb24ff1c137ac05e96752566d66c32/transformed/recaptcha-18.1.2/AndroidManifest.xml:8:5-79
 MERGED from [com.google.android.recaptcha:recaptcha:18.1.2] /home/nicholas/.gradle/caches/8.13/transforms/c5eb24ff1c137ac05e96752566d66c32/transformed/recaptcha-18.1.2/AndroidManifest.xml:8:5-79
+MERGED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:24:5-79
+MERGED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:24:5-79
 MERGED from [io.grpc:grpc-android:1.52.1] /home/nicholas/.gradle/caches/8.13/transforms/6f83fd7f76a8e11ddc9fa8da1911fa30/transformed/grpc-android-1.52.1/AndroidManifest.xml:9:5-79
 MERGED from [io.grpc:grpc-android:1.52.1] /home/nicholas/.gradle/caches/8.13/transforms/6f83fd7f76a8e11ddc9fa8da1911fa30/transformed/grpc-android-1.52.1/AndroidManifest.xml:9:5-79
 	android:name
 		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:14:22-76
 application
-ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:16:5-34:19
-INJECTED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:16:5-34:19
+ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:16:5-36:19
+INJECTED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:16:5-36:19
 MERGED from [com.google.android.gms:play-services-auth:20.7.0] /home/nicholas/.gradle/caches/8.13/transforms/efba5a2cdae8eb3db6900df2377390ba/transformed/play-services-auth-20.7.0/AndroidManifest.xml:22:5-38:19
 MERGED from [com.google.android.gms:play-services-auth:20.7.0] /home/nicholas/.gradle/caches/8.13/transforms/efba5a2cdae8eb3db6900df2377390ba/transformed/play-services-auth-20.7.0/AndroidManifest.xml:22:5-38:19
 MERGED from [com.google.firebase:firebase-auth-ktx:22.3.0] /home/nicholas/.gradle/caches/8.13/transforms/4477eb6cd79b747fe70ee71ec3a03408/transformed/firebase-auth-ktx-22.3.0/AndroidManifest.xml:7:5-15:19
@@ -188,10 +200,14 @@ MERGED from [androidx.compose.ui:ui-tooling-android:1.6.1] /home/nicholas/.gradl
 MERGED from [androidx.compose.ui:ui-tooling-android:1.6.1] /home/nicholas/.gradle/caches/8.13/transforms/d7daad61d1865e348edb5e9ce3fc8b68/transformed/ui-tooling-release/AndroidManifest.xml:22:5-26:19
 MERGED from [androidx.compose.ui:ui-test-manifest:1.6.1] /home/nicholas/.gradle/caches/8.13/transforms/cd1147a83461b7dd3054c3063f2b9342/transformed/ui-test-manifest-1.6.1/AndroidManifest.xml:22:5-26:19
 MERGED from [androidx.compose.ui:ui-test-manifest:1.6.1] /home/nicholas/.gradle/caches/8.13/transforms/cd1147a83461b7dd3054c3063f2b9342/transformed/ui-test-manifest-1.6.1/AndroidManifest.xml:22:5-26:19
+MERGED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:28:5-143:19
+MERGED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:28:5-143:19
 MERGED from [androidx.emoji2:emoji2:1.3.0] /home/nicholas/.gradle/caches/8.13/transforms/137d4e25a73f5d93b06f53c5120c0297/transformed/emoji2-1.3.0/AndroidManifest.xml:23:5-33:19
 MERGED from [androidx.emoji2:emoji2:1.3.0] /home/nicholas/.gradle/caches/8.13/transforms/137d4e25a73f5d93b06f53c5120c0297/transformed/emoji2-1.3.0/AndroidManifest.xml:23:5-33:19
 MERGED from [androidx.lifecycle:lifecycle-process:2.7.0] /home/nicholas/.gradle/caches/8.13/transforms/3999bb2870a49c93ff89aa09c6c0d5c8/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:23:5-33:19
 MERGED from [androidx.lifecycle:lifecycle-process:2.7.0] /home/nicholas/.gradle/caches/8.13/transforms/3999bb2870a49c93ff89aa09c6c0d5c8/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.room:room-runtime:2.6.1] /home/nicholas/.gradle/caches/8.13/transforms/b5f366dff4b0d0267ff7f2553f75652d/transformed/room-runtime-2.6.1/AndroidManifest.xml:23:5-29:19
+MERGED from [androidx.room:room-runtime:2.6.1] /home/nicholas/.gradle/caches/8.13/transforms/b5f366dff4b0d0267ff7f2553f75652d/transformed/room-runtime-2.6.1/AndroidManifest.xml:23:5-29:19
 MERGED from [com.google.android.gms:play-services-tasks:18.0.2] /home/nicholas/.gradle/caches/8.13/transforms/c18016e74ee1a3c5e7aaa59109fa3279/transformed/play-services-tasks-18.0.2/AndroidManifest.xml:5:5-20
 MERGED from [com.google.android.gms:play-services-tasks:18.0.2] /home/nicholas/.gradle/caches/8.13/transforms/c18016e74ee1a3c5e7aaa59109fa3279/transformed/play-services-tasks-18.0.2/AndroidManifest.xml:5:5-20
 MERGED from [com.google.android.gms:play-services-basement:18.2.0] /home/nicholas/.gradle/caches/8.13/transforms/2a8932f2148e102eb4ade2c4f1b796b2/transformed/play-services-basement-18.2.0/AndroidManifest.xml:20:5-24:19
@@ -204,44 +220,52 @@ MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.g
 MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/8.13/transforms/6449739443b92fd10aba99fe8cba88cc/transformed/profileinstaller-1.3.1/AndroidManifest.xml:23:5-53:19
 MERGED from [androidx.startup:startup-runtime:1.1.1] /home/nicholas/.gradle/caches/8.13/transforms/82f75765967c43c87e800db7449504b9/transformed/startup-runtime-1.1.1/AndroidManifest.xml:25:5-31:19
 MERGED from [androidx.startup:startup-runtime:1.1.1] /home/nicholas/.gradle/caches/8.13/transforms/82f75765967c43c87e800db7449504b9/transformed/startup-runtime-1.1.1/AndroidManifest.xml:25:5-31:19
+MERGED from [com.google.ai.edge.litert:litert:1.0.1] /home/nicholas/.gradle/caches/8.13/transforms/44729bb53b8f15400faf17246727a43c/transformed/litert-1.0.1/AndroidManifest.xml:9:5-20
+MERGED from [com.google.ai.edge.litert:litert:1.0.1] /home/nicholas/.gradle/caches/8.13/transforms/44729bb53b8f15400faf17246727a43c/transformed/litert-1.0.1/AndroidManifest.xml:9:5-20
+MERGED from [com.google.ai.edge.litert:litert-api:1.0.1] /home/nicholas/.gradle/caches/8.13/transforms/87461d608207cb872f6f635034ff3907/transformed/litert-api-1.0.1/AndroidManifest.xml:9:5-20
+MERGED from [com.google.ai.edge.litert:litert-api:1.0.1] /home/nicholas/.gradle/caches/8.13/transforms/87461d608207cb872f6f635034ff3907/transformed/litert-api-1.0.1/AndroidManifest.xml:9:5-20
 	android:extractNativeLibs
 		INJECTED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml
 	android:appComponentFactory
 		ADDED from [androidx.core:core:1.12.0] /home/nicholas/.gradle/caches/8.13/transforms/77023c863f4b8d52aa3c762cd22db157/transformed/core-1.12.0/AndroidManifest.xml:28:18-86
 	android:supportsRtl
-		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:22:9-35
+		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:24:9-35
 	android:label
-		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:21:9-41
+		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:23:9-41
 	android:fullBackupContent
 		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:20:9-54
+	android:roundIcon
+		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:22:9-57
 	tools:targetApi
-		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:24:9-29
+		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:26:9-29
+	android:icon
+		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:21:9-52
 	android:allowBackup
 		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:18:9-35
 	android:theme
-		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:23:9-48
+		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:25:9-48
 	android:dataExtractionRules
 		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:19:9-65
 	android:name
 		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:17:9-49
 activity#com.tunawicara.app.MainActivity
-ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:25:9-33:20
+ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:27:9-35:20
 	android:exported
-		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:27:13-36
+		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:29:13-36
 	android:theme
-		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:28:13-52
+		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:30:13-59
 	android:name
-		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:26:13-41
+		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:28:13-41
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:29:13-32:29
+ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:31:13-34:29
 action#android.intent.action.MAIN
-ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:30:17-69
+ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:32:17-69
 	android:name
-		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:30:25-66
+		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:32:25-66
 category#android.intent.category.LAUNCHER
-ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:31:17-77
+ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:33:17-77
 	android:name
-		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:31:27-74
+		ADDED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml:33:27-74
 uses-sdk
 INJECTED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from /home/nicholas/projects/AppTunaWicara/app/src/main/AndroidManifest.xml
@@ -354,12 +378,18 @@ MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] /home/nicholas/.gradle/ca
 MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] /home/nicholas/.gradle/caches/8.13/transforms/b5b635e7f0e5c5cb6d2d89119f90ec3f/transformed/savedstate-ktx-1.2.1/AndroidManifest.xml:20:5-44
 MERGED from [androidx.savedstate:savedstate:1.2.1] /home/nicholas/.gradle/caches/8.13/transforms/543f6992b0cf3e690f43907226a38d3e/transformed/savedstate-1.2.1/AndroidManifest.xml:20:5-44
 MERGED from [androidx.savedstate:savedstate:1.2.1] /home/nicholas/.gradle/caches/8.13/transforms/543f6992b0cf3e690f43907226a38d3e/transformed/savedstate-1.2.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.work:work-runtime-ktx:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/c0dab3e4ebfe2af00d18221ec77165ef/transformed/work-runtime-ktx-2.9.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.work:work-runtime-ktx:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/c0dab3e4ebfe2af00d18221ec77165ef/transformed/work-runtime-ktx-2.9.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:21:5-44
 MERGED from [androidx.emoji2:emoji2:1.3.0] /home/nicholas/.gradle/caches/8.13/transforms/137d4e25a73f5d93b06f53c5120c0297/transformed/emoji2-1.3.0/AndroidManifest.xml:21:5-44
 MERGED from [androidx.emoji2:emoji2:1.3.0] /home/nicholas/.gradle/caches/8.13/transforms/137d4e25a73f5d93b06f53c5120c0297/transformed/emoji2-1.3.0/AndroidManifest.xml:21:5-44
 MERGED from [androidx.lifecycle:lifecycle-process:2.7.0] /home/nicholas/.gradle/caches/8.13/transforms/3999bb2870a49c93ff89aa09c6c0d5c8/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:21:5-44
 MERGED from [androidx.lifecycle:lifecycle-process:2.7.0] /home/nicholas/.gradle/caches/8.13/transforms/3999bb2870a49c93ff89aa09c6c0d5c8/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:21:5-44
 MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.7.0] /home/nicholas/.gradle/caches/8.13/transforms/97bb878a0481c4d247acdaadc9baf652/transformed/lifecycle-livedata-core-ktx-2.7.0/AndroidManifest.xml:5:5-44
 MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.7.0] /home/nicholas/.gradle/caches/8.13/transforms/97bb878a0481c4d247acdaadc9baf652/transformed/lifecycle-livedata-core-ktx-2.7.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-service:2.7.0] /home/nicholas/.gradle/caches/8.13/transforms/1fdb7202286ad5ff9419333c0eb18956/transformed/lifecycle-service-2.7.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-service:2.7.0] /home/nicholas/.gradle/caches/8.13/transforms/1fdb7202286ad5ff9419333c0eb18956/transformed/lifecycle-service-2.7.0/AndroidManifest.xml:5:5-44
 MERGED from [androidx.lifecycle:lifecycle-livedata:2.7.0] /home/nicholas/.gradle/caches/8.13/transforms/55d11539041d2f3e26267e0bb3eb1b66/transformed/lifecycle-livedata-2.7.0/AndroidManifest.xml:20:5-44
 MERGED from [androidx.lifecycle:lifecycle-livedata:2.7.0] /home/nicholas/.gradle/caches/8.13/transforms/55d11539041d2f3e26267e0bb3eb1b66/transformed/lifecycle-livedata-2.7.0/AndroidManifest.xml:20:5-44
 MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.7.0] /home/nicholas/.gradle/caches/8.13/transforms/c6d6a96139bcad1e8e61aa5eae70f6dc/transformed/lifecycle-livedata-core-2.7.0/AndroidManifest.xml:20:5-44
@@ -382,6 +412,10 @@ MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose:2.7.0] /home/nichola
 MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose:2.7.0] /home/nicholas/.gradle/caches/8.13/transforms/a3097296a7b9db69d9416371110ee047/transformed/lifecycle-viewmodel-compose-2.7.0/AndroidManifest.xml:5:5-44
 MERGED from [androidx.lifecycle:lifecycle-runtime-ktx:2.7.0] /home/nicholas/.gradle/caches/8.13/transforms/9e0f8662b9699a322bfc2281e72684fa/transformed/lifecycle-runtime-ktx-2.7.0/AndroidManifest.xml:20:5-44
 MERGED from [androidx.lifecycle:lifecycle-runtime-ktx:2.7.0] /home/nicholas/.gradle/caches/8.13/transforms/9e0f8662b9699a322bfc2281e72684fa/transformed/lifecycle-runtime-ktx-2.7.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.room:room-runtime:2.6.1] /home/nicholas/.gradle/caches/8.13/transforms/b5f366dff4b0d0267ff7f2553f75652d/transformed/room-runtime-2.6.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.room:room-runtime:2.6.1] /home/nicholas/.gradle/caches/8.13/transforms/b5f366dff4b0d0267ff7f2553f75652d/transformed/room-runtime-2.6.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.room:room-ktx:2.6.1] /home/nicholas/.gradle/caches/8.13/transforms/46d16e3f1694ee747e6729a7b47cf8b6/transformed/room-ktx-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.room:room-ktx:2.6.1] /home/nicholas/.gradle/caches/8.13/transforms/46d16e3f1694ee747e6729a7b47cf8b6/transformed/room-ktx-2.6.1/AndroidManifest.xml:20:5-44
 MERGED from [androidx.compose.runtime:runtime-saveable-android:1.6.1] /home/nicholas/.gradle/caches/8.13/transforms/c63893c8c126f2a07a05728d603b864a/transformed/runtime-saveable-release/AndroidManifest.xml:5:5-44
 MERGED from [androidx.compose.runtime:runtime-saveable-android:1.6.1] /home/nicholas/.gradle/caches/8.13/transforms/c63893c8c126f2a07a05728d603b864a/transformed/runtime-saveable-release/AndroidManifest.xml:5:5-44
 MERGED from [androidx.compose.runtime:runtime-android:1.6.1] /home/nicholas/.gradle/caches/8.13/transforms/a32f238833dda9469e9ae0e22b3d90fd/transformed/runtime-release/AndroidManifest.xml:5:5-44
@@ -418,22 +452,28 @@ MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /home/nichol
 MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /home/nicholas/.gradle/caches/8.13/transforms/e33f34ef350295c65ddd7074b317aa0d/transformed/customview-poolingcontainer-1.0.0/AndroidManifest.xml:20:5-21:38
 MERGED from [androidx.core:core-ktx:1.12.0] /home/nicholas/.gradle/caches/8.13/transforms/88cfb91c72d110b740cac63757cbda5e/transformed/core-ktx-1.12.0/AndroidManifest.xml:5:5-44
 MERGED from [androidx.core:core-ktx:1.12.0] /home/nicholas/.gradle/caches/8.13/transforms/88cfb91c72d110b740cac63757cbda5e/transformed/core-ktx-1.12.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-splashscreen:1.0.1] /home/nicholas/.gradle/caches/8.13/transforms/c19c180a6cda10cf469940a6fbf0f6dc/transformed/core-splashscreen-1.0.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.core:core-splashscreen:1.0.1] /home/nicholas/.gradle/caches/8.13/transforms/c19c180a6cda10cf469940a6fbf0f6dc/transformed/core-splashscreen-1.0.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.sqlite:sqlite-framework:2.4.0] /home/nicholas/.gradle/caches/8.13/transforms/66d9c84df6f7c6a01ebf25b2420425fb/transformed/sqlite-framework-2.4.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.sqlite:sqlite-framework:2.4.0] /home/nicholas/.gradle/caches/8.13/transforms/66d9c84df6f7c6a01ebf25b2420425fb/transformed/sqlite-framework-2.4.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.sqlite:sqlite:2.4.0] /home/nicholas/.gradle/caches/8.13/transforms/73243f1313600ff040bb2e71a728e3e3/transformed/sqlite-2.4.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.sqlite:sqlite:2.4.0] /home/nicholas/.gradle/caches/8.13/transforms/73243f1313600ff040bb2e71a728e3e3/transformed/sqlite-2.4.0/AndroidManifest.xml:20:5-44
 MERGED from [androidx.annotation:annotation-experimental:1.4.0] /home/nicholas/.gradle/caches/8.13/transforms/f4193560405c2ebef80d55538442a901/transformed/annotation-experimental-1.4.0/AndroidManifest.xml:5:5-44
 MERGED from [androidx.annotation:annotation-experimental:1.4.0] /home/nicholas/.gradle/caches/8.13/transforms/f4193560405c2ebef80d55538442a901/transformed/annotation-experimental-1.4.0/AndroidManifest.xml:5:5-44
 MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/nicholas/.gradle/caches/8.13/transforms/8825adf38f7602242ec96769aba6b147/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:20:5-22:41
 MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/nicholas/.gradle/caches/8.13/transforms/8825adf38f7602242ec96769aba6b147/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /home/nicholas/.gradle/caches/8.13/transforms/a75662663a3446fd96ae38708032220d/transformed/core-runtime-2.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /home/nicholas/.gradle/caches/8.13/transforms/a75662663a3446fd96ae38708032220d/transformed/core-runtime-2.2.0/AndroidManifest.xml:20:5-44
 MERGED from [com.google.firebase:firebase-components:17.1.5] /home/nicholas/.gradle/caches/8.13/transforms/9ea88b4f436168eec4960f3b3a6a1484/transformed/firebase-components-17.1.5/AndroidManifest.xml:18:5-44
 MERGED from [com.google.firebase:firebase-components:17.1.5] /home/nicholas/.gradle/caches/8.13/transforms/9ea88b4f436168eec4960f3b3a6a1484/transformed/firebase-components-17.1.5/AndroidManifest.xml:18:5-44
 MERGED from [androidx.interpolator:interpolator:1.0.0] /home/nicholas/.gradle/caches/8.13/transforms/1eeb328927f75d7c4e5d349672e752d8/transformed/interpolator-1.0.0/AndroidManifest.xml:20:5-44
 MERGED from [androidx.interpolator:interpolator:1.0.0] /home/nicholas/.gradle/caches/8.13/transforms/1eeb328927f75d7c4e5d349672e752d8/transformed/interpolator-1.0.0/AndroidManifest.xml:20:5-44
-MERGED from [androidx.arch.core:core-runtime:2.2.0] /home/nicholas/.gradle/caches/8.13/transforms/a75662663a3446fd96ae38708032220d/transformed/core-runtime-2.2.0/AndroidManifest.xml:20:5-44
-MERGED from [androidx.arch.core:core-runtime:2.2.0] /home/nicholas/.gradle/caches/8.13/transforms/a75662663a3446fd96ae38708032220d/transformed/core-runtime-2.2.0/AndroidManifest.xml:20:5-44
 MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/8.13/transforms/6449739443b92fd10aba99fe8cba88cc/transformed/profileinstaller-1.3.1/AndroidManifest.xml:21:5-44
 MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/8.13/transforms/6449739443b92fd10aba99fe8cba88cc/transformed/profileinstaller-1.3.1/AndroidManifest.xml:21:5-44
-MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] /home/nicholas/.gradle/caches/8.13/transforms/870f53e7b968d468e04c61ab154a131a/transformed/localbroadcastmanager-1.0.0/AndroidManifest.xml:20:5-44
-MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] /home/nicholas/.gradle/caches/8.13/transforms/870f53e7b968d468e04c61ab154a131a/transformed/localbroadcastmanager-1.0.0/AndroidManifest.xml:20:5-44
 MERGED from [androidx.startup:startup-runtime:1.1.1] /home/nicholas/.gradle/caches/8.13/transforms/82f75765967c43c87e800db7449504b9/transformed/startup-runtime-1.1.1/AndroidManifest.xml:21:5-23:41
 MERGED from [androidx.startup:startup-runtime:1.1.1] /home/nicholas/.gradle/caches/8.13/transforms/82f75765967c43c87e800db7449504b9/transformed/startup-runtime-1.1.1/AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] /home/nicholas/.gradle/caches/8.13/transforms/870f53e7b968d468e04c61ab154a131a/transformed/localbroadcastmanager-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] /home/nicholas/.gradle/caches/8.13/transforms/870f53e7b968d468e04c61ab154a131a/transformed/localbroadcastmanager-1.0.0/AndroidManifest.xml:20:5-44
 MERGED from [androidx.tracing:tracing:1.0.0] /home/nicholas/.gradle/caches/8.13/transforms/4001e2c723beb573382d85ea2bd26c9b/transformed/tracing-1.0.0/AndroidManifest.xml:20:5-22:41
 MERGED from [androidx.tracing:tracing:1.0.0] /home/nicholas/.gradle/caches/8.13/transforms/4001e2c723beb573382d85ea2bd26c9b/transformed/tracing-1.0.0/AndroidManifest.xml:20:5-22:41
 MERGED from [androidx.exifinterface:exifinterface:1.3.6] /home/nicholas/.gradle/caches/8.13/transforms/3368ac697bd11d067111ac3dc8dbfd28/transformed/exifinterface-1.3.6/AndroidManifest.xml:20:5-22:41
@@ -442,6 +482,10 @@ MERGED from [com.google.dagger:dagger-lint-aar:2.48] /home/nicholas/.gradle/cach
 MERGED from [com.google.dagger:dagger-lint-aar:2.48] /home/nicholas/.gradle/caches/8.13/transforms/f976c245b51de16b6e92efa43787135e/transformed/dagger-lint-aar-2.48/AndroidManifest.xml:18:3-42
 MERGED from [io.grpc:grpc-android:1.52.1] /home/nicholas/.gradle/caches/8.13/transforms/6f83fd7f76a8e11ddc9fa8da1911fa30/transformed/grpc-android-1.52.1/AndroidManifest.xml:5:5-7:41
 MERGED from [io.grpc:grpc-android:1.52.1] /home/nicholas/.gradle/caches/8.13/transforms/6f83fd7f76a8e11ddc9fa8da1911fa30/transformed/grpc-android-1.52.1/AndroidManifest.xml:5:5-7:41
+MERGED from [com.google.ai.edge.litert:litert:1.0.1] /home/nicholas/.gradle/caches/8.13/transforms/44729bb53b8f15400faf17246727a43c/transformed/litert-1.0.1/AndroidManifest.xml:6:5-7:38
+MERGED from [com.google.ai.edge.litert:litert:1.0.1] /home/nicholas/.gradle/caches/8.13/transforms/44729bb53b8f15400faf17246727a43c/transformed/litert-1.0.1/AndroidManifest.xml:6:5-7:38
+MERGED from [com.google.ai.edge.litert:litert-api:1.0.1] /home/nicholas/.gradle/caches/8.13/transforms/87461d608207cb872f6f635034ff3907/transformed/litert-api-1.0.1/AndroidManifest.xml:6:5-7:38
+MERGED from [com.google.ai.edge.litert:litert-api:1.0.1] /home/nicholas/.gradle/caches/8.13/transforms/87461d608207cb872f6f635034ff3907/transformed/litert-api-1.0.1/AndroidManifest.xml:6:5-7:38
 MERGED from [com.google.firebase:protolite-well-known-types:18.0.0] /home/nicholas/.gradle/caches/8.13/transforms/3fcb2724e4a5ebd78e999e77fe79c177/transformed/protolite-well-known-types-18.0.0/AndroidManifest.xml:7:5-9:41
 MERGED from [com.google.firebase:protolite-well-known-types:18.0.0] /home/nicholas/.gradle/caches/8.13/transforms/3fcb2724e4a5ebd78e999e77fe79c177/transformed/protolite-well-known-types-18.0.0/AndroidManifest.xml:7:5-9:41
 	tools:overrideLibrary
@@ -648,8 +692,22 @@ ADDED from [androidx.compose.ui:ui-test-manifest:1.6.1] /home/nicholas/.gradle/c
 		ADDED from [androidx.compose.ui:ui-test-manifest:1.6.1] /home/nicholas/.gradle/caches/8.13/transforms/cd1147a83461b7dd3054c3063f2b9342/transformed/ui-test-manifest-1.6.1/AndroidManifest.xml:25:13-36
 	android:name
 		ADDED from [androidx.compose.ui:ui-test-manifest:1.6.1] /home/nicholas/.gradle/caches/8.13/transforms/cd1147a83461b7dd3054c3063f2b9342/transformed/ui-test-manifest-1.6.1/AndroidManifest.xml:24:13-63
+uses-permission#android.permission.WAKE_LOCK
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:23:5-68
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:23:22-65
+uses-permission#android.permission.RECEIVE_BOOT_COMPLETED
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:25:5-81
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:25:22-78
+uses-permission#android.permission.FOREGROUND_SERVICE
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:26:5-77
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:26:22-74
 provider#androidx.startup.InitializationProvider
-ADDED from [androidx.emoji2:emoji2:1.3.0] /home/nicholas/.gradle/caches/8.13/transforms/137d4e25a73f5d93b06f53c5120c0297/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:29:9-37:20
+MERGED from [androidx.emoji2:emoji2:1.3.0] /home/nicholas/.gradle/caches/8.13/transforms/137d4e25a73f5d93b06f53c5120c0297/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.emoji2:emoji2:1.3.0] /home/nicholas/.gradle/caches/8.13/transforms/137d4e25a73f5d93b06f53c5120c0297/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
 MERGED from [androidx.lifecycle:lifecycle-process:2.7.0] /home/nicholas/.gradle/caches/8.13/transforms/3999bb2870a49c93ff89aa09c6c0d5c8/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:24:9-32:20
 MERGED from [androidx.lifecycle:lifecycle-process:2.7.0] /home/nicholas/.gradle/caches/8.13/transforms/3999bb2870a49c93ff89aa09c6c0d5c8/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:24:9-32:20
 MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.gradle/caches/8.13/transforms/6449739443b92fd10aba99fe8cba88cc/transformed/profileinstaller-1.3.1/AndroidManifest.xml:24:9-32:20
@@ -657,13 +715,221 @@ MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] /home/nicholas/.g
 MERGED from [androidx.startup:startup-runtime:1.1.1] /home/nicholas/.gradle/caches/8.13/transforms/82f75765967c43c87e800db7449504b9/transformed/startup-runtime-1.1.1/AndroidManifest.xml:26:9-30:34
 MERGED from [androidx.startup:startup-runtime:1.1.1] /home/nicholas/.gradle/caches/8.13/transforms/82f75765967c43c87e800db7449504b9/transformed/startup-runtime-1.1.1/AndroidManifest.xml:26:9-30:34
 	tools:node
-		ADDED from [androidx.emoji2:emoji2:1.3.0] /home/nicholas/.gradle/caches/8.13/transforms/137d4e25a73f5d93b06f53c5120c0297/transformed/emoji2-1.3.0/AndroidManifest.xml:28:13-31
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:33:13-31
 	android:authorities
-		ADDED from [androidx.emoji2:emoji2:1.3.0] /home/nicholas/.gradle/caches/8.13/transforms/137d4e25a73f5d93b06f53c5120c0297/transformed/emoji2-1.3.0/AndroidManifest.xml:26:13-68
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:31:13-68
 	android:exported
-		ADDED from [androidx.emoji2:emoji2:1.3.0] /home/nicholas/.gradle/caches/8.13/transforms/137d4e25a73f5d93b06f53c5120c0297/transformed/emoji2-1.3.0/AndroidManifest.xml:27:13-37
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:32:13-37
 	android:name
-		ADDED from [androidx.emoji2:emoji2:1.3.0] /home/nicholas/.gradle/caches/8.13/transforms/137d4e25a73f5d93b06f53c5120c0297/transformed/emoji2-1.3.0/AndroidManifest.xml:25:13-67
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:30:13-67
+meta-data#androidx.work.WorkManagerInitializer
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:34:13-36:52
+	android:value
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:36:17-49
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:35:17-68
+service#androidx.work.impl.background.systemalarm.SystemAlarmService
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:39:9-45:35
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:42:13-72
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:43:13-37
+	tools:ignore
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:44:13-60
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:45:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:41:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:40:13-88
+service#androidx.work.impl.background.systemjob.SystemJobService
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:46:9-52:35
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:49:13-70
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:50:13-36
+	android:permission
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:51:13-69
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:52:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:48:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:47:13-84
+service#androidx.work.impl.foreground.SystemForegroundService
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:53:9-59:35
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:56:13-77
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:57:13-37
+	tools:ignore
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:58:13-60
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:59:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:55:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:54:13-81
+receiver#androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:61:9-66:35
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:64:13-35
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:65:13-37
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:66:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:63:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:62:13-88
+receiver#androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:67:9-77:20
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:70:13-36
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:71:13-37
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:72:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:69:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:68:13-106
+intent-filter#action:name:android.intent.action.ACTION_POWER_CONNECTED+action:name:android.intent.action.ACTION_POWER_DISCONNECTED
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:73:13-76:29
+action#android.intent.action.ACTION_POWER_CONNECTED
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:74:17-87
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:74:25-84
+action#android.intent.action.ACTION_POWER_DISCONNECTED
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:75:17-90
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:75:25-87
+receiver#androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:78:9-88:20
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:81:13-36
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:82:13-37
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:83:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:80:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:79:13-104
+intent-filter#action:name:android.intent.action.BATTERY_LOW+action:name:android.intent.action.BATTERY_OKAY
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:84:13-87:29
+action#android.intent.action.BATTERY_OKAY
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:85:17-77
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:85:25-74
+action#android.intent.action.BATTERY_LOW
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:86:17-76
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:86:25-73
+receiver#androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:89:9-99:20
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:92:13-36
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:93:13-37
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:94:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:91:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:90:13-104
+intent-filter#action:name:android.intent.action.DEVICE_STORAGE_LOW+action:name:android.intent.action.DEVICE_STORAGE_OK
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:95:13-98:29
+action#android.intent.action.DEVICE_STORAGE_LOW
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:96:17-83
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:96:25-80
+action#android.intent.action.DEVICE_STORAGE_OK
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:97:17-82
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:97:25-79
+receiver#androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:100:9-109:20
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:103:13-36
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:104:13-37
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:105:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:102:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:101:13-103
+intent-filter#action:name:android.net.conn.CONNECTIVITY_CHANGE
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:106:13-108:29
+action#android.net.conn.CONNECTIVITY_CHANGE
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:107:17-79
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:107:25-76
+receiver#androidx.work.impl.background.systemalarm.RescheduleReceiver
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:110:9-121:20
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:113:13-36
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:114:13-37
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:115:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:112:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:111:13-88
+intent-filter#action:name:android.intent.action.BOOT_COMPLETED+action:name:android.intent.action.TIMEZONE_CHANGED+action:name:android.intent.action.TIME_SET
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:116:13-120:29
+action#android.intent.action.BOOT_COMPLETED
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:117:17-79
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:117:25-76
+action#android.intent.action.TIME_SET
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:118:17-73
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:118:25-70
+action#android.intent.action.TIMEZONE_CHANGED
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:119:17-81
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:119:25-78
+receiver#androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:122:9-131:20
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:125:13-72
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:126:13-37
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:127:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:124:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:123:13-99
+intent-filter#action:name:androidx.work.impl.background.systemalarm.UpdateProxies
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:128:13-130:29
+action#androidx.work.impl.background.systemalarm.UpdateProxies
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:129:17-98
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:129:25-95
+receiver#androidx.work.impl.diagnostics.DiagnosticsReceiver
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:132:9-142:20
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:135:13-35
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:136:13-36
+	android:permission
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:137:13-57
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:138:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:134:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:133:13-78
+intent-filter#action:name:androidx.work.diagnostics.REQUEST_DIAGNOSTICS
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:139:13-141:29
+action#androidx.work.diagnostics.REQUEST_DIAGNOSTICS
+ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:140:17-88
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/nicholas/.gradle/caches/8.13/transforms/58fb01518a09021be846b38f6cf3deb6/transformed/work-runtime-2.9.0/AndroidManifest.xml:140:25-85
 meta-data#androidx.emoji2.text.EmojiCompatInitializer
 ADDED from [androidx.emoji2:emoji2:1.3.0] /home/nicholas/.gradle/caches/8.13/transforms/137d4e25a73f5d93b06f53c5120c0297/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
 	android:value
@@ -676,6 +942,16 @@ ADDED from [androidx.lifecycle:lifecycle-process:2.7.0] /home/nicholas/.gradle/c
 		ADDED from [androidx.lifecycle:lifecycle-process:2.7.0] /home/nicholas/.gradle/caches/8.13/transforms/3999bb2870a49c93ff89aa09c6c0d5c8/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:31:17-49
 	android:name
 		ADDED from [androidx.lifecycle:lifecycle-process:2.7.0] /home/nicholas/.gradle/caches/8.13/transforms/3999bb2870a49c93ff89aa09c6c0d5c8/transformed/lifecycle-process-2.7.0/AndroidManifest.xml:30:17-78
+service#androidx.room.MultiInstanceInvalidationService
+ADDED from [androidx.room:room-runtime:2.6.1] /home/nicholas/.gradle/caches/8.13/transforms/b5f366dff4b0d0267ff7f2553f75652d/transformed/room-runtime-2.6.1/AndroidManifest.xml:24:9-28:63
+	android:exported
+		ADDED from [androidx.room:room-runtime:2.6.1] /home/nicholas/.gradle/caches/8.13/transforms/b5f366dff4b0d0267ff7f2553f75652d/transformed/room-runtime-2.6.1/AndroidManifest.xml:27:13-37
+	tools:ignore
+		ADDED from [androidx.room:room-runtime:2.6.1] /home/nicholas/.gradle/caches/8.13/transforms/b5f366dff4b0d0267ff7f2553f75652d/transformed/room-runtime-2.6.1/AndroidManifest.xml:28:13-60
+	android:directBootAware
+		ADDED from [androidx.room:room-runtime:2.6.1] /home/nicholas/.gradle/caches/8.13/transforms/b5f366dff4b0d0267ff7f2553f75652d/transformed/room-runtime-2.6.1/AndroidManifest.xml:26:13-43
+	android:name
+		ADDED from [androidx.room:room-runtime:2.6.1] /home/nicholas/.gradle/caches/8.13/transforms/b5f366dff4b0d0267ff7f2553f75652d/transformed/room-runtime-2.6.1/AndroidManifest.xml:25:13-74
 meta-data#com.google.android.gms.version
 ADDED from [com.google.android.gms:play-services-basement:18.2.0] /home/nicholas/.gradle/caches/8.13/transforms/2a8932f2148e102eb4ade2c4f1b796b2/transformed/play-services-basement-18.2.0/AndroidManifest.xml:21:9-23:69
 	android:value

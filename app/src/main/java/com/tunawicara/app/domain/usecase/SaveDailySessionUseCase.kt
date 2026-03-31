@@ -34,7 +34,9 @@ class SaveDailySessionUseCase @Inject constructor(
                 WordResultFirestore(
                     targetWord = wordResult.targetWord,
                     recognizedWord = wordResult.recognizedWord,
-                    score = wordResult.score
+                    score = wordResult.score,
+                    tfliteWord = wordResult.tfliteWord,
+                    tfliteScore = wordResult.tfliteScore
                 )
             }
         )

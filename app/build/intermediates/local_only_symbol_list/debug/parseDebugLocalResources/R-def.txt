@@ -1,9 +1,11 @@
 R_DEF: Internal format may change without notice
 local
 color black
+color splash_background
 color white
 drawable ic_launcher_background
 drawable ic_launcher_foreground
+drawable logo_terapi_wicara
 drawable puzzleimage_2
 drawable puzzleimage_3
 drawable puzzleimage_4
@@ -39,5 +41,6 @@ string retry
 string start_recording
 string stop_recording
 style Theme.TunaWicara
+style Theme.TunaWicara.Splash
 xml backup_rules
 xml data_extraction_rules

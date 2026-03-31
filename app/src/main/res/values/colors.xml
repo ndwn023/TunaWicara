@@ -2,4 +2,6 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <!-- Splash screen background color - blue to match logo gradient -->
+    <color name="splash_background">#80D0E8</color>
 </resources>

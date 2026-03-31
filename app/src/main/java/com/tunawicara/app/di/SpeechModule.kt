@@ -17,4 +17,7 @@ abstract class SpeechModule {
     abstract fun bindSpeechRepository(
         speechRepositoryImpl: SpeechRepositoryImpl
     ): SpeechRepository
+
+    // Note: SpeechClassifier is @Singleton @Inject constructor, so Hilt provides it automatically.
+    // No explicit @Provides needed here.
 }

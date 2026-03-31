@@ -147,6 +147,7 @@ fun BottomNavigationBar(
         color = Color.White,
         shadowElevation = 8.dp
     ) {
+        Column(modifier = Modifier.navigationBarsPadding()) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -222,6 +223,7 @@ fun BottomNavigationBar(
                 }
             )
         }
+        } // end Column
     }
 }
 

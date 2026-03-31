@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="black">#FF000000</color>
+    <color name="splash_background">#80D0E8</color>
     <color name="white">#FFFFFFFF</color>
     <string name="app_name">Tuna Wicara</string>
     <string name="default_web_client_id" translatable="false">281337225766-9m5a3e6f0c6ama91lglcs8ddm2om8tn5.apps.googleusercontent.com</string>
@@ -28,4 +29,14 @@
     <string name="start_recording">Mulai Rekam</string>
     <string name="stop_recording">Hentikan Rekam</string>
     <style name="Theme.TunaWicara" parent="android:Theme.Material.Light.NoActionBar"/>
+    <style name="Theme.TunaWicara.Splash" parent="Theme.SplashScreen">
+        
+        <item name="windowSplashScreenBackground">#80D0E8</item>
+        
+        <item name="windowSplashScreenAnimatedIcon">@drawable/logo_terapi_wicara</item>
+        
+        <item name="windowSplashScreenIconBackgroundColor">#80D0E8</item>
+        
+        <item name="postSplashScreenTheme">@style/Theme.TunaWicara</item>
+    </style>
 </resources>

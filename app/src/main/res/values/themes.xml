@@ -1,4 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.TunaWicara" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <!-- Splash Screen Theme using Android 12 SplashScreen API -->
+    <style name="Theme.TunaWicara.Splash" parent="Theme.SplashScreen">
+        <!-- Background color matching the logo's blue gradient -->
+        <item name="windowSplashScreenBackground">#80D0E8</item>
+        <!-- The brand logo as splash icon -->
+        <item name="windowSplashScreenAnimatedIcon">@drawable/logo_terapi_wicara</item>
+        <!-- Icon background circle (transparent so logo shows fully) -->
+        <item name="windowSplashScreenIconBackgroundColor">#80D0E8</item>
+        <!-- Theme to transfer to after splash -->
+        <item name="postSplashScreenTheme">@style/Theme.TunaWicara</item>
+    </style>
 </resources>

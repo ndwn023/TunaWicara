@@ -1,6 +1,7 @@
 package com.tunawicara.app
 
 import android.app.Application
+import com.tunawicara.app.data.sync.SessionSyncWorker
 import dagger.hilt.android.HiltAndroidApp
 
 /**
@@ -8,4 +9,10 @@ import dagger.hilt.android.HiltAndroidApp
  * Annotated with @HiltAndroidApp to enable Hilt dependency injection
  */
 @HiltAndroidApp
-class SpeechTherapyApplication : Application()
+class SpeechTherapyApplication : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        // Saat app dibuka, coba sync sesi yang belum ter-upload (misal dari sesi offline sebelumnya)
+        SessionSyncWorker.schedule(this)
+    }
+}

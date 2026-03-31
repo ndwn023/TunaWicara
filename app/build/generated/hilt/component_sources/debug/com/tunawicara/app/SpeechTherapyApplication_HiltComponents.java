@@ -1,12 +1,15 @@
 package com.tunawicara.app;
 
+import com.tunawicara.app.data.sync.SessionSyncWorker;
 import com.tunawicara.app.di.AppModule;
+import com.tunawicara.app.di.DatabaseModule;
 import com.tunawicara.app.di.FirebaseModule;
 import com.tunawicara.app.di.PuzzleRewardModule;
 import com.tunawicara.app.di.SpeechModule;
 import com.tunawicara.app.presentation.auth.AuthViewModel_HiltModules;
 import com.tunawicara.app.presentation.exercise.SpeechPracticeViewModel_HiltModules;
 import com.tunawicara.app.presentation.home.HomeViewModel_HiltModules;
+import com.tunawicara.app.presentation.laporan.LaporanViewModel_HiltModules;
 import com.tunawicara.app.presentation.latihan.LatihanViewModel_HiltModules;
 import com.tunawicara.app.presentation.profil.ProfilViewModel_HiltModules;
 import com.tunawicara.app.presentation.trofi.PuzzleRewardViewModelWrapper_HiltModules;
@@ -135,6 +138,7 @@ public final class SpeechTherapyApplication_HiltComponents {
       modules = {
           AppModule.class,
           ApplicationContextModule.class,
+          DatabaseModule.class,
           FirebaseModule.class,
           HiltWrapper_FragmentGetContextFix_FragmentGetContextFixModule.class,
           PuzzleRewardModule.class,
@@ -145,6 +149,7 @@ public final class SpeechTherapyApplication_HiltComponents {
   )
   @Singleton
   public abstract static class SingletonC implements SpeechTherapyApplication_GeneratedInjector,
+      SessionSyncWorker.SyncEntryPoint,
       FragmentGetContextFix.FragmentGetContextFixEntryPoint,
       HiltWrapper_ActivityRetainedComponentManager_ActivityRetainedComponentBuilderEntryPoint,
       ServiceComponentManager.ServiceComponentBuilderEntryPoint,
@@ -166,6 +171,7 @@ public final class SpeechTherapyApplication_HiltComponents {
           AuthViewModel_HiltModules.KeyModule.class,
           HiltWrapper_ActivityRetainedComponentManager_LifecycleModule.class,
           HomeViewModel_HiltModules.KeyModule.class,
+          LaporanViewModel_HiltModules.KeyModule.class,
           LatihanViewModel_HiltModules.KeyModule.class,
           ProfilViewModel_HiltModules.KeyModule.class,
           PuzzleRewardViewModelWrapper_HiltModules.KeyModule.class,
@@ -210,6 +216,7 @@ public final class SpeechTherapyApplication_HiltComponents {
           AuthViewModel_HiltModules.BindsModule.class,
           HiltWrapper_HiltViewModelFactory_ViewModelModule.class,
           HomeViewModel_HiltModules.BindsModule.class,
+          LaporanViewModel_HiltModules.BindsModule.class,
           LatihanViewModel_HiltModules.BindsModule.class,
           ProfilViewModel_HiltModules.BindsModule.class,
           PuzzleRewardViewModelWrapper_HiltModules.BindsModule.class,

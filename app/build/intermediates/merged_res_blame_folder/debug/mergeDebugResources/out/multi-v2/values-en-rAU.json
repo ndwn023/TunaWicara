@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.tunawicara.app-mergeDebugResources-65:/values-en-rAU/values-en-rAU.xml",
+            "outputFile": "com.tunawicara.app-mergeDebugResources-73:/values-en-rAU/values-en-rAU.xml",
             "map": [
                 {
                     "source": "/home/nicholas/.gradle/caches/8.13/transforms/f12f597839bc5141a130afda68518703/transformed/material3-release/res/values-en-rAU/values-en-rAU.xml",

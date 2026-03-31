@@ -38,23 +38,26 @@ val ButtonRed = Color(0xFFFFB4B4)
 val ButtonYellow = Color(0xFFFFEBAF)
 val TextDark = Color(0xFF333333)
 
+private val ModelBlue = Color(0xFF3F51B5)
+private val ModelBlueLight = Color(0xFFE8EAF6)
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SpeechPracticeScreen(
     viewModel: SpeechPracticeViewModel = hiltViewModel(),
     onNavigateBack: () -> Unit
 ) {
-    val isRecording by viewModel.isRecording.collectAsState()
+    val isUnifiedRecording by viewModel.isUnifiedRecording.collectAsState()
     val recognizedText by viewModel.recognizedText.collectAsState()
     val targetText by viewModel.targetText.collectAsState()
     val analysisResult by viewModel.analysisResult.collectAsState()
+    val modelResult by viewModel.modelResult.collectAsState()
+    val modelError by viewModel.modelError.collectAsState()
 
-    val permissionLauncher = rememberLauncherForActivityResult(
+    val unifiedPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
     ) { isGranted ->
-        if (isGranted) {
-            viewModel.toggleRecording()
-        }
+        if (isGranted) viewModel.toggleUnifiedRecording()
     }
 
     Scaffold(
@@ -130,14 +133,13 @@ fun SpeechPracticeScreen(
                     shape = RoundedCornerShape(16.dp),
                     colors = CardDefaults.cardColors(containerColor = Color.White)
                 ) {
-                     // Using a placeholder or the banana image from LatihanScreen example
-                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                         AsyncImage(
-                             model = "https://img.freepik.com/free-vector/banana-fruit-cartoon-vector-icon-illustration-food-nature-icon-concept-isolated-flat_138676-13651.jpg", // Banana example
-                             contentDescription = targetText,
-                             modifier = Modifier.padding(16.dp)
-                         )
-                     }
+                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        AsyncImage(
+                            model = "https://img.freepik.com/free-vector/banana-fruit-cartoon-vector-icon-illustration-food-nature-icon-concept-isolated-flat_138676-13651.jpg",
+                            contentDescription = targetText,
+                            modifier = Modifier.padding(16.dp)
+                        )
+                    }
                 }
 
                 Spacer(modifier = Modifier.height(24.dp))
@@ -163,49 +165,55 @@ fun SpeechPracticeScreen(
                         color = TextDark
                     )
                 }
-                
+
                 Spacer(modifier = Modifier.height(16.dp))
-                
-                if (isRecording) {
-                    Text(
-                        text = "Mendengarkan...",
+
+                when {
+                    isUnifiedRecording -> Text(
+                        text = "Mendengarkan... (ucapkan kata dengan jelas)",
                         color = Color.Red,
                         style = MaterialTheme.typography.bodyLarge
                     )
-                } else if (recognizedText.isNotEmpty() && analysisResult == null) {
-                     // Show intermediate text before full analysis result logic triggers (if async)
-                     Text(
+                    recognizedText.isNotEmpty() && analysisResult == null -> Text(
                         text = "Terdengar: \"$recognizedText\"",
                         color = Color.Gray,
                         style = MaterialTheme.typography.bodyMedium
-                     )
+                    )
+                }
+
+                modelError?.let {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = it,
+                        color = Color.Red,
+                        style = MaterialTheme.typography.bodySmall,
+                        textAlign = TextAlign.Center
+                    )
                 }
 
                 Spacer(modifier = Modifier.weight(1f))
 
-                // Control Buttons
+                // ── Unified recording button (STT + TFLite simultaneously) ───
                 Button(
-                    onClick = {
-                        viewModel.toggleRecording()
-                    },
+                    onClick = { unifiedPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO) },
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(56.dp)
                         .shadow(4.dp, RoundedCornerShape(28.dp)),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = if (isRecording) ButtonRed else ButtonGreen,
+                        containerColor = if (isUnifiedRecording) ButtonRed else ButtonGreen,
                         contentColor = TextDark
                     ),
                     shape = RoundedCornerShape(28.dp)
                 ) {
                     Icon(
-                        imageVector = if (isRecording) Icons.Default.Stop else Icons.Default.Mic,
-                        contentDescription = if (isRecording) "Stop" else "Mulai Rekam"
+                        imageVector = if (isUnifiedRecording) Icons.Default.Stop else Icons.Default.Mic,
+                        contentDescription = null
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = if (isRecording) "Berhenti Rekam" else "Mulai Rekam",
-                        fontSize = 18.sp,
+                        text = if (isUnifiedRecording) "Berhenti" else "Rekam & Analisis",
+                        fontSize = 16.sp,
                         fontWeight = FontWeight.Bold
                     )
                 }
@@ -213,14 +221,13 @@ fun SpeechPracticeScreen(
                 Spacer(modifier = Modifier.height(32.dp))
             }
 
-            // Analysis Result Dialog
-            analysisResult?.let { result ->
+            // ── Result dialog (shows when either or both results are available) ──
+            if (analysisResult != null || modelResult != null) {
                 AnalysisResultDialog(
-                    result = result,
+                    result = analysisResult,
+                    modelResult = modelResult,
                     onDismiss = { viewModel.dismissResult() },
-                    onRetry = {
-                        viewModel.dismissResult()
-                    }
+                    onRetry = { viewModel.dismissResult() }
                 )
             }
         }
@@ -229,7 +236,8 @@ fun SpeechPracticeScreen(
 
 @Composable
 fun AnalysisResultDialog(
-    result: SpeechAnalysisResult,
+    result: SpeechAnalysisResult?,
+    modelResult: Pair<String, Float>?,
     onDismiss: () -> Unit,
     onRetry: () -> Unit
 ) {
@@ -242,7 +250,9 @@ fun AnalysisResultDialog(
             colors = CardDefaults.cardColors(containerColor = Color.White)
         ) {
             Column(
-                modifier = Modifier.padding(24.dp),
+                modifier = Modifier
+                    .padding(24.dp)
+                    .verticalScroll(rememberScrollState()),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
@@ -251,57 +261,145 @@ fun AnalysisResultDialog(
                     fontWeight = FontWeight.Bold,
                     color = TextDark
                 )
-                
+
+                // ── Google STT section ────────────────────────────────────────
+                result?.let {
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    Text(
+                        text = "Google Speech-to-Text",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = Color.Gray
+                    )
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceEvenly
+                    ) {
+                        ScoreItem(label = "Akurasi", score = it.accuracy, color = Color(0xFF4CAF50))
+                        ScoreItem(label = "Kejelasan", score = it.clarity, color = Color(0xFF2196F3))
+                    }
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    CircularScore(score = it.overallScore)
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    Text(
+                        text = it.feedback,
+                        textAlign = TextAlign.Center,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = TextDark
+                    )
+
+                    Spacer(modifier = Modifier.height(4.dp))
+
+                    Text(
+                        text = "Terdengar: \"${it.recognizedText}\"",
+                        textAlign = TextAlign.Center,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Color.Gray
+                    )
+                }
+
+                // ── Divider between sections ──────────────────────────────────
+                if (result != null && modelResult != null) {
+                    Spacer(modifier = Modifier.height(20.dp))
+                    HorizontalDivider(color = Color(0xFFEEEEEE))
+                }
+
+                // ── TFLite model section ──────────────────────────────────────
+                modelResult?.let { (label, confidence) ->
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    Text(
+                        text = "Model TFLite (Offline)",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = Color.Gray
+                    )
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = CardDefaults.cardColors(containerColor = ModelBlueLight)
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 20.dp, vertical = 14.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column {
+                                Text(
+                                    text = "Terklasifikasi sebagai",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = Color.Gray
+                                )
+                                Text(
+                                    text = label,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = ModelBlue
+                                )
+                            }
+                            Column(horizontalAlignment = Alignment.End) {
+                                Text(
+                                    text = "Keyakinan",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = Color.Gray
+                                )
+                                Text(
+                                    text = "${(confidence * 100).toInt()}%",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = ModelBlue
+                                )
+                            }
+                        }
+                    }
+
+                    // Confidence progress bar
+                    Spacer(modifier = Modifier.height(8.dp))
+                    LinearProgressIndicator(
+                        progress = { confidence },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(6.dp)
+                            .clip(RoundedCornerShape(3.dp)),
+                        color = ModelBlue,
+                        trackColor = ModelBlueLight
+                    )
+                }
+
                 Spacer(modifier = Modifier.height(24.dp))
-                
-                // Score Cards
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceEvenly
-                ) {
-                    ScoreItem(label = "Akurasi", score = result.accuracy, color = Color(0xFF4CAF50))
-                    ScoreItem(label = "Kejelasan", score = result.clarity, color = Color(0xFF2196F3))
-                }
-                
-                Spacer(modifier = Modifier.height(24.dp))
-                
-                // Overall Score
-                CircularScore(score = result.overallScore)
-                
-                Spacer(modifier = Modifier.height(16.dp))
-                
-                Text(
-                    text = result.feedback,
-                    textAlign = TextAlign.Center,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = TextDark
-                )
-                
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = "Anda mengucapkan: \"${result.recognizedText}\"",
-                    textAlign = TextAlign.Center,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = Color.Gray
-                )
-
-                Spacer(modifier = Modifier.height(24.dp))
-
-                Row(
-                   modifier = Modifier.fillMaxWidth(),
-                   horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Button(
                         onClick = onRetry,
                         modifier = Modifier.weight(1f),
-                        colors = ButtonDefaults.buttonColors(containerColor = ButtonYellow, contentColor = TextDark)
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = ButtonYellow,
+                            contentColor = TextDark
+                        )
                     ) {
                         Text("Rekam Ulang")
                     }
                     Button(
-                        onClick = onDismiss, // Or Navigate Next
+                        onClick = onDismiss,
                         modifier = Modifier.weight(1f),
-                        colors = ButtonDefaults.buttonColors(containerColor = HeaderBlue, contentColor = Color.White)
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = HeaderBlue,
+                            contentColor = Color.White
+                        )
                     ) {
                         Text("Lanjut")
                     }
@@ -345,15 +443,15 @@ fun CircularScore(score: Int) {
         )
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
-                text = "${score}",
+                text = "$score",
                 fontSize = 32.sp,
                 fontWeight = FontWeight.Bold,
                 color = TextDark
             )
             Text(
-               text = "Overall",
-               fontSize = 12.sp,
-               color = Color.Gray
+                text = "Overall",
+                fontSize = 12.sp,
+                color = Color.Gray
             )
         }
     }

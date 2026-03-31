@@ -11,17 +11,23 @@ import com.tunawicara.app.domain.repository.PuzzleRewardRepository
 import com.tunawicara.app.domain.usecase.GetMateriWithProgressUseCase
 import com.tunawicara.app.domain.usecase.MateriWithProgress
 import com.tunawicara.app.domain.usecase.AnalyzeSpeechUseCase
+import com.tunawicara.app.domain.usecase.ClassifyAudioUseCase
+import com.tunawicara.app.domain.usecase.RecognizeSpeechFromFileUseCase
 import com.tunawicara.app.domain.usecase.RecordSpeechUseCase
+import com.tunawicara.app.domain.usecase.SaveTestingResultUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withTimeout
 import java.time.LocalDate
 import javax.inject.Inject
 import kotlin.random.Random
@@ -35,7 +41,10 @@ class LatihanViewModel @Inject constructor(
     private val firebaseAuth: FirebaseAuth,
     private val puzzleRewardRepository: PuzzleRewardRepository,
     private val analyzeSpeechUseCase: AnalyzeSpeechUseCase,
+    private val classifyAudioUseCase: ClassifyAudioUseCase,
+    private val recognizeSpeechFromFileUseCase: RecognizeSpeechFromFileUseCase,
     private val recordSpeechUseCase: RecordSpeechUseCase,
+    private val saveTestingResultUseCase: SaveTestingResultUseCase,
     private val saveDailySessionUseCase: com.tunawicara.app.domain.usecase.SaveDailySessionUseCase,
     private val getMasteredWordsUseCase: com.tunawicara.app.domain.usecase.GetMasteredWordsUseCase,
     private val textToSpeechManager: com.tunawicara.app.data.audio.TextToSpeechManager
@@ -44,11 +53,22 @@ class LatihanViewModel @Inject constructor(
     private val _uiState = MutableStateFlow<LatihanState>(LatihanState.Loading)
     val uiState: StateFlow<LatihanState> = _uiState.asStateFlow()
 
-    // Manual recording state tracking (since AudioRecorder is disabled)
+    // ── Recording phase: tracks whether user is on recording 1 (TFLite) or 2 (STT) ──
+    enum class RecordingPhase { PHASE_1_TFLITE, PHASE_2_STT, DONE }
+    private val _recordingPhase = MutableStateFlow(RecordingPhase.PHASE_1_TFLITE)
+    val recordingPhase: StateFlow<RecordingPhase> = _recordingPhase.asStateFlow()
+
+    // Temporary storage for TFLite result from Phase 1, used when Phase 2 completes
+    private var phase1TfliteLabel: String = ""
+    private var phase1TfliteConfidence: Float = 0f
+    private var phase1TfliteScore: Int = 0
+    private var phase1WavPath: String? = null
+
+    // Manual recording state tracking
     private val _isRecording = MutableStateFlow(false)
     val isRecording: StateFlow<Boolean> = _isRecording.asStateFlow()
     
-    // Fake recording duration (since AudioRecorder is disabled)
+    // Recording duration
     private val _recordingDuration = MutableStateFlow(0L)
     val recordingDuration: StateFlow<Long> = _recordingDuration.asStateFlow()
     
@@ -58,20 +78,37 @@ class LatihanViewModel @Inject constructor(
     private val _lastRecordedFilePath = MutableStateFlow<String?>(null)
     val lastRecordedFilePath: StateFlow<String?> = _lastRecordedFilePath.asStateFlow()
     
-    // Similarity Score State (percentage 0-100, null if not calculated yet)
+    // Similarity Score State — from TFLite (Phase 1)
     private val _similarityScore = MutableStateFlow<Int?>(null)
     val similarityScore: StateFlow<Int?> = _similarityScore.asStateFlow()
-    
-    // Recognized Text State
+
+    // Full speech analysis result from TFLite (accuracy, clarity, feedback)
+    private val _speechAnalysisResult = MutableStateFlow<com.tunawicara.app.domain.model.SpeechAnalysisResult?>(null)
+    val speechAnalysisResult: StateFlow<com.tunawicara.app.domain.model.SpeechAnalysisResult?> = _speechAnalysisResult.asStateFlow()
+
+    // Google/Vosk STT transcript and analysis result — from Phase 2
+    private val _sttTranscript = MutableStateFlow<String?>(null)
+    val sttTranscript: StateFlow<String?> = _sttTranscript.asStateFlow()
+
+    private val _sttAnalysisResult = MutableStateFlow<com.tunawicara.app.domain.model.SpeechAnalysisResult?>(null)
+    val sttAnalysisResult: StateFlow<com.tunawicara.app.domain.model.SpeechAnalysisResult?> = _sttAnalysisResult.asStateFlow()
+
+    // Recognized Text State (dari TFLite Phase 1)
     private val _recognizedText = MutableStateFlow<String?>(null)
     val recognizedText: StateFlow<String?> = _recognizedText.asStateFlow()
+
+    // Status text untuk Phase 2 STT (saat menganalisis rekaman 2)
+    private val _phase2StatusText = MutableStateFlow<String?>(null)
+    val phase2StatusText: StateFlow<String?> = _phase2StatusText.asStateFlow()
     
-    // Result dialog state - show results before auto-advancing
+    // Result dialog state - show results after BOTH recordings done
     private val _showResultDialog = MutableStateFlow(false)
     val showResultDialog: StateFlow<Boolean> = _showResultDialog.asStateFlow()
     
-    // Session tracking for one-attempt feature
+    // Session tracking
     private val _sessionResults = mutableListOf<com.tunawicara.app.data.model.WordResult>()
+    // Hasil kata saat ini — di-commit ke _sessionResults hanya saat user tekan "Lanjut"
+    private var pendingWordResult: com.tunawicara.app.data.model.WordResult? = null
     private val _sessionReport = MutableStateFlow<com.tunawicara.app.data.model.SessionReport?>(null)
     val sessionReport: StateFlow<com.tunawicara.app.data.model.SessionReport?> = _sessionReport.asStateFlow()
     
@@ -308,15 +345,24 @@ class LatihanViewModel @Inject constructor(
     }
 
     private suspend fun startRecording() {
-        recognizedTextBuilder.clear()
-        _similarityScore.value = null
-        _recognizedText.value = "Mendengarkan..."
-        
-        // Set recording state manually
+        val phase = _recordingPhase.value
+
+        // Hanya clear state yang relevan untuk fase ini
+        if (phase == RecordingPhase.PHASE_1_TFLITE) {
+            recognizedTextBuilder.clear()
+            _similarityScore.value = null
+            _speechAnalysisResult.value = null
+            _sttTranscript.value = null
+            _sttAnalysisResult.value = null
+            _phase2StatusText.value = null
+            _recognizedText.value = "🎙️ Merekam (Rekaman 1)..."
+        } else {
+            _phase2StatusText.value = "🎙️ Merekam (Rekaman 2)..."
+        }
+
         _isRecording.value = true
         _recordingDuration.value = 0L
-        
-        // Start duration counter
+
         durationJob?.cancel()
         durationJob = viewModelScope.launch {
             while (_isRecording.value) {
@@ -324,151 +370,231 @@ class LatihanViewModel @Inject constructor(
                 _recordingDuration.value += 100
             }
         }
-        
+
+        // Start Speech Recognition (VTT/STT)
         recordingJob = viewModelScope.launch {
-            try {
-                // Add timeout - 15 seconds
-                withTimeout(15000L) {
-                    recordSpeechUseCase.startListening()
-                        .collect { partialText ->
-                            println("Recognized text: $partialText")
-                            
-                            // Check if it's an error message from SpeechAnalyzer
-                            if (partialText.startsWith("ERROR: ")) {
-                                _recognizedText.value = partialText.removePrefix("ERROR: ")
-                                println("Speech recognition error: $partialText")
-                            } else {
-                                // Store partial result internally, but DON'T show to user yet
-                                recognizedTextBuilder.setLength(0)
-                                recognizedTextBuilder.append(partialText)
-                                // Keep showing "Mendengarkan..." until user clicks stop
-                                // _recognizedText.value = partialText  // DISABLED: Don't show partial
-                            }
-                        }
+            recordSpeechUseCase.startListening().collect { result ->
+                if (phase == RecordingPhase.PHASE_1_TFLITE) {
+                    _recognizedText.value = result.transcript
+                    if (result.isFinal) {
+                        println("Phase 1 Live STT (Final): ${result.transcript}")
+                    }
+                } else {
+                    _sttTranscript.value = result.transcript
+                    if (result.isFinal) {
+                        println("Phase 2 Live STT (Final): ${result.transcript}")
+                    }
                 }
-            } catch (e: TimeoutCancellationException) {
-                println("Speech recognition timeout")
-                _recognizedText.value = "Timeout: Tidak mendengar suara. Coba lagi."
-            } catch (e: Exception) {
-                println("Speech recognition exception: ${e.message}")
-                e.printStackTrace()
-                _recognizedText.value = "Error: ${e.message ?: "Terjadi kesalahan"}"
+            }
+        }
+
+        if (phase == RecordingPhase.PHASE_1_TFLITE) {
+            val recordingPath = recordSpeechUseCase.startAudioRecording()
+            if (recordingPath == null) {
+                _isRecording.value = false
+                durationJob?.cancel()
+                recordingJob?.cancel()
+                _recognizedText.value = "Gagal memulai rekaman. Periksa izin mikrofon."
+            }
+        } else {
+            // In Phase 2, we rely only on startListening (STT) which already started above
+            // We just ensure it's still alive
+            if (recordingJob == null || !recordingJob!!.isActive) {
+                _isRecording.value = false
+                durationJob?.cancel()
+                _phase2StatusText.value = "Gagal memulai voice recognition."
             }
         }
     }
 
     private suspend fun stopRecording() {
-        // Stop duration counter
+        val phase = _recordingPhase.value
+        if (phase == RecordingPhase.PHASE_1_TFLITE) {
+            stopRecordingPhase1()
+        } else if (phase == RecordingPhase.PHASE_2_STT) {
+            stopRecordingPhase2()
+        }
+    }
+
+    /**
+     * Stop Phase 1: only TFLite classification.
+     * Sets phase to PHASE_2_STT so the next recording goes to Vosk STT.
+     */
+    private suspend fun stopRecordingPhase1() {
         durationJob?.cancel()
-        _isRecording.value = false
-        
-        // STEP 1: Stop speech recognition properly (triggers onResults)
-        println("Stopping speech recognition...")
+        _isRecording.value = true // Keep true briefly to allow final collect
+
+        // Stop the recognition service, but wait for the flow to finish
         recordSpeechUseCase.stopSpeechRecognition()
         
-        // STEP 2: Wait for final results to arrive
-        delay(500)
+        // Wait up to 1 second for the final result from the flow
+        withTimeoutOrNull(1000L) { 
+            recordingJob?.join() 
+        }
         
-        // STEP 3: Stop audio recording (returns null now since AudioRecorder is disabled)
-        val filePath = recordSpeechUseCase.stopListening()
-        
-        // STEP 4: Cancel the job (flow should already be closed naturally)
+        _isRecording.value = false
         recordingJob?.cancel()
-        
-        _lastRecordedFilePath.value = filePath  // Will be null
-        if (filePath != null) {
-            println("Recording saved to: $filePath")
-        } else {
-            println("No audio file saved (AudioRecorder disabled to avoid mic conflict)")
-        }
-        
-        // Get the final recognized text from buffer
-        val recognizedText = recognizedTextBuilder.toString()
-        
-        println("Final recognized text: '$recognizedText'")
-        
-        // Check if we have valid text
-        if (recognizedText.isEmpty()) {
-            println("No valid speech recognized. Score will be 0%")
+
+        val wavPath = recordSpeechUseCase.stopAudioRecording()
+        _lastRecordedFilePath.value = wavPath
+        println("Phase1 stopRecording: wavPath=$wavPath")
+
+        if (wavPath == null) {
+            _recognizedText.value = "Rekaman 1 gagal disimpan."
             _similarityScore.value = 0
-            _recognizedText.value = "Tidak ada suara yang terdengar"
-            return
-        }
-        
-        // NOW show the final recognized text to user
-        _recognizedText.value = recognizedText
-        
-        // Check if there was an error in the text
-        if (recognizedText.startsWith("ERROR") || 
-            recognizedText.contains("Timeout") || 
-            recognizedText.contains("Error") ||
-            recognizedText.contains("cancelled")) {
-            println("Error in recognized text. Score will be 0%")
-            _similarityScore.value = 0
-            
-            // Still store result even if error
-            storeWordResult(recognizedText, 0)
+            phase1TfliteLabel = "tidak terdeteksi"
+            phase1TfliteConfidence = 0f
+            phase1TfliteScore = 0
+            phase1WavPath = null
+            _recordingPhase.value = RecordingPhase.PHASE_2_STT
             return
         }
 
-        // Mark current materi as recorded (even without audio file, we have speech recognition)
-        // Using a dummy path since we only care about marking progress
-        markMateriAsRecorded(filePath ?: "speech_recognized_${System.currentTimeMillis()}")
-        
-        // NOTE: Puzzle unlock moved to session completion (after 5 words with avg >= 80%)
-        // puzzleRewardRepository.incrementPracticeSessionCount()
-        
-        // Calculate score
-        calculateSimilarity()
-        
-        // Store result and handle auto-next or report
-        val finalScore = _similarityScore.value ?: 0
-        storeWordResult(recognizedText, finalScore)
+        _recognizedText.value = "⏳ Menganalisis Rekaman 1 (TFLite)..."
+
+        val tfliteResult = withContext(Dispatchers.Default) { classifyAudioUseCase(wavPath) }
+
+        if (tfliteResult == null) {
+            _recognizedText.value = "Rekaman 1: Audio tidak dikenali model TFLite."
+            phase1TfliteLabel = "tidak terklasifikasi"
+            phase1TfliteConfidence = 0f
+            phase1TfliteScore = 0
+        } else {
+            val (label, confidence) = tfliteResult
+            val confidencePercent = (confidence * 100).toInt()
+            phase1TfliteLabel = label
+            phase1TfliteConfidence = confidence
+            phase1WavPath = wavPath
+
+            val currentState = _uiState.value
+            val targetText = (currentState as? LatihanState.Success)?.currentMateri?.materi?.teks ?: ""
+            val analysisResult = analyzeSpeechUseCase(targetText, label)
+            phase1TfliteScore = analysisResult.overallScore
+
+            _similarityScore.value = analysisResult.overallScore
+            _speechAnalysisResult.value = analysisResult
+            _recognizedText.value = "$label ($confidencePercent%)"
+
+            println("Phase1 TFLite: label=$label confidence=$confidencePercent% score=${analysisResult.overallScore}%")
+        }
+
+        // Advance to Phase 2 — user will now record again for STT
+        _recordingPhase.value = RecordingPhase.PHASE_2_STT
+        _phase2StatusText.value = null
     }
+
+    /**
+     * Stop Phase 2: only Vosk STT recognition.
+     * After this, both TFLite + STT results are available → show dialog.
+     */
+    private suspend fun stopRecordingPhase2() {
+        durationJob?.cancel()
+        _isRecording.value = true // Keep true briefly to allow final collect
+
+        // Stop the recognition service, but wait for the flow to finish
+        recordSpeechUseCase.stopSpeechRecognition()
+        
+        // Wait up to 1 second for the final result from the flow
+        withTimeoutOrNull(1000L) { 
+            recordingJob?.join() 
+        }
+        
+        _isRecording.value = false
+        recordingJob?.cancel()
+
+        // Phase 2 doesn't start AudioRecord, so wavPath will be null here
+        val wavPath = recordSpeechUseCase.stopAudioRecording()
+        println("Phase2 stopRecording: liveTranscript='${_sttTranscript.value}'")
+        _phase2StatusText.value = "⏳ Menganalisis Rekaman 2 (STT)..."
+
+        val currentState = _uiState.value
+        val targetText = (currentState as? LatihanState.Success)?.currentMateri?.materi?.teks ?: ""
+
+        // Check if we already have a transcript from live recognition
+        var finalTranscript = _sttTranscript.value
+
+        if (finalTranscript.isNullOrBlank() || finalTranscript.startsWith("ERROR:")) {
+            // If live failed and we somehow have a wavPath (e.g. if we decided to record it)
+            if (wavPath != null) {
+                println("Phase2: Live STT empty, trying recognizeFromFile...")
+                val voskTranscript = withContext(Dispatchers.Default) { recognizeSpeechFromFileUseCase(wavPath) }
+                if (!voskTranscript.isNullOrBlank() && !voskTranscript.startsWith("ERROR:")) {
+                    finalTranscript = voskTranscript
+                }
+            }
+        }
+
+        if (!finalTranscript.isNullOrBlank() && !finalTranscript.startsWith("ERROR:")) {
+            _sttTranscript.value = finalTranscript
+            val sttAnalysis = analyzeSpeechUseCase(targetText, finalTranscript)
+            _sttAnalysisResult.value = sttAnalysis
+            println("Phase2 STT (Final): transcript='$finalTranscript' score=${sttAnalysis.overallScore}%")
+        } else {
+            _sttTranscript.value = null
+            println("Phase2 STT: no valid transcript detected")
+        }
+
+        // Save recordings to local DB and Firestore for comparison data (skripsi)
+        val userId = firebaseAuth.currentUser?.uid ?: "anonymous"
+        viewModelScope.launch(Dispatchers.IO) {
+            saveTestingResultUseCase(
+                userId           = userId,
+                targetKata       = targetText,
+                tflitePrediksi   = phase1TfliteLabel,
+                tfliteConfidence = phase1TfliteConfidence,
+                voskTranskripsi  = _sttTranscript.value ?: "tidak terdeteksi",
+                voskConfidence   = -1f,
+                audioPath        = phase1WavPath ?: wavPath ?: ""
+            )
+        }
+
+        // Use phase 1 wavPath as the permanent recording for this word
+        markMateriAsRecorded(phase1WavPath)
+
+        _phase2StatusText.value = null
+        _recordingPhase.value = RecordingPhase.DONE
+
+        // Both phases done — store result (Using VTT as primary, but including TFLite for comparison)
+        val finalVttWord = _sttTranscript.value ?: "tidak terdeteksi"
+        val finalVttScore = _sttAnalysisResult.value?.overallScore ?: 0
+        val finalTfliteWord = phase1TfliteLabel.ifBlank { "tidak terdeteksi" }
+        val finalTfliteScore = phase1TfliteScore
+        
+        storeWordResult(
+            recognizedWord = finalVttWord, 
+            score = finalVttScore,
+            tfliteWord = finalTfliteWord,
+            tfliteScore = finalTfliteScore
+        )
+    }
+
+
     
     /**
-     * Store word result and handle auto-next or show report
+     * Store word result as pending — baru commit ke sesi saat user tekan "Lanjut".
+     * Retry hanya overwrite pendingWordResult tanpa mengubah jumlah kata sesi.
      */
-    private suspend fun storeWordResult(recognizedWord: String, score: Int) {
+    private fun storeWordResult(
+        recognizedWord: String, 
+        score: Int,
+        tfliteWord: String = "",
+        tfliteScore: Int = 0
+    ) {
         val currentState = _uiState.value
         if (currentState !is LatihanState.Success) return
-        
         val currentMateri = currentState.currentMateri ?: return
-        
-        // Create and store result
-        val result = com.tunawicara.app.data.model.WordResult(
+
+        pendingWordResult = com.tunawicara.app.data.model.WordResult(
             targetWord = currentMateri.materi.teks,
             recognizedWord = recognizedWord,
-            score = score
+            score = score,
+            tfliteWord = tfliteWord,
+            tfliteScore = tfliteScore
         )
-        _sessionResults.add(result)
-        
-        println("Stored result ${_sessionResults.size}/5: ${result.targetWord} = ${result.score}%")
-        
-        // Check if session complete (all 5 words done)
-        if (_sessionResults.size >= 5) {
-            // Generate final report
-            val report = com.tunawicara.app.data.model.SessionReport(
-                results = _sessionResults.toList(),
-                date = LocalDate.now().toString()
-            )
-            _sessionReport.value = report
-            println("Session complete! Average: ${report.averageScore}%")
-            
-            // Unlock puzzle piece if average score >= 80%
-            if (report.averageScore >= 80) {
-                puzzleRewardRepository.incrementPracticeSessionCount()
-                println("✅ Puzzle piece unlocked! (Average: ${report.averageScore}%)")
-            } else {
-                println("⚠️ No puzzle unlock - score too low (${report.averageScore}% < 80%)")
-            }
-            
-            // Save to Firestore
-            saveSessionToFirestore(report)
-        } else {
-            // Show result dialog instead of auto-advancing immediately
-            _showResultDialog.value = true
-        }
+        println("Pending result (VTT+TFLite) (${_sessionResults.size + 1}/${currentState.materiList.size}): ${currentMateri.materi.teks} = $score% (TFLite: $tfliteScore%)")
+
+        // Selalu tampilkan dialog — user memilih Lanjut atau Ulangi
+        _showResultDialog.value = true
     }
     
     /**
@@ -495,25 +621,84 @@ class LatihanViewModel @Inject constructor(
     }
     
     /**
-     * Reset session for new day
+     * Reset session for new day (keeps current word index)
      */
     fun resetSession() {
         _sessionResults.clear()
+        pendingWordResult = null
         _sessionReport.value = null
         _similarityScore.value = null
+        _speechAnalysisResult.value = null
+        _sttTranscript.value = null
+        _sttAnalysisResult.value = null
         _recognizedText.value = null
         _showResultDialog.value = false
+        _recordingPhase.value = RecordingPhase.PHASE_1_TFLITE
+    }
+
+    /**
+     * Reset session AND navigate back to the first word (index 0).
+     * Called when user taps "Ayo Coba Lagi" after failing the session.
+     */
+    fun resetSessionToStart() {
+        _sessionResults.clear()
+        pendingWordResult = null
+        _sessionReport.value = null
+        _similarityScore.value = null
+        _speechAnalysisResult.value = null
+        _sttTranscript.value = null
+        _sttAnalysisResult.value = null
+        _recognizedText.value = null
+        _showResultDialog.value = false
+        _recordingPhase.value = RecordingPhase.PHASE_1_TFLITE
+
+        // Reset currentIndex back to 0 so latihan starts from word 1
+        val currentState = _uiState.value
+        if (currentState is LatihanState.Success) {
+            _uiState.value = currentState.copy(currentIndex = 0)
+        }
     }
     
     /**
-     * Proceed to next word after user confirms result dialog
+     * Commit hasil kata saat ini ke sesi lalu lanjut ke kata berikutnya (atau selesai sesi).
      */
     fun proceedToNextWord() {
         _showResultDialog.value = false
-        nextMateri()
-        // Reset for next word
-        _similarityScore.value = null
-        _recognizedText.value = null
+
+        // Commit pending result ke sesi
+        pendingWordResult?.let { result ->
+            _sessionResults.add(result)
+            pendingWordResult = null
+            println("Committed result ${_sessionResults.size}: ${result.targetWord} = ${result.score}%")
+        }
+
+        val totalWords = (_uiState.value as? LatihanState.Success)?.materiList?.size ?: 5
+
+        if (_sessionResults.size >= totalWords) {
+            // Sesi selesai — generate laporan
+            val report = com.tunawicara.app.data.model.SessionReport(
+                results = _sessionResults.toList(),
+                date = LocalDate.now().toString()
+            )
+            _sessionReport.value = report
+            println("Session complete! Average: ${report.averageScore}%")
+
+            viewModelScope.launch {
+                if (report.averageScore >= 80) {
+                    puzzleRewardRepository.incrementPracticeSessionCount()
+                    println("✅ Puzzle piece unlocked! (Average: ${report.averageScore}%)")
+                } else {
+                    println("⚠️ No puzzle unlock - score too low (${report.averageScore}% < 80%)")
+                }
+            }
+            saveSessionToFirestore(report)
+        } else {
+            // Lanjut ke kata berikutnya
+            nextMateri()
+            _similarityScore.value = null
+            _recognizedText.value = null
+            _recordingPhase.value = RecordingPhase.PHASE_1_TFLITE
+        }
     }
     
     /**
@@ -522,7 +707,11 @@ class LatihanViewModel @Inject constructor(
     fun retryCurrentWord() {
         _showResultDialog.value = false
         _similarityScore.value = null
+        _speechAnalysisResult.value = null
+        _sttTranscript.value = null
+        _sttAnalysisResult.value = null
         _recognizedText.value = null
+        _recordingPhase.value = RecordingPhase.PHASE_1_TFLITE
         // Don't advance to next word, just clear results
     }
 

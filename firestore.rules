@@ -17,17 +17,13 @@ service cloud.firestore {
     
     // 3. 🆕 Aturan untuk Daily Sessions (User hanya bisa akses session mereka sendiri)
     match /daily_sessions/{sessionId} {
-      // User hanya bisa read session mereka sendiri
-      allow read: if request.auth != null 
-                  && resource.data.userId == request.auth.uid;
-      
-      // User hanya bisa create/update session mereka sendiri
-      allow create, update: if request.auth != null 
-                            && request.resource.data.userId == request.auth.uid;
-      
-      // User hanya bisa delete session mereka sendiri
-      allow delete: if request.auth != null 
-                    && resource.data.userId == request.auth.uid;
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+    }
+    
+    // 4. 🆕 Aturan untuk Testing Comparisons (Skripsi data)
+    match /testing_comparisons/{docId} {
+      allow read, write: if true; // Allow write for data collection purposes
     }
     
     // Default: Tolak akses ke folder lain yang tidak dikenal

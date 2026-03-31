@@ -5,8 +5,10 @@ package com.tunawicara.app.data.model
  */
 data class WordResult(
     val targetWord: String,
-    val recognizedWord: String,
-    val score: Int // 0-100
+    val recognizedWord: String, // This will be the VTT result (primary)
+    val score: Int,             // VTT score
+    val tfliteWord: String = "", // TFLite result
+    val tfliteScore: Int = 0     // TFLite score
 )
 
 /**

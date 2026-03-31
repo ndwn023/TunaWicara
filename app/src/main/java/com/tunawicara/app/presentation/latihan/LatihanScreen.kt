@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.AsyncImage
+import com.tunawicara.app.domain.model.SpeechAnalysisResult
 import com.tunawicara.app.presentation.home.ActionButton
 import com.tunawicara.app.presentation.home.ErrorContent
 
@@ -53,28 +54,39 @@ val TextDark = Color(0xFF333333)
 fun LatihanScreen(
     viewModel: LatihanViewModel = hiltViewModel(),
     onNavigateToExercise: (String) -> Unit,
-    onNavigateBack: () -> Unit
+    onNavigateBack: () -> Unit,
+    onNavigateToTrofi: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val isRecording by viewModel.isRecording.collectAsState()
+    val recordingPhase by viewModel.recordingPhase.collectAsState()
     val recordingDuration by viewModel.recordingDuration.collectAsState()
+    val phase2StatusText by viewModel.phase2StatusText.collectAsState()
     val similarityScore by viewModel.similarityScore.collectAsState()
     val sessionReport by viewModel.sessionReport.collectAsState()
     val isSpeaking by viewModel.isSpeaking.collectAsState()
     val showResultDialog by viewModel.showResultDialog.collectAsState()
     val recognizedText by viewModel.recognizedText.collectAsState()
-    
+    val speechAnalysisResult by viewModel.speechAnalysisResult.collectAsState()
+    val sttTranscript by viewModel.sttTranscript.collectAsState()
+    val sttAnalysisResult by viewModel.sttAnalysisResult.collectAsState()
+
     // If session is complete, show report screen
     if (sessionReport != null) {
         ReportScreen(
             report = sessionReport!!,
-            onFinish = {
+            onSuccess = {
                 viewModel.resetSession()
-                onNavigateBack()
+                onNavigateToTrofi()
+            },
+            onRetry = {
+                viewModel.resetSessionToStart()
+                // sessionReport jadi null → LatihanScreen kembali tampil otomatis dari kata ke-1
             }
         )
         return
     }
+
     
     // Permission launcher for microphone
     val permissionLauncher = rememberLauncherForActivityResult(
@@ -149,9 +161,12 @@ fun LatihanScreen(
                     MateriContent(
                         latihanState = currentState,
                         isRecording = isRecording,
+                        recordingPhase = recordingPhase,
                         recordingDuration = recordingDuration,
+                        phase2StatusText = phase2StatusText,
                         similarityScore = similarityScore,
                         recognizedText = recognizedText,
+                        sttTranscript = sttTranscript,
                         isSpeaking = isSpeaking,
                         onNavigateBack = onNavigateBack,
                         onStartRecording = {
@@ -187,6 +202,9 @@ fun LatihanScreen(
                     targetWord = (uiState as? LatihanState.Success)?.currentMateri?.materi?.teks ?: "",
                     recognizedWord = recognizedText ?: "Tidak terdengar",
                     score = similarityScore ?: 0,
+                    speechAnalysisResult = speechAnalysisResult,
+                    sttTranscript = sttTranscript,
+                    sttAnalysisResult = sttAnalysisResult,
                     onDismiss = { viewModel.proceedToNextWord() },
                     onRetry = { viewModel.retryCurrentWord() }
                 )
@@ -200,6 +218,9 @@ fun ResultNotificationDialog(
     targetWord: String,
     recognizedWord: String,
     score: Int,
+    speechAnalysisResult: SpeechAnalysisResult?,
+    sttTranscript: String?,
+    sttAnalysisResult: SpeechAnalysisResult?,
     onDismiss: () -> Unit,
     onRetry: () -> Unit
 ) {
@@ -227,8 +248,11 @@ fun ResultNotificationDialog(
         text = {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
             ) {
+                // Target word
                 Text(
                     text = "Kata Target:",
                     style = MaterialTheme.typography.labelMedium,
@@ -241,27 +265,104 @@ fun ResultNotificationDialog(
                     color = TextDark
                 )
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(12.dp))
+                HorizontalDivider(color = Color(0xFFEEEEEE))
+                Spacer(modifier = Modifier.height(12.dp))
 
+                // ── Hasil 1: VTT (Google STT) ──────────────────────────────────
                 Text(
-                    text = "Yang Terdengar:",
+                    text = "Hasil Rekaman (VTT)",
                     style = MaterialTheme.typography.labelMedium,
-                    color = Color.Gray
+                    color = Color(0xFF5B9EE1),
+                    fontWeight = FontWeight.SemiBold
                 )
+                Spacer(modifier = Modifier.height(6.dp))
+
+                if (sttTranscript.isNullOrBlank()) {
+                    Text(
+                        text = "Tidak ada ucapan yang terdeteksi.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Color.Gray,
+                        textAlign = TextAlign.Center
+                    )
+                } else {
+                    Text(
+                        text = "Terdengar: \"$sttTranscript\"",
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = TextDark,
+                        textAlign = TextAlign.Center
+                    )
+
+                    sttAnalysisResult?.let { analysis ->
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceEvenly
+                        ) {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text(
+                                    text = "${analysis.accuracy}%",
+                                    fontSize = 22.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color(0xFF4CAF50)
+                                )
+                                Text(text = "Akurasi", fontSize = 12.sp, color = Color.Gray)
+                            }
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text(
+                                    text = "${analysis.clarity}%",
+                                    fontSize = 22.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color(0xFF2196F3)
+                                )
+                                Text(text = "Kejelasan", fontSize = 12.sp, color = Color.Gray)
+                            }
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text(
+                                    text = "${analysis.overallScore}%",
+                                    fontSize = 22.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color(0xFF5B9EE1)
+                                )
+                                Text(text = "Overall", fontSize = 12.sp, color = Color.Gray)
+                            }
+                        }
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Text(
+                            text = analysis.feedback,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = TextDark,
+                            textAlign = TextAlign.Center
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(16.dp))
+                HorizontalDivider(color = Color(0xFFEEEEEE))
+                Spacer(modifier = Modifier.height(12.dp))
+
+                // ── Hasil 2: TFLite Model ──────────────────────────────────────
                 Text(
-                    text = "\"$recognizedWord\"",
+                    text = "Model TF Lite (Offline)",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = Color(0xFF3F51B5),
+                    fontWeight = FontWeight.SemiBold
+                )
+                Spacer(modifier = Modifier.height(6.dp))
+                Text(
+                    text = "Terdeteksi: \"$recognizedWord\"",
                     style = MaterialTheme.typography.bodyLarge,
                     color = TextDark,
                     textAlign = TextAlign.Center
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(12.dp))
 
-                // Score Progress Bar
+                // Score bar TFLite
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(56.dp)
+                        .height(48.dp)
                         .background(
                             if (score >= 70) Color(0xFFE8F5E9) else Color(0xFFFFF3E0),
                             RoundedCornerShape(12.dp)
@@ -269,7 +370,7 @@ fun ResultNotificationDialog(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "Progress: $score%",
+                        text = "Skor: $score%",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = if (score >= 70) Color(0xFF4CAF50) else Color(0xFFFF9800)
@@ -279,7 +380,7 @@ fun ResultNotificationDialog(
                 Spacer(modifier = Modifier.height(12.dp))
 
                 Text(
-                    text = if (score < 70) "Klik 'Ulangi' untuk mencoba lagi atau 'Lanjut' untuk kata berikutnya" 
+                    text = if (score < 70) "Klik 'Ulangi' untuk mencoba lagi atau 'Lanjut' untuk kata berikutnya"
                            else "Klik 'Lanjut' untuk kata berikutnya atau 'Ulangi' untuk mencoba lagi",
                     style = MaterialTheme.typography.bodySmall,
                     color = Color.Gray,
@@ -348,9 +449,12 @@ fun ResultNotificationDialog(
 fun MateriContent(
         latihanState: LatihanState.Success,
         isRecording: Boolean,
+        recordingPhase: LatihanViewModel.RecordingPhase,
         recordingDuration: Long,
+        phase2StatusText: String?,
         similarityScore: Int?,
         recognizedText: String?,
+        sttTranscript: String?,
         isSpeaking: Boolean,
         onNavigateBack: () -> Unit,
         onStartRecording: () -> Unit,
@@ -458,7 +562,25 @@ fun MateriContent(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(16.dp))
+
+                if (recordingPhase != LatihanViewModel.RecordingPhase.DONE) {
+                    Text(
+                        text = if (recordingPhase == LatihanViewModel.RecordingPhase.PHASE_1_TFLITE) {
+                            "🎙️ Rekaman 1: Ucapkan kata untuk TFLite Model"
+                        } else {
+                            "🎙️ Rekaman 2: Ucapkan kata untuk Google STT"
+                        },
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            fontWeight = FontWeight.Bold,
+                            color = if (recordingPhase == LatihanViewModel.RecordingPhase.PHASE_1_TFLITE) TextDark else HeaderBlue
+                        ),
+                        modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
+                        textAlign = TextAlign.Center
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(16.dp))
 
                 // Action Buttons
                 Column(
@@ -471,7 +593,7 @@ fun MateriContent(
                         icon = Icons.Default.Mic,
                         backgroundColor = ButtonGreen,
                         onClick = onStartRecording,
-                        enabled = !isRecording
+                        enabled = !isRecording && recordingPhase != LatihanViewModel.RecordingPhase.DONE
                     )
 
                     // Berhenti Rekam
@@ -540,13 +662,41 @@ fun MateriContent(
                         Spacer(modifier = Modifier.height(16.dp))
                     }
 
-                    // Recognized Text Display
-                    if (!recognizedText.isNullOrEmpty()) {
+                    // STT Result (VTT)
+                    if (!sttTranscript.isNullOrEmpty()) {
                         Text(
-                            text = "Terdengar: \"$recognizedText\"",
+                            text = "Hasil Rekaman (VTT): \"$sttTranscript\"",
                             textAlign = TextAlign.Center,
                             style = MaterialTheme.typography.bodyMedium.copy(
-                                color = Color.Gray,
+                                color = HeaderBlue,
+                                fontWeight = FontWeight.Medium
+                            ),
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                    }
+
+                    // TFLite Result
+                    if (!recognizedText.isNullOrEmpty()) {
+                        Text(
+                            text = "Model TF Lite: \"$recognizedText\"",
+                            textAlign = TextAlign.Center,
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = TextDark,
+                                fontWeight = FontWeight.Medium
+                            ),
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        Spacer(modifier = Modifier.height(16.dp))
+                    }
+
+                    // Phase 2 Status Text
+                    if (!phase2StatusText.isNullOrEmpty()) {
+                        Text(
+                            text = phase2StatusText,
+                            textAlign = TextAlign.Center,
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = HeaderBlue,
                                 fontStyle = androidx.compose.ui.text.font.FontStyle.Italic
                             ),
                             modifier = Modifier.fillMaxWidth()

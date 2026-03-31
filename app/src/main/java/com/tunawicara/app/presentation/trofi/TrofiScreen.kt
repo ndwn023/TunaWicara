@@ -65,30 +65,22 @@ fun TrofiScreen() {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 12.dp, horizontal = 16.dp),
+                    .padding(vertical = 6.dp, horizontal = 16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
                     text = "🎨 Puzzle Harian",
-                    fontSize = 24.sp,
+                    fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color.White
                 )
-                
-                Text(
-                    text = "Selesaikan latihan untuk membuka gambar!",
-                    fontSize = 13.sp,
-                    color = Color.White.copy(alpha = 0.9f),
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(top = 4.dp)
-                )
-                
-                Spacer(modifier = Modifier.height(16.dp))
-                
+
+                Spacer(modifier = Modifier.height(4.dp))
+
                 // Page counter
                 Text(
                     text = "Puzzle ${pagerState.currentPage + 1} dari ${puzzleImages.size}",
-                    fontSize = 14.sp,
+                    fontSize = 13.sp,
                     fontWeight = FontWeight.Medium,
                     color = Color.White.copy(alpha = 0.95f)
                 )
@@ -146,7 +138,8 @@ fun PuzzleRewardCard(
     ) {
         Column(
             modifier = Modifier
-                .fillMaxSize()
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
                 .padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -201,11 +194,10 @@ fun PuzzleRewardCard(
             // Puzzle Image Container
             Box(
                 modifier = Modifier
-                    .weight(1f, fill = false)
                     .fillMaxWidth(0.75f)
                     .clip(RoundedCornerShape(16.dp))
-                    .background(Color.White) // Container background
-                    .border(1.dp, Color.LightGray.copy(alpha = 0.5f), RoundedCornerShape(16.dp)) // Optional border
+                    .background(Color.White)
+                    .border(1.dp, Color.LightGray.copy(alpha = 0.5f), RoundedCornerShape(16.dp))
             ) {
                 PuzzleRewardScreen(
                     imageUrl = imageUrl,
@@ -214,10 +206,8 @@ fun PuzzleRewardCard(
                 )
             }
             
-            Spacer(modifier = Modifier.height(16.dp))
-            
-            Spacer(modifier = Modifier.height(16.dp))
-            
+            Spacer(modifier = Modifier.height(12.dp))
+
             // Action Buttons
             Row(
                 modifier = Modifier.fillMaxWidth(),

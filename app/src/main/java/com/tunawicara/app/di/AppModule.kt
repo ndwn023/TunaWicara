@@ -5,9 +5,11 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.tunawicara.app.data.repository.ExerciseRepositoryImpl
 import com.tunawicara.app.data.repository.FirebaseAuthRepository
 import com.tunawicara.app.data.repository.MateriWicaraRepositoryImpl
+import com.tunawicara.app.data.repository.TestingResultRepositoryImpl
 import com.tunawicara.app.domain.repository.AuthRepository
 import com.tunawicara.app.domain.repository.ExerciseRepository
 import com.tunawicara.app.domain.repository.MateriWicaraRepository
+import com.tunawicara.app.domain.repository.TestingResultRepository
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -45,6 +47,12 @@ abstract class AppModule {
     abstract fun bindDailySessionRepository(
         dailySessionRepositoryImpl: com.tunawicara.app.data.repository.DailySessionRepositoryImpl
     ): com.tunawicara.app.domain.repository.DailySessionRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindTestingResultRepository(
+        impl: TestingResultRepositoryImpl
+    ): TestingResultRepository
 }
 
 /**
