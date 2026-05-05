@@ -131,19 +131,6 @@ class PuzzleRewardViewModelWrapper @Inject constructor(
     }
     
     /**
-     * Reset the current puzzle
-     */
-    fun resetPuzzle() {
-        if (currentPuzzleId < 0) return
-        
-        viewModelScope.launch {
-            _state.update { it.copy(isLoading = true) }
-            repository.resetPuzzle(currentPuzzleId)
-            _state.update { it.copy(isLoading = false, lastUnlockedPiece = null, error = null) }
-        }
-    }
-    
-    /**
      * Clear error message
      */
     fun clearError() {

@@ -255,22 +255,6 @@ fun PuzzleRewardCard(
                         )
                     }
                 }
-                
-                // Reset button
-                OutlinedButton(
-                    onClick = { viewModel.resetPuzzle() },
-                    modifier = Modifier.weight(0.5f),
-                    shape = RoundedCornerShape(12.dp),
-                    colors = ButtonDefaults.outlinedButtonColors(
-                        contentColor = Color.Gray
-                    )
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Refresh,
-                        contentDescription = null,
-                        modifier = Modifier.size(20.dp)
-                    )
-                }
             }
             
             // Error message
