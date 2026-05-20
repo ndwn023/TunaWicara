@@ -13,4 +13,6 @@ local.properties
 app/google-services.json
 *.apk
 *.dex
-DATA_TEKNIS_SKRIPSI.md
+# semua file markdown di-ignore, kecuali README.md
+*.md
+!README.md
