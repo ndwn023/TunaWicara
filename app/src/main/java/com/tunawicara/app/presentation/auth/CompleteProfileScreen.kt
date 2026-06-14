@@ -63,10 +63,34 @@ fun CompleteProfileScreen(
         }
     }
 
-    // Show full-screen loading while anonymous sign-in is in progress
-    if (!isLoggedIn && authState is AuthState.Loading) {
-        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            CircularProgressIndicator(color = TurquoiseBlue)
+    // Block the form until anonymous sign-in is confirmed.
+    // The form must not be shown while isLoggedIn=false — submitting without a Firebase user
+    // causes "user tidak login" because firebaseAuth.currentUser is still null.
+    if (!isLoggedIn) {
+        if (authState is AuthState.Error) {
+            // Sign-in failed (e.g. no internet) — show error with retry
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(32.dp)) {
+                    Text(
+                        text = (authState as AuthState.Error).message,
+                        color = Color(0xFFD32F2F),
+                        textAlign = TextAlign.Center,
+                        fontSize = 14.sp
+                    )
+                    Spacer(modifier = Modifier.height(16.dp))
+                    Button(
+                        onClick = { viewModel.signInAnonymously() },
+                        colors = ButtonDefaults.buttonColors(containerColor = TurquoiseBlue)
+                    ) {
+                        Text("Coba Lagi")
+                    }
+                }
+            }
+        } else {
+            // Idle or Loading — sign-in in progress, show spinner
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                CircularProgressIndicator(color = TurquoiseBlue)
+            }
         }
         return
     }
