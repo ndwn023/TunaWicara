@@ -5,9 +5,6 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.tunawicara.app.presentation.auth.CompleteProfileScreen
-import com.tunawicara.app.presentation.auth.ForgotPasswordScreen
-import com.tunawicara.app.presentation.auth.LoginScreen
-import com.tunawicara.app.presentation.auth.SignupScreen
 import com.tunawicara.app.presentation.latihan.LatihanScreen
 import com.tunawicara.app.presentation.revoice.ReVoiceScreen
 
@@ -17,55 +14,13 @@ import com.tunawicara.app.presentation.revoice.ReVoiceScreen
 @Composable
 fun NavGraph(
     navController: NavHostController,
-    startDestination: String = Screen.Login.route
+    startDestination: String = Screen.CompleteProfile.route
 ) {
     NavHost(
         navController = navController,
         startDestination = startDestination
     ) {
-        // Auth Screens
-        composable(route = Screen.Login.route) {
-            LoginScreen(
-                onNavigateToSignup = {
-                    navController.navigate(Screen.Signup.route)
-                },
-                onNavigateToForgotPassword = {
-                    navController.navigate(Screen.ForgotPassword.route)
-                },
-                onLoginSuccess = {
-                    navController.navigate(Screen.Beranda.route) {
-                        popUpTo(Screen.Login.route) { inclusive = true }
-                    }
-                },
-                onNeedsProfileCompletion = {
-                    navController.navigate(Screen.CompleteProfile.route) {
-                        popUpTo(Screen.Login.route) { inclusive = true }
-                    }
-                }
-            )
-        }
-        
-        composable(route = Screen.Signup.route) {
-            SignupScreen(
-                onNavigateBack = {
-                    navController.popBackStack()
-                },
-                onSignupSuccess = {
-                    navController.navigate(Screen.Beranda.route) {
-                        popUpTo(Screen.Login.route) { inclusive = true }
-                    }
-                }
-            )
-        }
-        
-        composable(route = Screen.ForgotPassword.route) {
-            ForgotPasswordScreen(
-                onNavigateBack = {
-                    navController.popBackStack()
-                }
-            )
-        }
-        
+        // Profile Setup Screen (first-run or after reset)
         composable(route = Screen.CompleteProfile.route) {
             CompleteProfileScreen(
                 onProfileComplete = {

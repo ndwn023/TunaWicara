@@ -28,7 +28,8 @@ class AuthViewModel @Inject constructor(
     private val _isLoggedIn = MutableStateFlow(authRepository.isLoggedIn())
     val isLoggedIn: StateFlow<Boolean> = _isLoggedIn.asStateFlow()
     
-    private val _needsProfileCompletion = MutableStateFlow(false)
+    // Default true: assume profile incomplete until checked, prevents flash of main screen
+    private val _needsProfileCompletion = MutableStateFlow(true)
     val needsProfileCompletion: StateFlow<Boolean> = _needsProfileCompletion.asStateFlow()
     
     // Form states
@@ -63,9 +64,10 @@ class AuthViewModel @Inject constructor(
     fun updateBirthDate(value: String) { _birthDate.value = value }
     
     init {
-        // Check profile completion on init if logged in
         if (authRepository.isLoggedIn()) {
             checkProfileCompletion()
+        } else {
+            signInAnonymously()
         }
     }
     
@@ -75,6 +77,27 @@ class AuthViewModel @Inject constructor(
         }
     }
     
+    /**
+     * Auto sign-in anonymously — identity is tied to this device.
+     * If the device changes or the user resets their profile, a new anonymous account is created.
+     */
+    fun signInAnonymously() {
+        viewModelScope.launch {
+            _authState.value = AuthState.Loading
+            val result = authRepository.signInAnonymously()
+            result.fold(
+                onSuccess = {
+                    _isLoggedIn.value = true
+                    _authState.value = AuthState.Idle
+                    checkProfileCompletion()
+                },
+                onFailure = { e ->
+                    _authState.value = AuthState.Error(e.message ?: "Gagal memulai sesi")
+                }
+            )
+        }
+    }
+
     /**
      * Login with email and password
      */
@@ -223,14 +246,16 @@ class AuthViewModel @Inject constructor(
     }
     
     /**
-     * Logout current user
+     * Reset profile: signs out the current anonymous user and creates a new anonymous session.
+     * All existing profile data becomes inaccessible (new UID = fresh slate).
      */
     fun logout() {
         authRepository.logout()
         _isLoggedIn.value = false
-        _needsProfileCompletion.value = false
+        _needsProfileCompletion.value = true
         _authState.value = AuthState.Idle
         clearForm()
+        signInAnonymously()
     }
     
     /**

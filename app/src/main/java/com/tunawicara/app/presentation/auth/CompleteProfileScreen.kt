@@ -37,21 +37,38 @@ fun CompleteProfileScreen(
     onProfileComplete: () -> Unit
 ) {
     val authState by viewModel.authState.collectAsState()
+    val isLoggedIn by viewModel.isLoggedIn.collectAsState()
+    val needsProfileCompletion by viewModel.needsProfileCompletion.collectAsState()
     val fullName by viewModel.fullName.collectAsState()
     val phoneNumber by viewModel.phoneNumber.collectAsState()
     val username by viewModel.username.collectAsState()
     val birthDate by viewModel.birthDate.collectAsState()
-    
+
     // Date Picker State
     var showDatePicker by remember { mutableStateOf(false) }
     val datePickerState = rememberDatePickerState()
-    
-    // Handle profile completion success
+
+    // Navigate to home when profile is already complete (returning user)
+    LaunchedEffect(isLoggedIn, needsProfileCompletion) {
+        if (isLoggedIn && !needsProfileCompletion) {
+            onProfileComplete()
+        }
+    }
+
+    // Handle profile completion after user fills the form
     LaunchedEffect(authState) {
         if (authState is AuthState.Success && !(authState as AuthState.Success).needsProfileCompletion) {
             onProfileComplete()
             viewModel.resetAuthState()
         }
+    }
+
+    // Show full-screen loading while anonymous sign-in is in progress
+    if (!isLoggedIn && authState is AuthState.Loading) {
+        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            CircularProgressIndicator(color = TurquoiseBlue)
+        }
+        return
     }
     
     // Handle Date Selection
@@ -100,14 +117,14 @@ fun CompleteProfileScreen(
         
         // Header
         Text(
-            text = "Lengkapi Profil",
+            text = "Buat Profil",
             fontSize = 28.sp,
             fontWeight = FontWeight.Bold,
             color = DarkText
         )
-        
+
         Text(
-            text = "Silakan lengkapi data profil Anda",
+            text = "Isi data diri Anda untuk mulai menggunakan aplikasi",
             fontSize = 16.sp,
             color = Color.Gray,
             textAlign = TextAlign.Center,

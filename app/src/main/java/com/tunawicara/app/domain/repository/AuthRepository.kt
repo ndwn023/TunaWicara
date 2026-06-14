@@ -10,6 +10,11 @@ import com.tunawicara.app.data.model.User
 interface AuthRepository {
     
     /**
+     * Sign in anonymously (per-device identity, no account required)
+     */
+    suspend fun signInAnonymously(): Result<Unit>
+
+    /**
      * Login with email and password
      */
     suspend fun login(email: String, password: String): Result<User>

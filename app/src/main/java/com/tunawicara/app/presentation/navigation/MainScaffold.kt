@@ -32,15 +32,11 @@ fun MainScaffold(
 ) {
     val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
     val isLoggedIn by authViewModel.isLoggedIn.collectAsState()
-    
-    // Check if current route is an auth screen
-    val isAuthScreen = currentRoute in listOf(
-        Screen.Login.route,
-        Screen.Signup.route,
-        Screen.ForgotPassword.route,
-        Screen.CompleteProfile.route
-    )
-    
+    val needsProfileCompletion by authViewModel.needsProfileCompletion.collectAsState()
+
+    // CompleteProfile is the only "auth-like" screen now (no Login/Signup)
+    val isAuthScreen = currentRoute == Screen.CompleteProfile.route
+
     // Check if current route is a main app screen (where we should show nav bars)
     val isMainScreen = currentRoute in listOf(
         Screen.Beranda.route,
@@ -48,9 +44,14 @@ fun MainScaffold(
         Screen.Trofi.route,
         Screen.Profil.route
     )
-    
-    // Determine start destination based on login state
-    val startDestination = if (isLoggedIn) Screen.Beranda.route else Screen.Login.route
+
+    // With anonymous auth, user is always "logged in" after first launch.
+    // Show Beranda only when profile is confirmed complete; otherwise show CompleteProfile.
+    val startDestination = if (isLoggedIn && !needsProfileCompletion) {
+        Screen.Beranda.route
+    } else {
+        Screen.CompleteProfile.route
+    }
     
     Scaffold(
         topBar = {
@@ -60,7 +61,7 @@ fun MainScaffold(
                     currentRoute = currentRoute,
                     onLogout = {
                         authViewModel.logout()
-                        navController.navigate(Screen.Login.route) {
+                        navController.navigate(Screen.CompleteProfile.route) {
                             popUpTo(0) { inclusive = true }
                         }
                     }
@@ -122,11 +123,11 @@ fun AppTopBar(
                     color = DarkText
                 )
                 
-                // Logout button
+                // Reset profil button
                 IconButton(onClick = onLogout) {
                     Icon(
-                        imageVector = Icons.Default.Logout,
-                        contentDescription = "Logout",
+                        imageVector = Icons.Default.PersonOff,
+                        contentDescription = "Reset Profil",
                         tint = DarkText
                     )
                 }

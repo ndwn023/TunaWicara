@@ -5,6 +5,7 @@ import com.google.firebase.Timestamp
 import com.google.firebase.auth.AuthCredential
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.SetOptions
 import com.google.firebase.storage.FirebaseStorage
 import com.tunawicara.app.data.model.User
 import com.tunawicara.app.domain.repository.AuthRepository
@@ -26,6 +27,15 @@ class FirebaseAuthRepository @Inject constructor(
         private const val USERS_COLLECTION = "users"
     }
     
+    override suspend fun signInAnonymously(): Result<Unit> {
+        return try {
+            firebaseAuth.signInAnonymously().await()
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(Exception("Gagal memulai sesi: ${e.message}"))
+        }
+    }
+
     override suspend fun login(email: String, password: String): Result<User> {
         return try {
             val authResult = firebaseAuth.signInWithEmailAndPassword(email, password).await()
@@ -147,31 +157,36 @@ class FirebaseAuthRepository @Inject constructor(
                 ?: return Result.failure(Exception("User tidak login"))
             
             val updates = mutableMapOf<String, Any>(
+                "uid" to firebaseUser.uid,
+                "email" to (firebaseUser.email ?: ""),
                 "fullName" to fullName,
                 "username" to username,
                 "birthDate" to birthDate,
-                "phoneNumber" to phoneNumber
+                "phoneNumber" to phoneNumber,
+                "role" to "user"
             )
-            
+
+            val userDocRef = firestore.collection(USERS_COLLECTION).document(firebaseUser.uid)
+            val existingDoc = userDocRef.get().await()
+            if (!existingDoc.exists()) {
+                updates["createdAt"] = Timestamp.now()
+            }
+
             // Upload photo if provided
             if (photoUri != null) {
                 val storageRef = storage.reference.child("profile_images/${firebaseUser.uid}.jpg")
                 storageRef.putFile(photoUri).await()
                 val downloadUrl = storageRef.downloadUrl.await()
                 updates["photoUrl"] = downloadUrl.toString()
-                
-                // Also update profile in FirebaseAuth
+
                 val profileUpdates = com.google.firebase.auth.UserProfileChangeRequest.Builder()
                     .setPhotoUri(downloadUrl)
                     .build()
                 firebaseUser.updateProfile(profileUpdates).await()
             }
-            
-            // Update Firestore
-            firestore.collection(USERS_COLLECTION)
-                .document(firebaseUser.uid)
-                .update(updates)
-                .await()
+
+            // Use set+merge so it creates the document if it doesn't exist yet
+            userDocRef.set(updates, SetOptions.merge()).await()
             
             // Get updated user
             val userDoc = firestore.collection(USERS_COLLECTION)
@@ -222,7 +237,8 @@ class FirebaseAuthRepository @Inject constructor(
     
     override suspend fun isProfileComplete(): Boolean {
         val user = getCurrentUser() ?: return false
-        return user.fullName.isNotEmpty() && user.phoneNumber.isNotEmpty()
+        return user.fullName.isNotEmpty() && user.username.isNotEmpty() &&
+               user.birthDate.isNotEmpty() && user.phoneNumber.isNotEmpty()
     }
     
     /**
